@@ -15,7 +15,8 @@ from cffi import FFI
 # Mirrors include/crag_lib.h (the compiler checks it against the header).
 CDEF = """
 typedef struct crag_db crag_db_t;
-typedef enum { CRAG_MODE_COSINE = 0, CRAG_MODE_BM25 = 1, CRAG_MODE_HYBRID = 2 } crag_mode_t;
+typedef enum { CRAG_MODE_COSINE = 0, CRAG_MODE_BM25 = 1, CRAG_MODE_HYBRID = 2,
+               CRAG_MODE_HNSW = 3, CRAG_MODE_HYBRID_HNSW = 4 } crag_mode_t;
 typedef struct {
     long long id;
     char     *source;
@@ -31,6 +32,7 @@ int  crag_db_add(crag_db_t *db, const char *source, const char *text,
                  const float *vec, int dim);
 int  crag_db_begin(crag_db_t *db);
 int  crag_db_commit(crag_db_t *db);
+int  crag_db_prepare_hnsw(crag_db_t *db);
 int  crag_db_search(crag_db_t *db, crag_mode_t mode,
                     const float *qvec, int qdim, const char *qtext, int k,
                     crag_hit_t **out_hits, int *out_n);
@@ -46,7 +48,7 @@ ffibuilder.cdef(CDEF)
 ffibuilder.set_source(
     "crag._native",
     '#include "crag_lib.h"',
-    sources=["src/lib.c", "src/store.c", "src/search.c", "src/errstr.c", "src/fts_italian.c",
+    sources=["src/lib.c", "src/store.c", "src/search.c", "src/hnsw.c", "src/store_hnsw.c", "src/errstr.c", "src/fts_italian.c",
              "third_party/sqlite3.c"],
     include_dirs=["include", "third_party"],
     # Same SQLite configuration as the Makefile's build of the crag program.

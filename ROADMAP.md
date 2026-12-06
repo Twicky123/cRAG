@@ -85,20 +85,18 @@ process, against "pure C11, minimal deps". The pre-ingest step is
 `find . -name "*.pdf" -exec pdftotext {} {}.txt \;`. **Trigger:** a consumer
 for whom external preprocessing is unacceptable.
 
-### ANN index (HNSW) — a *latency* optimization
+### ANN index (HNSW) — implemented, opt-in latency optimization
 
-Replace the brute-force cosine scan with an approximate index (HNSW) for
-sub-linear search.
+`--search hnsw` and `--search hybrid-hnsw` use a pure-C11 graph persisted in
+SQLite. Chunk changes invalidate it; indexing/import rebuild it. Exact modes
+remain available as the recall baseline. Query processes load adjacency and
+fetch visited vectors lazily. See [`docs/hnsw.md`](docs/hnsw.md) for saved
+Recall@K, first/warm latency and memory measurements.
 
-- **Why not now:** this solves a scale problem that does not exist in the
-  target envelope. Measured: brute-force does ~57k rows in ~124 ms, and at the
-  target scale the scan is dominated by the embedding round-trip and the LLM
-  call — it disappears in the noise. HNSW is approximate (recall drops below
-  100%), so it would trade away the exactness/determinism guarantee to optimize
-  the one part that isn't the bottleneck. It also does **not** reduce memory
-  (the graph sits *on top* of the float32 vectors).
-- **Trigger:** the corpus grows past ~1M chunks and scan latency becomes
-  user-visible. At that point HNSW pairs with quantization (below).
+Full rebuild is the first maintenance strategy; incremental graph deletion
+and repair remain deferred. HNSW does not improve answer quality and does not
+guarantee memory reduction. The measured speed/recall tradeoff depends on
+vector distribution, so validate on the intended corpus before adopting it.
 
 ### Vector quantization — a *memory* optimization
 

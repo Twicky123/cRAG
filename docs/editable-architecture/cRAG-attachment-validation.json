@@ -1,0 +1,231 @@
+{
+  "status": "passed",
+  "architecture": "FiQA knowledge database + selected question attachments",
+  "new_vector_indices": false,
+  "llamaparse_configured": false,
+  "new_markdown_attachment": {
+    "id": "_SoPCtlsC0b2w8TuVh_-Gw",
+    "name": "cedar-question-attachment.md",
+    "kind": "text",
+    "status": "ready",
+    "error": "",
+    "chunks": 1,
+    "created_at": "2026-12-06 08:29:35",
+    "metrics": {
+      "parse_ms": 13,
+      "rewrite_ms": 8498,
+      "rewrite_fallbacks": 0,
+      "total_ms": 8517
+    }
+  },
+  "reused_parsed_fixtures": [
+    {
+      "name": "orbit-dashboard.png",
+      "kind": "image"
+    },
+    {
+      "name": "orbit-live.pdf",
+      "kind": "pdf"
+    }
+  ],
+  "attachment_answer": {
+    "question": "請只依附件，列出 Cedar 的保留天數與負責人。再列出 PDF 的部署方式及預算、圖片的 Active nodes 與 Status。",
+    "answer": "Cedar 的保留天數為 41 天，負責人為 Mina。\n\nPDF 中列出的部署方式為藍綠部署，預算為 450 美元。\n\n圖片中顯示的 Active nodes 為 12，Status 為 GREEN。",
+    "sources": [],
+    "query": null,
+    "mode": "hybrid-hnsw",
+    "prior_turns": 0,
+    "uses_summary": false,
+    "duration_ms": 1855,
+    "scope": "fiqa",
+    "attachments": [
+      {
+        "id": "_SoPCtlsC0b2w8TuVh_-Gw",
+        "name": "cedar-question-attachment.md",
+        "kind": "text",
+        "truncated": false,
+        "omitted_chunks": 0
+      },
+      {
+        "id": "bBkyuuXAnzmMMN45ga74Aw",
+        "name": "orbit-dashboard.png",
+        "kind": "image",
+        "truncated": false,
+        "omitted_chunks": 0
+      },
+      {
+        "id": "Iqrnv6gSSKZjnd1KPtV0zw",
+        "name": "orbit-live.pdf",
+        "kind": "pdf",
+        "truncated": false,
+        "omitted_chunks": 0
+      }
+    ],
+    "attachment_sources": [
+      {
+        "label": "A1",
+        "key": "cragdoc:_SoPCtlsC0b2w8TuVh_-Gw:b1",
+        "document_id": "_SoPCtlsC0b2w8TuVh_-Gw",
+        "name": "cedar-question-attachment.md",
+        "kind": "text",
+        "page": null,
+        "text": "# Cedar project\nRetention policy: 41 days. Owner: Mina. Monthly savings budget: 450 USD.",
+        "url": "/api/documents/_SoPCtlsC0b2w8TuVh_-Gw/original",
+        "origin": "user_attachment"
+      },
+      {
+        "label": "A2",
+        "key": "cragdoc:bBkyuuXAnzmMMN45ga74Aw:b1",
+        "document_id": "bBkyuuXAnzmMMN45ga74Aw",
+        "name": "orbit-dashboard.png · 第 1 頁",
+        "kind": "image",
+        "page": 1,
+        "text": "## ORBIT Monitoring Dashboard\n\n### Active nodes: 12\n\n● Status: GREEN",
+        "url": "/api/documents/bBkyuuXAnzmMMN45ga74Aw/original",
+        "origin": "user_attachment"
+      },
+      {
+        "label": "A3",
+        "key": "cragdoc:Iqrnv6gSSKZjnd1KPtV0zw:b1",
+        "document_id": "Iqrnv6gSSKZjnd1KPtV0zw",
+        "name": "orbit-live.pdf · 第 1 頁",
+        "kind": "pdf",
+        "page": 1,
+        "text": "## ORBIT Release Brief\n\nSynthetic document for RAG integration testing.\n\nProject code: ORBIT-LIVE-2026\n\nThe deployment and budget are listed on page 2.",
+        "url": "/api/documents/Iqrnv6gSSKZjnd1KPtV0zw/original#page=1",
+        "origin": "user_attachment"
+      },
+      {
+        "label": "A4",
+        "key": "cragdoc:Iqrnv6gSSKZjnd1KPtV0zw:b2",
+        "document_id": "Iqrnv6gSSKZjnd1KPtV0zw",
+        "name": "orbit-live.pdf · 第 2 頁",
+        "kind": "pdf",
+        "page": 2,
+        "text": "## ORBIT Deployment Details\n\nDeployment method: blue-green releases.\n\nApproved budget: USD 450.\n\nThis page is page 2 of the source PDF.",
+        "url": "/api/documents/Iqrnv6gSSKZjnd1KPtV0zw/original#page=2",
+        "origin": "user_attachment"
+      }
+    ],
+    "agents": [],
+    "plan": [],
+    "planning_ms": 843,
+    "retrieval_ms": 0,
+    "generation_ms": 1011,
+    "memory_ranking": {
+      "status": "empty",
+      "metric": "cosine",
+      "threshold": 0.7,
+      "candidate_count": 0,
+      "cache_misses": 0,
+      "cache_hits": 0,
+      "primary_budget_ratio": 0.8,
+      "secondary_budget_ratio": 0.2,
+      "duration_ms": 0,
+      "scores": [],
+      "primary_count": 0,
+      "secondary_count": 0
+    }
+  },
+  "knowledge_and_attachment_answer": {
+    "question": "What is an emergency fund? Use FiQA for the definition and state the retention period in the selected attachment.",
+    "answer": "An emergency fund is a cash account where you keep money for emergencies so you don't need to take on debt like a loan or credit cards. It is typically recommended to have 3 months of cash available at all times, like in a savings account. However, having more money in your emergency fund is better.\n\nBased on the information provided in the attachment, the retention policy for the Cedar project is 41 days.",
+    "sources": [
+      {
+        "name": "FiQA · 390969",
+        "text": "\"IMO, you can do whatever you want with an emergency fund, as long as it is in a deposit-type account. The purpose of the fund is for emergencies, not to make money, so you want it to be liquid so that you can access it in an emergency. Personally, I'm willing to take accept a potential penalty for withdrawing. Here's some examples of what I mean: You don't want \"\"emergency\"\" funds in a marketable security, because your emergency could be directly or indirectly related to some sort of market crisis. If you absolutely needed to liquidate an investment in the days after the collapse of Lehman brothers, you probably would have taken a bath -- even secure, US State bonds fell in value. If you feel that this is taking too much cash off the table, that's ok, just don't consider the part that you invest part of your \"\"emergency\"\" fund. The 3-8 months of expenses thing depends on your situation. If you're a salesman, err towards 8. If you're a unionized civil service worker with seniority, 3 months is probably appropriate.\"",
+        "label": "S1",
+        "origin": "knowledge"
+      },
+      {
+        "name": "FiQA · 179702",
+        "text": "\"An emergency fund is very well defined, both on this site and across the web.  An emergency fund is a cash account where you keep money for emergencies so you don't need to take on debt like a loan or credit cards. Car breaks down? emergency fund can help pay that. Lose your job? The emergency fund is there to pay rent and for groceries until you're back up an running. There are several schools of thought on how much money should be in your emergency fund, but it boils down to how high your risk assessment is. Typically, the average is to have 3 months in cash available at all times (like in a savings account). It'd be better to have more, but that's a typical goal. You're also asking about investments in the comments. An emergency fund should be readily available. If you already have $10K in savings, set aside what you would need to cover a few months of bills into a cash-ready savings account, then invest the rest. Investments sometimes take time, or have penalties, if you withdraw them. Additionally, as @JoeTaxpayer so correctly pointed out, getting into the habit of maintaining a separate emergency fund helps protect your other",
+        "label": "S2",
+        "origin": "knowledge"
+      },
+      {
+        "name": "FiQA · 369134",
+        "text": "Emergency funds are defined in terms of months of tightened-belt living -- that's according to the usual gurus such as Suze Orman, Dave Ramsey etc.   They aren't for short-term emergencies like a blown transmission.  Use other money for those.  Why?  People with bad financial habits have short-term emergencies all the time, and that emergency fund doesn't have a chance of lasting.  This is just their financial habits manifesting.  Here's what an emergency fund is for.    Scenario: big economic bubble bursts.  Stock market drops 50%.  Credit dries up.  This happened in 2007 by the way.  The dominoes start falling boom, boom, boom: I'm exaggerating a bit here, but a lot of people lived at least half this stuff in 2007-11.  Nothing starts those dominoes falling like lack of cash at a key moment.  That's what an emergency fund is all about - keeping things tight-normal for long enough to get back on your feet.  If you want to keep your emergency fund in something risky -- keep a lot more of it!",
+        "label": "S3",
+        "origin": "knowledge"
+      }
+    ],
+    "query": "What is an emergency fund? Use FiQA for the definition and state the retention period in the selected attachment.",
+    "mode": "hybrid-hnsw",
+    "prior_turns": 1,
+    "uses_summary": false,
+    "duration_ms": 7450,
+    "scope": "fiqa",
+    "attachments": [
+      {
+        "id": "_SoPCtlsC0b2w8TuVh_-Gw",
+        "name": "cedar-question-attachment.md",
+        "kind": "text",
+        "truncated": false,
+        "omitted_chunks": 0
+      }
+    ],
+    "attachment_sources": [
+      {
+        "label": "A1",
+        "key": "cragdoc:_SoPCtlsC0b2w8TuVh_-Gw:b1",
+        "document_id": "_SoPCtlsC0b2w8TuVh_-Gw",
+        "name": "cedar-question-attachment.md",
+        "kind": "text",
+        "page": null,
+        "text": "# Cedar project\nRetention policy: 41 days. Owner: Mina. Monthly savings budget: 450 USD.",
+        "url": "/api/documents/_SoPCtlsC0b2w8TuVh_-Gw/original",
+        "origin": "user_attachment"
+      }
+    ],
+    "agents": [
+      {
+        "query": "What is an emergency fund? Use FiQA for the definition and state the retention period in the selected attachment.",
+        "kind": "knowledge",
+        "source": "FiQA",
+        "status": "ok",
+        "candidates": 3,
+        "duration_ms": 5130
+      }
+    ],
+    "plan": [
+      {
+        "query": "What is an emergency fund? Use FiQA for the definition and state the retention period in the selected attachment."
+      }
+    ],
+    "planning_ms": 723,
+    "retrieval_ms": 5130,
+    "generation_ms": 1416,
+    "memory_ranking": {
+      "status": "ok",
+      "metric": "cosine",
+      "threshold": 0.7,
+      "candidate_count": 1,
+      "cache_misses": 1,
+      "cache_hits": 0,
+      "primary_budget_ratio": 0.8,
+      "secondary_budget_ratio": 0.2,
+      "scores": [
+        {
+          "id": "turn:19",
+          "kind": "turn",
+          "similarity": 0.441268,
+          "group": "secondary",
+          "weight": 0.2
+        }
+      ],
+      "primary_count": 0,
+      "secondary_count": 1,
+      "duration_ms": 179
+    }
+  },
+  "unselected_uploads_excluded": true,
+  "ownership_isolation": true,
+  "knowledge_index": {
+    "chunks": 61444,
+    "hnsw_revision": 122888
+  },
+  "legacy_attachment_index_files_unchanged": 4,
+  "cloud_parse_note": "No new cloud calls; previously parsed live PDF/image fixtures reused if present.",
+  "unit_tests": 36
+}

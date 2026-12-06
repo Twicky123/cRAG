@@ -127,7 +127,21 @@ static void test_errstr_names_every_code(void) {
     TEST_ASSERT(crag_errstr(-999) != NULL);
 }
 
+static void test_hnsw_modes(void) {
+    crag_db_t *db=fixture();
+    const float q[DIM]={1,0,0};crag_hit_t *hits=NULL;int n=0;
+    TEST_ASSERT(crag_db_prepare_hnsw(db)==CRAG_OK);
+    TEST_ASSERT(crag_db_search(db,CRAG_MODE_HNSW,q,DIM,NULL,2,&hits,&n)==CRAG_OK);
+    TEST_ASSERT(n==2 && strcmp(hits[0].source,"alpha.md")==0);
+    TEST_ASSERT(hits[0].score==hits[0].cosine);
+    crag_hits_free(hits,n);
+    TEST_ASSERT(crag_db_search(db,CRAG_MODE_HYBRID_HNSW,q,DIM,"fox",3,&hits,&n)==CRAG_OK);
+    TEST_ASSERT(n==3 && hits[0].cosine>0.9f && hits[0].bm25>0);
+    crag_hits_free(hits,n);crag_db_close(db);
+}
+
 int main(void) {
+    TEST_RUN(test_hnsw_modes);
     TEST_RUN(test_errstr_names_every_code);
     TEST_RUN(test_open_add_stats);
     TEST_RUN(test_cosine_ranks_by_vector);

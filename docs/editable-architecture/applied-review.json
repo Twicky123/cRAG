@@ -1,0 +1,31 @@
+{
+  "batch_id": "hGSb_oVJQgq8y7wSczcVOg",
+  "submitted_at": "2026-12-06T06:26:49.382Z",
+  "applied_at": "2026-12-06T06:28:36.873649+00:00",
+  "previous_revision": "57dcfbe75602753779df8ba82bf7ccf3d6bf4f3489410addda11d78da13238a5",
+  "applied_revision": "7ec1c11954b9f5ab3f82df744a0bd83bc3c622350c685cb94bb55deed41a954d",
+  "scope": "diagram text only; RAG execution unchanged",
+  "annotations": [
+    {
+      "comment": "既有規則與腳色設定 刪掉",
+      "element_id": "B10",
+      "kind": "node",
+      "label": "Existing System Prompt\n既有規則與角色設定",
+      "suggested_text": ""
+    },
+    {
+      "comment": "刪掉",
+      "element_id": "T02",
+      "kind": "text",
+      "label": "記憶重新切塊、相關性權重 W_i 與記憶 System Prompt 為待實作設計",
+      "suggested_text": ""
+    },
+    {
+      "comment": "刪掉",
+      "element_id": "T11",
+      "kind": "text",
+      "label": "來源標籤 S1–S3",
+      "suggested_text": ""
+    }
+  ]
+}

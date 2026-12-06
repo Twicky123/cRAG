@@ -1,0 +1,503 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="crag-architecture" name="cRAG 三步驟架構">
+    <mxGraphModel dx="2112" dy="1344" grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="2112" pageHeight="1344" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="group-1" value="" style="rounded=1;arcSize=2;dashed=1;fillColor=#ffffff;strokeColor=#4d4d4d;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38.4" y="100.8" width="2035.2" height="326.4" />
+        </mxCell>
+        <mxCell id="group-2" value="" style="rounded=1;arcSize=2;dashed=1;fillColor=#ffffff;strokeColor=#4d4d4d;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38.4" y="460.8" width="1483.2" height="830.4" />
+        </mxCell>
+        <mxCell id="group-3" value="" style="rounded=1;arcSize=2;dashed=1;fillColor=#ffffff;strokeColor=#4d4d4d;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1547.52" y="460.8" width="526.08" height="830.4" />
+        </mxCell>
+        <mxCell id="E01" edge="1" parent="1" source="A01" target="A02" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E02" edge="1" parent="1" source="A02" target="A03" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E03" edge="1" parent="1" source="A03" target="A04" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E04" edge="1" parent="1" source="A04" target="A16" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E05" edge="1" parent="1" source="A16" target="A06" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E06" edge="1" parent="1" source="A03" target="A05" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E07" edge="1" parent="1" source="A05" target="A06" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="792.0" y="410.88" />
+              <mxPoint x="1651.2" y="410.88" />
+              <mxPoint x="1651.2" y="264.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E08" edge="1" parent="1" source="A15" target="A16" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=0.50000;exitY=0.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=1.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1322.4" y="307.2" />
+              <mxPoint x="1456.8" y="307.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E09" edge="1" parent="1" target="B01" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="127.68" y="590.4" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E10" edge="1" parent="1" source="B01" target="B02" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E11" edge="1" parent="1" source="B02" target="B11" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E12" edge="1" parent="1" source="A06" target="B11" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#79539e;strokeWidth=1.5;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=-0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1864.8" y="441.6" />
+              <mxPoint x="1488.0" y="441.6" />
+              <mxPoint x="1488.0" y="465.6" />
+              <mxPoint x="1300.8" y="465.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E13" edge="1" parent="1" source="B01" target="B03" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#6886a3;strokeWidth=1.5;dashed=1;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=-0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E14" edge="1" parent="1" source="B03" target="B04" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E15" edge="1" parent="1" source="B04" target="A08" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="652.8" y="816.0" />
+              <mxPoint x="652.8" y="732.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E16" edge="1" parent="1" source="A08" target="A11" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1003.2" y="732.0" />
+              <mxPoint x="1003.2" y="835.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E17" edge="1" parent="1" source="B04" target="A09" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="652.8" y="816.0" />
+              <mxPoint x="652.8" y="830.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E18" edge="1" parent="1" source="A09" target="A11" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1003.2" y="830.4" />
+              <mxPoint x="1003.2" y="835.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E19" edge="1" parent="1" source="B04" target="A10" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="652.8" y="816.0" />
+              <mxPoint x="652.8" y="931.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E20" edge="1" parent="1" source="A10" target="A11" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1003.2" y="931.2" />
+              <mxPoint x="1003.2" y="835.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E21" edge="1" parent="1" source="A11" target="B02" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=0.50000;exitY=0.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=1.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1212.0" y="768.0" />
+              <mxPoint x="1089.6" y="768.0" />
+              <mxPoint x="1089.6" y="662.4" />
+              <mxPoint x="871.2" y="662.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E22" edge="1" parent="1" source="B11" target="B06" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=-0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E23" edge="1" parent="1" source="B06" target="B07" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.50000;entryY=-0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1492.8" y="722.4" />
+              <mxPoint x="1492.8" y="1008.0" />
+              <mxPoint x="1300.8" y="1008.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E24" edge="1" parent="1" source="A11" target="B07" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#6886a3;strokeWidth=1.5;dashed=1;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=1.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1473.6" y="835.2" />
+              <mxPoint x="1473.6" y="1104.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E25" edge="1" parent="1" source="B08" target="B09" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="465.6" y="1156.8" />
+              <mxPoint x="465.6" y="1185.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E26" edge="1" parent="1" source="B09" target="B14" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="859.2" y="1185.6" />
+              <mxPoint x="859.2" y="1092.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E27" edge="1" parent="1" source="B09" target="B15" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="859.2" y="1185.6" />
+              <mxPoint x="859.2" y="1221.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E28" edge="1" parent="1" source="B14" target="B07" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1128.0" y="1092.0" />
+              <mxPoint x="1128.0" y="1104.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E29" edge="1" parent="1" source="B15" target="B07" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.50000;entryY=1.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1300.8" y="1221.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E30" edge="1" parent="1" source="B01" target="B09" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#6886a3;strokeWidth=1.5;dashed=1;exitX=0.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.50000;entryY=0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="67.2" y="590.4" />
+              <mxPoint x="67.2" y="984.0" />
+              <mxPoint x="475.2" y="984.0" />
+              <mxPoint x="475.2" y="1099.2" />
+              <mxPoint x="662.4" y="1099.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E31" edge="1" parent="1" source="B10" target="B07" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="916.8" y="1039.2" />
+              <mxPoint x="916.8" y="1022.4" />
+              <mxPoint x="1123.2" y="1022.4" />
+              <mxPoint x="1123.2" y="1104.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E32" edge="1" parent="1" source="B09" target="B02" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#6886a3;strokeWidth=1.5;dashed=1;exitX=0.50000;exitY=0.00000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="662.4" y="1099.2" />
+              <mxPoint x="643.2" y="1099.2" />
+              <mxPoint x="643.2" y="648.0" />
+              <mxPoint x="624.0" y="648.0" />
+              <mxPoint x="624.0" y="590.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E33" edge="1" parent="1" source="B02" target="B07" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#6886a3;strokeWidth=1.5;dashed=1;exitX=0.50000;exitY=-0.00000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="871.2" y="480.0" />
+              <mxPoint x="1118.4" y="480.0" />
+              <mxPoint x="1118.4" y="1104.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E34" edge="1" parent="1" source="B07" target="C01" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=1.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.00000;entryY=0.50000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1516.8" y="1104.0" />
+              <mxPoint x="1516.8" y="621.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E35" edge="1" parent="1" source="C01" target="C02" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E36" edge="1" parent="1" source="C02" target="C03" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#3c424c;strokeWidth=1.5;exitX=0.50000;exitY=1.00000;exitDx=0;exitDy=0;entryX=0.50000;entryY=0.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="E37" edge="1" parent="1" source="C02" target="B08" style="edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeColor=#6886a3;strokeWidth=1.5;dashed=1;exitX=0.00000;exitY=0.50000;exitDx=0;exitDy=0;entryX=0.50000;entryY=1.00000;entryDx=0;entryDy=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1579.2" y="856.8" />
+              <mxPoint x="1579.2" y="1262.4" />
+              <mxPoint x="273.6" y="1262.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <object id="A01" label="既有知識庫來源&#10;FiQA 純文字語料" node_key="corpus" stage="Step 1" annotation="" tags="A01">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#fff8e5;strokeColor=#cb9d38;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="81.6" y="192.0" width="220.79999999999998" height="96.0" />
+          </mxCell>
+        </object>
+        <mxCell id="A01-tag" value="A01" vertex="1" parent="A01" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#cb9d38;fontColor=#cb9d38;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A02" label="Parse&#10;讀取語料與文件 ID" node_key="parse" stage="Step 1" annotation="" tags="A02">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eef5fd;strokeColor=#4e83bd;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="369.6" y="192.0" width="220.79999999999998" height="96.0" />
+          </mxCell>
+        </object>
+        <mxCell id="A02-tag" value="A02" vertex="1" parent="A02" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#4e83bd;fontColor=#4e83bd;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A03" label="Chunk&#10;文字切塊・保留來源 ID" node_key="chunk" stage="Step 1" annotation="" tags="A03">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eef5fd;strokeColor=#4e83bd;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="657.5999999999999" y="192.0" width="268.79999999999995" height="96.0" />
+          </mxCell>
+        </object>
+        <mxCell id="A03-tag" value="A03" vertex="1" parent="A03" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#4e83bd;fontColor=#4e83bd;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A04" label="Embedding Model&#10;bge-m3・1024 維" node_key="embed" stage="Step 1" annotation="" tags="A04">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#fff0ef;strokeColor=#bd615d;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="993.5999999999999" y="192.0" width="254.39999999999998" height="96.0" />
+          </mxCell>
+        </object>
+        <mxCell id="A04-tag" value="A04" vertex="1" parent="A04" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#bd615d;fontColor=#bd615d;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A16" label="HNSW Graph&#10;持久化節點與連線" node_key="graph" stage="Step 1" annotation="" tags="A16">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eff7e9;strokeColor=#7d9f5c;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1324.8000000000002" y="192.0" width="264.0" height="96.0" />
+          </mxCell>
+        </object>
+        <mxCell id="A16-tag" value="A16" vertex="1" parent="A16" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#7d9f5c;fontColor=#7d9f5c;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A06" label="FiQA SQLite&#10;Chunks＋Vectors&#10;HNSW＋FTS5" node_key="index" stage="Step 1" annotation="" tags="A06">
+          <mxCell style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=18;whiteSpace=wrap;html=0;fillColor=#f3eefb;strokeColor=#79539e;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1728.0" y="177.60000000000002" width="273.6" height="172.8" />
+          </mxCell>
+        </object>
+        <mxCell id="A06-tag" value="A06" vertex="1" parent="A06" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#79539e;fontColor=#79539e;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A05" label="FTS5 文字索引&#10;供 BM25 查詢" node_key="fts" stage="Step 1" annotation="" tags="A05">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eff7e9;strokeColor=#7d9f5c;fontFamily=Microsoft JhengHei;fontSize=14.7;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="657.5999999999999" y="331.20000000000005" width="268.79999999999995" height="67.19999999999999" />
+          </mxCell>
+        </object>
+        <mxCell id="A05-tag" value="A05" vertex="1" parent="A05" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#7d9f5c;fontColor=#7d9f5c;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A15" label="資料異動 → 標記失效 → 重建圖&#10;保存索引版本與原文來源" node_key="version" stage="Step 1" annotation="" tags="A15">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f3f5f7;strokeColor=#718095;fontFamily=Microsoft JhengHei;fontSize=13.3;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1056.0" y="331.20000000000005" width="532.8" height="67.19999999999999" />
+          </mxCell>
+        </object>
+        <mxCell id="A15-tag" value="A15" vertex="1" parent="A15" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#718095;fontColor=#718095;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B01" label="Prompt / Query&#10;使用者最新問題" node_key="query" stage="Step 2" annotation="" tags="B01">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#fff8e5;strokeColor=#cb9d38;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="172.8" y="542.4000000000001" width="249.60000000000002" height="96.0" />
+          </mxCell>
+        </object>
+        <mxCell id="B01-tag" value="B01" vertex="1" parent="B01" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#cb9d38;fontColor=#cb9d38;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B02" label="Query / Retrieval Supervisor&#10;問題＋附件＋相關記憶&#10;Rewrite・最多 3 個子問題" node_key="supervisor" stage="Step 2" annotation="" tags="B02">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#fff8e5;strokeColor=#cb9d38;fontFamily=Microsoft JhengHei;fontSize=14.7;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="691.2" y="537.5999999999999" width="360.0" height="105.60000000000001" />
+          </mxCell>
+        </object>
+        <mxCell id="B02-tag" value="B02" vertex="1" parent="B02" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#cb9d38;fontColor=#cb9d38;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B11" label="Knowledge Retrieval Agent&#10;bge-m3 查詢向量&#10;同一 FiQA：HNSW＋BM25" node_key="retrieval" stage="Step 2" annotation="" tags="B11">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eff7e9;strokeColor=#7d9f5c;fontFamily=Microsoft JhengHei;fontSize=14.7;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1152.0" y="537.5999999999999" width="297.6" height="105.60000000000001" />
+          </mxCell>
+        </object>
+        <mxCell id="B11-tag" value="B11" vertex="1" parent="B11" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#7d9f5c;fontColor=#7d9f5c;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B03" label="使用者提問附件（選填）&#10;PDF・PNG / JPG・MD&#10;不加入知識庫索引" node_key="attachments" stage="Step 2" annotation="" tags="B03">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#fff8e5;strokeColor=#cb9d38;fontFamily=Microsoft JhengHei;fontSize=14.7;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="91.19999999999999" y="763.2" width="244.79999999999998" height="105.60000000000001" />
+          </mxCell>
+        </object>
+        <mxCell id="B03-tag" value="B03" vertex="1" parent="B03" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#cb9d38;fontColor=#cb9d38;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B04" label="Attachment Supervisor&#10;型別檢查・分派解析" node_key="dispatcher" stage="Step 2" annotation="" tags="B04">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eef5fd;strokeColor=#4e83bd;fontFamily=Microsoft JhengHei;fontSize=14.7;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="379.20000000000005" y="763.2" width="244.79999999999998" height="105.60000000000001" />
+          </mxCell>
+        </object>
+        <mxCell id="B04-tag" value="B04" vertex="1" parent="B04" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#4e83bd;fontColor=#4e83bd;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A08" label="Markdown Parser&#10;本機解析・保留結構" node_key="md" stage="Step 2" annotation="" tags="A08">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eef5fd;strokeColor=#4e83bd;fontFamily=Microsoft JhengHei;fontSize=13.3;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="691.2" y="700.8" width="273.6" height="62.400000000000006" />
+          </mxCell>
+        </object>
+        <mxCell id="A08-tag" value="A08" vertex="1" parent="A08" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#4e83bd;fontColor=#4e83bd;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A09" label="PDF Parser Agent&#10;LlamaParse・頁面／表格" node_key="pdf" stage="Step 2" annotation="" tags="A09">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eff7e9;strokeColor=#7d9f5c;fontFamily=Microsoft JhengHei;fontSize=13.3;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="691.2" y="796.8000000000001" width="273.6" height="67.19999999999999" />
+          </mxCell>
+        </object>
+        <mxCell id="A09-tag" value="A09" vertex="1" parent="A09" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#7d9f5c;fontColor=#7d9f5c;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A10" label="Image Parser Agent&#10;LlamaParse・圖像文字化" node_key="image" stage="Step 2" annotation="" tags="A10">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eff7e9;strokeColor=#7d9f5c;fontFamily=Microsoft JhengHei;fontSize=13.3;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="691.2" y="897.6000000000001" width="273.6" height="67.19999999999999" />
+          </mxCell>
+        </object>
+        <mxCell id="A10-tag" value="A10" vertex="1" parent="A10" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#7d9f5c;fontColor=#7d9f5c;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="A11" label="Attachment Rewrite Agent&#10;Ollama 理解／整理附件&#10;保留原文・頁碼・附件 ID" node_key="rewrite" stage="Step 2" annotation="" tags="A11">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eff7e9;strokeColor=#7d9f5c;fontFamily=Microsoft JhengHei;fontSize=14.7;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1041.6" y="787.1999999999999" width="340.79999999999995" height="96.0" />
+          </mxCell>
+        </object>
+        <mxCell id="A11-tag" value="A11" vertex="1" parent="A11" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#7d9f5c;fontColor=#7d9f5c;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B06" label="Evidence Coordinator&#10;RRF・去重・保留證據來源" node_key="fusion" stage="Step 2" annotation="" tags="B06">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eef5fd;strokeColor=#4e83bd;fontFamily=Microsoft JhengHei;fontSize=13.3;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1152.0" y="691.1999999999999" width="297.6" height="62.400000000000006" />
+          </mxCell>
+        </object>
+        <mxCell id="B06-tag" value="B06" vertex="1" parent="B06" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#4e83bd;fontColor=#4e83bd;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B07" label="Context Assembly&#10;問題＋FiQA 證據 [S]&#10;本次附件原文 [A]＋記憶／規則" node_key="context" stage="Step 2" annotation="" tags="B07">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eff7e9;strokeColor=#7d9f5c;fontFamily=Microsoft JhengHei;fontSize=14.7;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1152.0" y="1041.6" width="297.6" height="124.80000000000001" />
+          </mxCell>
+        </object>
+        <mxCell id="B07-tag" value="B07" vertex="1" parent="B07" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#7d9f5c;fontColor=#7d9f5c;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B08" label="Conversation Memory&#10;歷史 Query＋Response／摘要&#10;SQLite 持久化向量快取" node_key="memory" stage="Step 2" annotation="" tags="B08">
+          <mxCell style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=18;whiteSpace=wrap;html=0;fillColor=#f3eefb;strokeColor=#79539e;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="100.80000000000001" y="1084.8000000000002" width="345.6" height="144.0" />
+          </mxCell>
+        </object>
+        <mxCell id="B08-tag" value="B08" vertex="1" parent="B08" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#79539e;fontColor=#79539e;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B09" label="Memory Relevance&#10;cosine(Memory, latest input)&#10;threshold = 0.70" node_key="weights" stage="Step 2" annotation="" tags="B09">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eef5fd;strokeColor=#4e83bd;fontFamily=Microsoft JhengHei;fontSize=14.7;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="489.59999999999997" y="1128.0" width="345.6" height="115.19999999999999" />
+          </mxCell>
+        </object>
+        <mxCell id="B09-tag" value="B09" vertex="1" parent="B09" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#4e83bd;fontColor=#4e83bd;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B14" label="Primary Memory&#10;similarity &gt;= 0.70&#10;80% 記憶配額" node_key="primary" stage="Step 2" annotation="" tags="B14">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eff7e9;strokeColor=#7d9f5c;fontFamily=Microsoft JhengHei;fontSize=13.3;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="883.1999999999999" y="1056.0" width="216.0" height="72.0" />
+          </mxCell>
+        </object>
+        <mxCell id="B14-tag" value="B14" vertex="1" parent="B14" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#7d9f5c;fontColor=#7d9f5c;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B15" label="Recent Context&#10;similarity &lt; 0.70&#10;20% 記憶配額" node_key="secondary" stage="Step 2" annotation="" tags="B15">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f3f5f7;strokeColor=#718095;fontFamily=Microsoft JhengHei;fontSize=13.3;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="883.1999999999999" y="1185.6" width="216.0" height="72.0" />
+          </mxCell>
+        </object>
+        <mxCell id="B15-tag" value="B15" vertex="1" parent="B15" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#718095;fontColor=#718095;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="B10" label="Existing System Prompt" node_key="system" stage="Step 2" annotation="" tags="B10">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#f3f5f7;strokeColor=#718095;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="513.5999999999999" y="1003.1999999999999" width="297.6" height="72.0" />
+          </mxCell>
+        </object>
+        <mxCell id="B10-tag" value="B10" vertex="1" parent="B10" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#718095;fontColor=#718095;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="C01" label="LLM Generator&#10;Ollama · qwen2.5:3b&#10;依據證據與附件原文回答" node_key="llm" stage="Step 3" annotation="" tags="C01">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#fff0ef;strokeColor=#bd615d;fontFamily=Microsoft JhengHei;fontSize=17.3;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1612.8000000000002" y="561.5999999999999" width="393.59999999999997" height="120.0" />
+          </mxCell>
+        </object>
+        <mxCell id="C01-tag" value="C01" vertex="1" parent="C01" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#bd615d;fontColor=#bd615d;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="C02" label="保存 Query／Response&#10;附件 ID・來源・執行耗時&#10;Memory 相關性分數" node_key="save" stage="Step 3" annotation="" tags="C02">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#eef5fd;strokeColor=#4e83bd;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1612.8000000000002" y="796.8000000000001" width="393.59999999999997" height="120.0" />
+          </mxCell>
+        </object>
+        <mxCell id="C02-tag" value="C02" vertex="1" parent="C02" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#4e83bd;fontColor=#4e83bd;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <object id="C03" label="Response + Citations&#10;[S] 知識庫來源&#10;[A] 附件檔名／頁碼" node_key="answer" stage="Step 3" annotation="" tags="C03">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;fillColor=#fff8e5;strokeColor=#cb9d38;fontFamily=Microsoft JhengHei;fontSize=16.0;spacing=5;" vertex="1" parent="1">
+            <mxGeometry as="geometry" x="1612.8000000000002" y="1051.1999999999998" width="393.59999999999997" height="124.80000000000001" />
+          </mxCell>
+        </object>
+        <mxCell id="C03-tag" value="C03" vertex="1" parent="C03" connectable="0" style="rounded=1;html=0;fillColor=#ffffff;strokeColor=#cb9d38;fontColor=#cb9d38;fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;">
+          <mxGeometry as="geometry" x="4" y="-26" width="54" height="23" />
+        </mxCell>
+        <mxCell id="T01" value="cRAG 系統架構：知識庫檢索＋多模態提問附件" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Microsoft JhengHei;fontSize=29.3;fontColor=#17202c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="476.0" y="-3.2" width="1160" height="64" />
+        </mxCell>
+        <mxCell id="T02" value="Step 1：既有知識庫的索引建置  /  Knowledge Ingestion" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Microsoft JhengHei;fontSize=21.3;fontColor=#17202c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="57.6" y="97.6" width="720" height="64" />
+        </mxCell>
+        <mxCell id="T03" value="Step 2：問題／附件理解、知識庫檢索與上下文組合  /  Retrieval" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Microsoft JhengHei;fontSize=20.0;fontColor=#17202c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="57.6" y="457.6" width="720" height="64" />
+        </mxCell>
+        <mxCell id="T04" value="Step 3：生成  /  Generation" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Microsoft JhengHei;fontSize=21.3;fontColor=#17202c;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1566.72" y="457.6" width="720" height="64" />
+        </mxCell>
+        <mxCell id="T05" value="附件僅供本次問題理解&#10;解析結果不寫入 FiQA 索引" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Microsoft JhengHei;fontSize=13.3;fontColor=#667081;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="72.0" y="678.4" width="720" height="64" />
+        </mxCell>
+        <mxCell id="T06" value="知識庫與附件&#10;分別保留引用標籤" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Microsoft JhengHei;fontSize=13.3;fontColor=#667081;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="916.8" y="904.0" width="720" height="64" />
+        </mxCell>
+        <mxCell id="T07" value="Memory 門檻：cosine 0.70；主要配額 80%，次要配額上限 20%。附件與知識庫原文分開保存。" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Microsoft JhengHei;fontSize=12.0;fontColor=#667081;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="696.0" y="1293.76" width="720" height="64" />
+        </mxCell>
+        <mxCell id="actor-1" value="使用者" style="shape=umlActor;html=0;verticalLabelPosition=bottom;verticalAlign=top;fillColor=none;strokeColor=#303947;fontFamily=Microsoft JhengHei;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="67.2" y="541.44" width="57.6" height="105.6" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

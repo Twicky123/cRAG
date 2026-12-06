@@ -467,7 +467,11 @@ int cmd_index(int argc, char **argv) {
     int files_removed = 0, chunks_removed = 0;
     store_sweep_missing(&store, g_walk.run_ts, &files_removed, &chunks_removed);
 
-    store_commit(&store);
+    int graph_error = store_commit(&store) != 0;
+    crag_store_stats_t graph_stats;
+    if (!graph_error && store_stats(&store,&graph_stats)==0 && graph_stats.dim>0)
+        graph_error = store_hnsw_prepare(&store,graph_stats.dim)!=0;
+    if (graph_error) fprintf(stderr,"index: HNSW preparation failed; graph remains stale\n");
 
     embed_pool_destroy(g_walk.pool);
     g_walk.pool = NULL;
@@ -498,5 +502,6 @@ int cmd_index(int argc, char **argv) {
        silent data loss by checking for non-zero. */
     if (g_walk.total_chunks == 0 && g_walk.total_errors > 0) return 4;
     if (g_walk.files_fully_dropped > 0) return 5;
+    if (graph_error) return 6;
     return 0;
 }

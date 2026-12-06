@@ -72,19 +72,26 @@ int crag_db_commit(crag_db_t *db) {
     return store_commit(&db->store) == 0 ? CRAG_OK : CRAG_EDB;
 }
 
+int crag_db_prepare_hnsw(crag_db_t *db) {
+    if (!db) return CRAG_EINVAL;
+    if (!db->dim) return CRAG_OK;
+    return store_hnsw_prepare(&db->store,db->dim)==0 ? CRAG_OK : CRAG_EDB;
+}
+
 /* Which inputs each mode needs. */
 static int check_query(const crag_db_t *db, crag_mode_t mode,
                        const float *qvec, int qdim, const char *qtext, int k) {
     if (k <= 0 || k > CRAG_LIB_K_MAX) return CRAG_EINVAL;
     if (mode != CRAG_MODE_COSINE && mode != CRAG_MODE_BM25 &&
-        mode != CRAG_MODE_HYBRID)
+        mode != CRAG_MODE_HYBRID && mode != CRAG_MODE_HNSW &&
+        mode != CRAG_MODE_HYBRID_HNSW)
         return CRAG_EINVAL;
     if (mode != CRAG_MODE_BM25) {
         if (!qvec) return CRAG_EINVAL;
         int rc = check_dim(db, qdim);
         if (rc != CRAG_OK) return rc;
     }
-    if (mode != CRAG_MODE_COSINE && !qtext) return CRAG_EINVAL;
+    if (mode != CRAG_MODE_COSINE && mode != CRAG_MODE_HNSW && !qtext) return CRAG_EINVAL;
     return CRAG_OK;
 }
 
@@ -96,6 +103,10 @@ static int run_search(crag_db_t *db, crag_mode_t mode, const float *qvec,
         return store_search(&db->store, qvec, qdim, k, res, flat);
     if (mode == CRAG_MODE_BM25)
         return store_search_bm25(&db->store, qtext, k, res, flat);
+    if (mode == CRAG_MODE_HNSW)
+        return store_search_hnsw(&db->store,qvec,qdim,k,res,flat);
+    if (mode == CRAG_MODE_HYBRID_HNSW)
+        return store_search_hybrid_hnsw(&db->store,qvec,qdim,qtext,k,res,fused);
     return store_search_hybrid(&db->store, qvec, qdim, qtext, k, res, fused);
 }
 
@@ -105,7 +116,7 @@ static void fill_hit(crag_hit_t *h, crag_chunk_t *c, crag_mode_t mode,
     h->source = c->source;           /* ownership moves to the hit */
     h->text   = c->text;
     c->source = c->text = NULL;
-    if (mode == CRAG_MODE_COSINE) {
+    if (mode == CRAG_MODE_COSINE || mode == CRAG_MODE_HNSW) {
         h->score = h->cosine = flat;
         h->bm25 = 0.0f;
     } else if (mode == CRAG_MODE_BM25) {

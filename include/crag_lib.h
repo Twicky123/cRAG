@@ -3,8 +3,8 @@
  * The `crag` program embeds, chunks and generates; this API is the part
  * underneath that is worth linking from other code (and from Python, see
  * python/): an on-disk index of text chunks with their vectors, searched
- * by exact cosine, BM25 (SQLite FTS5) or both fused with Reciprocal Rank
- * Fusion. Bring your own vectors: the library never calls an embedder.
+ * by exact cosine, approximate HNSW, BM25 (SQLite FTS5), or vector/lexical
+ * fusion. Bring your own vectors: the library never calls an embedder.
  *
  * Ownership rules (the same for every function):
  *   - pointers passed IN are borrowed for the duration of the call only;
@@ -28,7 +28,7 @@ extern "C" {
 #endif
 
 /* Version of this API (independent of the crag program's version). */
-#define CRAG_LIB_VERSION "1.0.0"
+#define CRAG_LIB_VERSION "1.1.0"
 
 typedef struct crag_db crag_db_t;
 
@@ -36,6 +36,8 @@ typedef enum {
     CRAG_MODE_COSINE = 0,   /* exact scan; needs a query vector            */
     CRAG_MODE_BM25   = 1,   /* FTS5 BM25; needs query text, no vector      */
     CRAG_MODE_HYBRID = 2,   /* RRF over both; needs vector and text        */
+    CRAG_MODE_HNSW = 3,     /* approximate cosine; needs query vector     */
+    CRAG_MODE_HYBRID_HNSW = 4, /* RRF over HNSW and BM25                   */
 } crag_mode_t;
 
 typedef struct {
@@ -62,9 +64,12 @@ int crag_db_add(crag_db_t *db, const char *source, const char *text,
                 const float *vec, int dim);
 int crag_db_begin(crag_db_t *db);
 int crag_db_commit(crag_db_t *db);
+/* Maintenance: persist/rebuild HNSW for the current chunks. A no-op when
+ * empty. HNSW search also prepares lazily if needed; may write the DB. */
+int crag_db_prepare_hnsw(crag_db_t *db);
 
-/* Top-`k` search. `qvec` / `qdim` are needed for COSINE and HYBRID,
- * `qtext` for BM25 and HYBRID (pass NULL where unused). On CRAG_OK
+/* Top-`k` search. `qvec` / `qdim` are needed for every mode except BM25;
+ * `qtext` for BM25 and both hybrid modes (pass NULL where unused). On CRAG_OK
  * *out_hits holds *out_n (<= k) hits, best first, to be released with
  * crag_hits_free; with no match *out_n is 0 and *out_hits NULL. */
 int crag_db_search(crag_db_t *db, crag_mode_t mode,

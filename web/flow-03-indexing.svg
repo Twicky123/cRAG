@@ -1,0 +1,282 @@
+<svg role="img" aria-label="離線文件索引與持久化 HNSW 更新流程" width="884pt" height="1982pt"
+ viewBox="0.00 0.00 884.00 1982.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="03-indexing-graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 1957)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-25.2,25.2 -25.2,-1957 858.61,-1957 858.61,25.2 -25.2,25.2"/>
+<text xml:space="preserve" text-anchor="middle" x="416.71" y="-1911.6" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="18.00">離線文件索引與持久化 HNSW 更新流程</text>
+<!-- start -->
+<g id="03-indexing-node1" class="node">
+<title>start</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M308.69,-1902.2C308.69,-1902.2 100.13,-1902.2 100.13,-1902.2 94.13,-1902.2 88.13,-1896.2 88.13,-1890.2 88.13,-1890.2 88.13,-1857.56 88.13,-1857.56 88.13,-1851.56 94.13,-1845.56 100.13,-1845.56 100.13,-1845.56 308.69,-1845.56 308.69,-1845.56 314.69,-1845.56 320.69,-1851.56 320.69,-1857.56 320.69,-1857.56 320.69,-1890.2 320.69,-1890.2 320.69,-1896.2 314.69,-1902.2 308.69,-1902.2"/>
+<text xml:space="preserve" text-anchor="middle" x="204.41" y="-1878.08" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">準備 FiQA corpus 與文字檔</text>
+<text xml:space="preserve" text-anchor="middle" x="204.41" y="-1861.28" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">目前 57,600 個非空內容檔案</text>
+</g>
+<!-- open -->
+<g id="03-indexing-node2" class="node">
+<title>open</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M371.69,-1800.56C371.69,-1800.56 37.13,-1800.56 37.13,-1800.56 31.13,-1800.56 25.13,-1794.56 25.13,-1788.56 25.13,-1788.56 25.13,-1739.12 25.13,-1739.12 25.13,-1733.12 31.13,-1727.12 37.13,-1727.12 37.13,-1727.12 371.69,-1727.12 371.69,-1727.12 377.69,-1727.12 383.69,-1733.12 383.69,-1739.12 383.69,-1739.12 383.69,-1788.56 383.69,-1788.56 383.69,-1794.56 377.69,-1800.56 371.69,-1800.56"/>
+<text xml:space="preserve" text-anchor="middle" x="204.41" y="-1776.44" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">crag index：開 DB、啟動 embedding backend</text>
+<text xml:space="preserve" text-anchor="middle" x="204.41" y="-1759.64" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">files / chunks / FTS5 / HNSW tables</text>
+<text xml:space="preserve" text-anchor="middle" x="204.41" y="-1742.84" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">開啟索引交易；掃描符合副檔名的檔案</text>
+</g>
+<!-- start&#45;&gt;open -->
+<g id="03-indexing-edge1" class="edge">
+<title>start&#45;&gt;open</title>
+<path fill="none" stroke="#60748c" d="M204.41,-1845.06C204.41,-1834.39 204.41,-1821.94 204.41,-1810.06"/>
+<polygon fill="#60748c" stroke="#60748c" points="207.04,-1810.15 204.41,-1802.65 201.79,-1810.15 207.04,-1810.15"/>
+</g>
+<!-- current -->
+<g id="03-indexing-node3" class="node">
+<title>current</title>
+<path fill="#fff1cc" stroke="#bc9135" stroke-width="1.2" d="M192.85,-1678.92C192.85,-1678.92 11.56,-1628.68 11.56,-1628.68 5.78,-1627.08 5.78,-1623.88 11.56,-1622.28 11.56,-1622.28 192.85,-1572.04 192.85,-1572.04 198.63,-1570.44 210.19,-1570.44 215.97,-1572.04 215.97,-1572.04 397.26,-1622.28 397.26,-1622.28 403.04,-1623.88 403.04,-1627.08 397.26,-1628.68 397.26,-1628.68 215.97,-1678.92 215.97,-1678.92 210.19,-1680.52 198.63,-1680.52 192.85,-1678.92"/>
+<text xml:space="preserve" text-anchor="middle" x="204.41" y="-1629.68" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">path + mtime + size 未改變？</text>
+<text xml:space="preserve" text-anchor="middle" x="204.41" y="-1612.88" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">&#45;&#45;force 可繞過此判斷</text>
+</g>
+<!-- open&#45;&gt;current -->
+<g id="03-indexing-edge2" class="edge">
+<title>open&#45;&gt;current</title>
+<path fill="none" stroke="#60748c" d="M204.41,-1726.66C204.41,-1715.8 204.41,-1703.54 204.41,-1691.42"/>
+<polygon fill="#60748c" stroke="#60748c" points="207.04,-1691.66 204.41,-1684.16 201.79,-1691.66 207.04,-1691.66"/>
+</g>
+<!-- skip -->
+<g id="03-indexing-node4" class="node">
+<title>skip</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M263.21,-1427C263.21,-1427 85.61,-1427 85.61,-1427 79.61,-1427 73.61,-1421 73.61,-1415 73.61,-1415 73.61,-1382.36 73.61,-1382.36 73.61,-1376.36 79.61,-1370.36 85.61,-1370.36 85.61,-1370.36 263.21,-1370.36 263.21,-1370.36 269.21,-1370.36 275.21,-1376.36 275.21,-1382.36 275.21,-1382.36 275.21,-1415 275.21,-1415 275.21,-1421 269.21,-1427 263.21,-1427"/>
+<text xml:space="preserve" text-anchor="middle" x="174.41" y="-1402.88" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">更新本輪 seen 標記</text>
+<text xml:space="preserve" text-anchor="middle" x="174.41" y="-1386.08" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">略過切塊及 embedding</text>
+</g>
+<!-- current&#45;&gt;skip -->
+<g id="03-indexing-edge3" class="edge">
+<title>current&#45;&gt;skip</title>
+<path fill="none" stroke="#60748c" d="M197.19,-1570.35C191.64,-1528.79 184.13,-1472.54 179.28,-1436.18"/>
+<polygon fill="#60748c" stroke="#60748c" points="181.9,-1435.97 178.31,-1428.88 176.7,-1436.67 181.9,-1435.97"/>
+<text xml:space="preserve" text-anchor="start" x="196.85" y="-1532.84" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">是</text>
+</g>
+<!-- delete -->
+<g id="03-indexing-node5" class="node">
+<title>delete</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M499.89,-1505.64C499.89,-1505.64 240.93,-1505.64 240.93,-1505.64 234.93,-1505.64 228.93,-1499.64 228.93,-1493.64 228.93,-1493.64 228.93,-1461 228.93,-1461 228.93,-1455 234.93,-1449 240.93,-1449 240.93,-1449 499.89,-1449 499.89,-1449 505.89,-1449 511.89,-1455 511.89,-1461 511.89,-1461 511.89,-1493.64 511.89,-1493.64 511.89,-1499.64 505.89,-1505.64 499.89,-1505.64"/>
+<text xml:space="preserve" text-anchor="middle" x="370.41" y="-1481.52" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">新檔／異動：刪除該來源舊 chunks</text>
+<text xml:space="preserve" text-anchor="middle" x="370.41" y="-1464.72" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">DELETE trigger 使圖 revision +1</text>
+</g>
+<!-- current&#45;&gt;delete -->
+<g id="03-indexing-edge4" class="edge">
+<title>current&#45;&gt;delete</title>
+<path fill="none" stroke="#60748c" d="M252.87,-1581.81C278.24,-1559.48 308.84,-1532.53 332.47,-1511.73"/>
+<polygon fill="#60748c" stroke="#60748c" points="333.9,-1513.96 337.8,-1507.04 330.43,-1510.02 333.9,-1513.96"/>
+<text xml:space="preserve" text-anchor="start" x="314.98" y="-1532.84" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">否</text>
+</g>
+<!-- next -->
+<g id="03-indexing-node11" class="node">
+<title>next</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M441.45,-831.96C441.45,-831.96 221.37,-831.96 221.37,-831.96 215.37,-831.96 209.37,-825.96 209.37,-819.96 209.37,-819.96 209.37,-787.32 209.37,-787.32 209.37,-781.32 215.37,-775.32 221.37,-775.32 221.37,-775.32 441.45,-775.32 441.45,-775.32 447.45,-775.32 453.45,-781.32 453.45,-787.32 453.45,-787.32 453.45,-819.96 453.45,-819.96 453.45,-825.96 447.45,-831.96 441.45,-831.96"/>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-807.84" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">更新 files 資訊並處理下一檔</text>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-791.04" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">約每 20 檔提交；維持進度記錄</text>
+</g>
+<!-- skip&#45;&gt;next -->
+<g id="03-indexing-edge13" class="edge">
+<title>skip&#45;&gt;next</title>
+<path fill="none" stroke="#60748c" d="M173.04,-1369.91C170.75,-1323.71 166.41,-1236.12 166.41,-1236.12 166.41,-1236.12 166.41,-1236.12 166.41,-930.88 166.41,-930.88 199.41,-895.16 199.41,-895.16 199.41,-895.16 245.58,-863.5 283.31,-837.62"/>
+<polygon fill="#60748c" stroke="#60748c" points="284.78,-839.8 289.48,-833.39 281.81,-835.47 284.78,-839.8"/>
+</g>
+<!-- chunk -->
+<g id="03-indexing-node6" class="node">
+<title>chunk</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M522.09,-1348.36C522.09,-1348.36 230.73,-1348.36 230.73,-1348.36 224.73,-1348.36 218.73,-1342.36 218.73,-1336.36 218.73,-1336.36 218.73,-1270.12 218.73,-1270.12 218.73,-1264.12 224.73,-1258.12 230.73,-1258.12 230.73,-1258.12 522.09,-1258.12 522.09,-1258.12 528.09,-1258.12 534.09,-1264.12 534.09,-1270.12 534.09,-1270.12 534.09,-1336.36 534.09,-1336.36 534.09,-1342.36 528.09,-1348.36 522.09,-1348.36"/>
+<text xml:space="preserve" text-anchor="middle" x="376.41" y="-1324.24" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">chunk_file：解析並分割</text>
+<text xml:space="preserve" text-anchor="middle" x="376.41" y="-1307.44" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">預設上限 2,048 bytes；重疊 200 bytes</text>
+<text xml:space="preserve" text-anchor="middle" x="376.41" y="-1290.64" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">段落／Markdown 標題／HTML 文字</text>
+<text xml:space="preserve" text-anchor="middle" x="376.41" y="-1273.84" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">目前 .txt 以段落合併，過長才滑窗</text>
+</g>
+<!-- delete&#45;&gt;chunk -->
+<g id="03-indexing-edge5" class="edge">
+<title>delete&#45;&gt;chunk</title>
+<path fill="none" stroke="#60748c" d="M371.37,-1448.67C372.23,-1424.2 373.5,-1387.8 374.55,-1357.66"/>
+<polygon fill="#60748c" stroke="#60748c" points="377.16,-1358.04 374.8,-1350.45 371.91,-1357.85 377.16,-1358.04"/>
+</g>
+<!-- embed -->
+<g id="03-indexing-node7" class="node">
+<title>embed</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M533.29,-1213.12C533.29,-1213.12 227.53,-1213.12 227.53,-1213.12 221.53,-1213.12 215.53,-1207.12 215.53,-1201.12 215.53,-1201.12 215.53,-1168.48 215.53,-1168.48 215.53,-1162.48 221.53,-1156.48 227.53,-1156.48 227.53,-1156.48 533.29,-1156.48 533.29,-1156.48 539.29,-1156.48 545.29,-1162.48 545.29,-1168.48 545.29,-1168.48 545.29,-1201.12 545.29,-1201.12 545.29,-1207.12 539.29,-1213.12 533.29,-1213.12"/>
+<text xml:space="preserve" text-anchor="middle" x="380.41" y="-1189" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">Ollama bge&#45;m3 向量化</text>
+<text xml:space="preserve" text-anchor="middle" x="380.41" y="-1172.2" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">1,024 維；依 backend 支援批次或 worker</text>
+</g>
+<!-- chunk&#45;&gt;embed -->
+<g id="03-indexing-edge6" class="edge">
+<title>chunk&#45;&gt;embed</title>
+<path fill="none" stroke="#60748c" d="M377.95,-1257.55C378.34,-1246.03 378.76,-1233.76 379.14,-1222.68"/>
+<polygon fill="#60748c" stroke="#60748c" points="381.77,-1222.8 379.4,-1215.21 376.52,-1222.62 381.77,-1222.8"/>
+</g>
+<!-- retry -->
+<g id="03-indexing-node8" class="node">
+<title>retry</title>
+<path fill="#fff1cc" stroke="#bc9135" stroke-width="1.2" d="M368.86,-1108.22C368.86,-1108.22 250.84,-1074.9 250.84,-1074.9 245.06,-1073.27 245.06,-1070.01 250.84,-1068.38 250.84,-1068.38 368.86,-1035.06 368.86,-1035.06 374.64,-1033.43 386.18,-1033.43 391.96,-1035.06 391.96,-1035.06 509.98,-1068.38 509.98,-1068.38 515.76,-1070.01 515.76,-1073.27 509.98,-1074.9 509.98,-1074.9 391.96,-1108.22 391.96,-1108.22 386.18,-1109.85 374.64,-1109.85 368.86,-1108.22"/>
+<text xml:space="preserve" text-anchor="middle" x="380.41" y="-1067.44" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">embedding 可用？</text>
+</g>
+<!-- embed&#45;&gt;retry -->
+<g id="03-indexing-edge7" class="edge">
+<title>embed&#45;&gt;retry</title>
+<path fill="none" stroke="#60748c" d="M380.41,-1156.04C380.41,-1145.27 380.41,-1132.63 380.41,-1120.5"/>
+<polygon fill="#60748c" stroke="#60748c" points="383.04,-1120.8 380.41,-1113.3 377.79,-1120.8 383.04,-1120.8"/>
+</g>
+<!-- split -->
+<g id="03-indexing-node9" class="node">
+<title>split</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M435.69,-968.6C435.69,-968.6 227.13,-968.6 227.13,-968.6 221.13,-968.6 215.13,-962.6 215.13,-956.6 215.13,-956.6 215.13,-907.16 215.13,-907.16 215.13,-901.16 221.13,-895.16 227.13,-895.16 227.13,-895.16 435.69,-895.16 435.69,-895.16 441.69,-895.16 447.69,-901.16 447.69,-907.16 447.69,-907.16 447.69,-956.6 447.69,-956.6 447.69,-962.6 441.69,-968.6 435.69,-968.6"/>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-944.48" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">過長時嘗試細分</text>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-927.68" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">符合長度條件可遞迴至深度 3</text>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-910.88" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">不可恢復的失敗記錄 dropped</text>
+</g>
+<!-- retry&#45;&gt;split -->
+<g id="03-indexing-edge9" class="edge">
+<title>retry&#45;&gt;split</title>
+<path fill="none" stroke="#60748c" d="M367.66,-1034.8C361.42,-1017.24 353.84,-995.93 347.22,-977.34"/>
+<polygon fill="#60748c" stroke="#60748c" points="349.76,-976.63 344.77,-970.44 344.81,-978.39 349.76,-976.63"/>
+<text xml:space="preserve" text-anchor="start" x="360.38" y="-995.8" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">失敗</text>
+</g>
+<!-- insert -->
+<g id="03-indexing-node10" class="node">
+<title>insert</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M805.25,-968.6C805.25,-968.6 491.57,-968.6 491.57,-968.6 485.57,-968.6 479.57,-962.6 479.57,-956.6 479.57,-956.6 479.57,-907.16 479.57,-907.16 479.57,-901.16 485.57,-895.16 491.57,-895.16 491.57,-895.16 805.25,-895.16 805.25,-895.16 811.25,-895.16 817.25,-901.16 817.25,-907.16 817.25,-907.16 817.25,-956.6 817.25,-956.6 817.25,-962.6 811.25,-968.6 805.25,-968.6"/>
+<text xml:space="preserve" text-anchor="middle" x="648.41" y="-944.48" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">寫入 chunks：source / text / dim / vec</text>
+<text xml:space="preserve" text-anchor="middle" x="648.41" y="-927.68" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">FTS5 INSERT trigger 同步文字索引</text>
+<text xml:space="preserve" text-anchor="middle" x="648.41" y="-910.88" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">HNSW INSERT trigger 提升 revision</text>
+</g>
+<!-- retry&#45;&gt;insert -->
+<g id="03-indexing-edge8" class="edge">
+<title>retry&#45;&gt;insert</title>
+<path fill="none" stroke="#60748c" d="M429.88,-1045.21C469.12,-1025.04 524.72,-996.46 570.02,-973.18"/>
+<polygon fill="#60748c" stroke="#60748c" points="570.95,-975.65 576.42,-969.88 568.55,-970.98 570.95,-975.65"/>
+<text xml:space="preserve" text-anchor="start" x="533.46" y="-995.8" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">成功</text>
+</g>
+<!-- split&#45;&gt;embed -->
+<g id="03-indexing-edge10" class="edge">
+<title>split&#45;&gt;embed</title>
+<path fill="none" stroke="#60748c" d="M448.27,-964.5C457.54,-967.01 463.41,-968.6 463.41,-968.6 463.41,-968.6 545.41,-990.6 545.41,-990.6 545.41,-990.6 545.41,-1009.8 545.41,-1009.8 545.41,-1009.8 537.41,-1111.48 537.41,-1111.48 537.41,-1111.48 491.1,-1132.81 448.78,-1152.31"/>
+<polygon fill="#60748c" stroke="#60748c" points="447.75,-1149.89 442.04,-1155.41 449.95,-1154.66 447.75,-1149.89"/>
+<text xml:space="preserve" text-anchor="start" x="546.57" y="-1067.24" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">可細分</text>
+</g>
+<!-- split&#45;&gt;next -->
+<g id="03-indexing-edge11" class="edge">
+<title>split&#45;&gt;next</title>
+<path fill="none" stroke="#60748c" d="M331.41,-894.7C331.41,-877.98 331.41,-858.16 331.41,-841.37"/>
+<polygon fill="#60748c" stroke="#60748c" points="334.04,-841.41 331.41,-833.91 328.79,-841.41 334.04,-841.41"/>
+<text xml:space="preserve" text-anchor="start" x="334.41" y="-859.16" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">放棄並記錄</text>
+</g>
+<!-- insert&#45;&gt;next -->
+<g id="03-indexing-edge12" class="edge">
+<title>insert&#45;&gt;next</title>
+<path fill="none" stroke="#60748c" d="M557.57,-894.7C510.81,-876.08 454.37,-853.61 409.58,-835.77"/>
+<polygon fill="#60748c" stroke="#60748c" points="410.7,-833.39 402.76,-833.05 408.76,-838.27 410.7,-833.39"/>
+</g>
+<!-- next&#45;&gt;current -->
+<g id="03-indexing-edge14" class="edge">
+<title>next&#45;&gt;current</title>
+<path fill="none" stroke="#60748c" d="M453.89,-826.73C602.5,-853.52 833.41,-895.16 833.41,-895.16 833.41,-895.16 833.41,-968.6 833.41,-968.6 833.41,-968.6 527.41,-1505.64 527.41,-1505.64 527.41,-1505.64 394.9,-1554.39 299.62,-1589.45"/>
+<polygon fill="#60748c" stroke="#60748c" points="298.95,-1586.9 292.81,-1591.95 300.76,-1591.83 298.95,-1586.9"/>
+<text xml:space="preserve" text-anchor="start" x="729.14" y="-1180.4" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">還有檔案</text>
+</g>
+<!-- sweep -->
+<g id="03-indexing-node12" class="node">
+<title>sweep</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M447.21,-712.12C447.21,-712.12 215.61,-712.12 215.61,-712.12 209.61,-712.12 203.61,-706.12 203.61,-700.12 203.61,-700.12 203.61,-650.68 203.61,-650.68 203.61,-644.68 209.61,-638.68 215.61,-638.68 215.61,-638.68 447.21,-638.68 447.21,-638.68 453.21,-638.68 459.21,-644.68 459.21,-650.68 459.21,-650.68 459.21,-700.12 459.21,-700.12 459.21,-706.12 453.21,-712.12 447.21,-712.12"/>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-688" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">掃描結束：清除本輪未見的舊來源</text>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-671.2" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">刪除已移除檔案與舊 chunks</text>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-654.4" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">提交文字與向量資料</text>
+</g>
+<!-- next&#45;&gt;sweep -->
+<g id="03-indexing-edge15" class="edge">
+<title>next&#45;&gt;sweep</title>
+<path fill="none" stroke="#60748c" d="M331.41,-774.94C331.41,-759.22 331.41,-739.17 331.41,-721.26"/>
+<polygon fill="#60748c" stroke="#60748c" points="334.04,-721.69 331.41,-714.19 328.79,-721.69 334.04,-721.69"/>
+<text xml:space="preserve" text-anchor="start" x="334.41" y="-739.32" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">掃描完成</text>
+</g>
+<!-- prepare -->
+<g id="03-indexing-node13" class="node">
+<title>prepare</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M453.69,-593.68C453.69,-593.68 209.13,-593.68 209.13,-593.68 203.13,-593.68 197.13,-587.68 197.13,-581.68 197.13,-581.68 197.13,-549.04 197.13,-549.04 197.13,-543.04 203.13,-537.04 209.13,-537.04 209.13,-537.04 453.69,-537.04 453.69,-537.04 459.69,-537.04 465.69,-543.04 465.69,-549.04 465.69,-549.04 465.69,-581.68 465.69,-581.68 465.69,-587.68 459.69,-593.68 453.69,-593.68"/>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-569.56" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">store_hnsw_prepare：SAVEPOINT</text>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-552.76" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">以目前維度檢查圖狀態</text>
+</g>
+<!-- sweep&#45;&gt;prepare -->
+<g id="03-indexing-edge16" class="edge">
+<title>sweep&#45;&gt;prepare</title>
+<path fill="none" stroke="#60748c" d="M331.41,-638.12C331.41,-626.8 331.41,-614.32 331.41,-602.97"/>
+<polygon fill="#60748c" stroke="#60748c" points="334.04,-603.18 331.41,-595.68 328.79,-603.18 334.04,-603.18"/>
+</g>
+<!-- fresh -->
+<g id="03-indexing-node14" class="node">
+<title>fresh</title>
+<path fill="#fff1cc" stroke="#bc9135" stroke-width="1.2" d="M319.61,-489.87C319.61,-489.87 126.37,-454.37 126.37,-454.37 120.47,-453.28 120.47,-451.12 126.37,-450.03 126.37,-450.03 319.61,-414.53 319.61,-414.53 325.51,-413.44 337.31,-413.44 343.21,-414.53 343.21,-414.53 536.45,-450.03 536.45,-450.03 542.35,-451.12 542.35,-453.28 536.45,-454.37 536.45,-454.37 343.21,-489.87 343.21,-489.87 337.31,-490.96 325.51,-490.96 319.61,-489.87"/>
+<text xml:space="preserve" text-anchor="middle" x="331.41" y="-448" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">圖 revision / format / 結構有效？</text>
+</g>
+<!-- prepare&#45;&gt;fresh -->
+<g id="03-indexing-edge17" class="edge">
+<title>prepare&#45;&gt;fresh</title>
+<path fill="none" stroke="#60748c" d="M331.41,-536.6C331.41,-525.83 331.41,-513.19 331.41,-501.06"/>
+<polygon fill="#60748c" stroke="#60748c" points="334.04,-501.36 331.41,-493.86 328.79,-501.36 334.04,-501.36"/>
+</g>
+<!-- load -->
+<g id="03-indexing-node15" class="node">
+<title>load</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M355.21,-253.72C355.21,-253.72 177.61,-253.72 177.61,-253.72 171.61,-253.72 165.61,-247.72 165.61,-241.72 165.61,-241.72 165.61,-209.08 165.61,-209.08 165.61,-203.08 171.61,-197.08 177.61,-197.08 177.61,-197.08 355.21,-197.08 355.21,-197.08 361.21,-197.08 367.21,-203.08 367.21,-209.08 367.21,-209.08 367.21,-241.72 367.21,-241.72 367.21,-247.72 361.21,-253.72 355.21,-253.72"/>
+<text xml:space="preserve" text-anchor="middle" x="266.41" y="-229.6" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">讀取既有圖</text>
+<text xml:space="preserve" text-anchor="middle" x="266.41" y="-212.8" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">不重新跑 embedding</text>
+</g>
+<!-- fresh&#45;&gt;load -->
+<g id="03-indexing-edge18" class="edge">
+<title>fresh&#45;&gt;load</title>
+<path fill="none" stroke="#60748c" d="M320.6,-413.83C308.47,-371.87 288.91,-304.23 276.91,-262.71"/>
+<polygon fill="#60748c" stroke="#60748c" points="279.49,-262.19 274.89,-255.72 274.45,-263.65 279.49,-262.19"/>
+<text xml:space="preserve" text-anchor="start" x="316.73" y="-376.36" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">是</text>
+</g>
+<!-- rebuild -->
+<g id="03-indexing-node16" class="node">
+<title>rebuild</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M584.69,-349.16C584.69,-349.16 376.13,-349.16 376.13,-349.16 370.13,-349.16 364.13,-343.16 364.13,-337.16 364.13,-337.16 364.13,-287.72 364.13,-287.72 364.13,-281.72 370.13,-275.72 376.13,-275.72 376.13,-275.72 584.69,-275.72 584.69,-275.72 590.69,-275.72 596.69,-281.72 596.69,-287.72 596.69,-287.72 596.69,-337.16 596.69,-337.16 596.69,-343.16 590.69,-349.16 584.69,-349.16"/>
+<text xml:space="preserve" text-anchor="middle" x="480.41" y="-325.04" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">重建該維度所有 chunks 的圖</text>
+<text xml:space="preserve" text-anchor="middle" x="480.41" y="-308.24" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">依 chunk ID 順序載入向量</text>
+<text xml:space="preserve" text-anchor="middle" x="480.41" y="-291.44" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">M=16；efConstruction=200</text>
+</g>
+<!-- fresh&#45;&gt;rebuild -->
+<g id="03-indexing-edge19" class="edge">
+<title>fresh&#45;&gt;rebuild</title>
+<path fill="none" stroke="#60748c" d="M366.72,-418.55C387.09,-399.72 412.91,-375.85 434.8,-355.61"/>
+<polygon fill="#60748c" stroke="#60748c" points="436.32,-357.78 440.05,-350.76 432.76,-353.92 436.32,-357.78"/>
+<text xml:space="preserve" text-anchor="start" x="417.83" y="-376.36" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">否</text>
+</g>
+<!-- done -->
+<g id="03-indexing-node18" class="node">
+<title>done</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M380.13,-56.64C380.13,-56.64 150.69,-56.64 150.69,-56.64 144.69,-56.64 138.69,-50.64 138.69,-44.64 138.69,-44.64 138.69,-12 138.69,-12 138.69,-6 144.69,0 150.69,0 150.69,0 380.13,0 380.13,0 386.13,0 392.13,-6 392.13,-12 392.13,-12 392.13,-44.64 392.13,-44.64 392.13,-50.64 386.13,-56.64 380.13,-56.64"/>
+<text xml:space="preserve" text-anchor="middle" x="265.41" y="-32.52" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">索引摘要與完成狀態</text>
+<text xml:space="preserve" text-anchor="middle" x="265.41" y="-15.72" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">新版本圖可被下一個 query 使用</text>
+</g>
+<!-- load&#45;&gt;done -->
+<g id="03-indexing-edge21" class="edge">
+<title>load&#45;&gt;done</title>
+<path fill="none" stroke="#60748c" d="M266.27,-196.86C266.09,-162.54 265.79,-103.78 265.6,-65.75"/>
+<polygon fill="#60748c" stroke="#60748c" points="268.22,-66.03 265.56,-58.55 262.97,-66.06 268.22,-66.03"/>
+</g>
+<!-- save -->
+<g id="03-indexing-node17" class="node">
+<title>save</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M673.53,-175.08C673.53,-175.08 307.29,-175.08 307.29,-175.08 301.29,-175.08 295.29,-169.08 295.29,-163.08 295.29,-163.08 295.29,-113.64 295.29,-113.64 295.29,-107.64 301.29,-101.64 307.29,-101.64 307.29,-101.64 673.53,-101.64 673.53,-101.64 679.53,-101.64 685.53,-107.64 685.53,-113.64 685.53,-113.64 685.53,-163.08 685.53,-163.08 685.53,-169.08 679.53,-175.08 673.53,-175.08"/>
+<text xml:space="preserve" text-anchor="middle" x="490.41" y="-150.96" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">保存 hnsw_nodes + hnsw_meta</text>
+<text xml:space="preserve" text-anchor="middle" x="490.41" y="-134.16" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">meta 含 revision、format、n、entry、max_level</text>
+<text xml:space="preserve" text-anchor="middle" x="490.41" y="-117.36" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">SAVEPOINT 提交；失敗 rollback 並保持失效</text>
+</g>
+<!-- rebuild&#45;&gt;save -->
+<g id="03-indexing-edge20" class="edge">
+<title>rebuild&#45;&gt;save</title>
+<path fill="none" stroke="#60748c" d="M482.51,-275.37C484.05,-248.87 486.15,-212.69 487.8,-184.3"/>
+<polygon fill="#60748c" stroke="#60748c" points="490.41,-184.54 488.23,-176.9 485.17,-184.23 490.41,-184.54"/>
+</g>
+<!-- save&#45;&gt;done -->
+<g id="03-indexing-edge22" class="edge">
+<title>save&#45;&gt;done</title>
+<path fill="none" stroke="#60748c" d="M414.86,-101.08C387.79,-88.08 357.5,-73.54 331.31,-60.96"/>
+<polygon fill="#60748c" stroke="#60748c" points="332.59,-58.66 324.69,-57.78 330.31,-63.4 332.59,-58.66"/>
+</g>
+</g>
+</svg>

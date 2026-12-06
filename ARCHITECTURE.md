@@ -17,10 +17,9 @@ cRAG is a from-scratch RAG engine with a small, explicit dependency surface:
 - **Exact and deterministic.** Cosine search is a brute-force scan with no
   approximation. Given the same corpus and query, results are byte-identical
   across runs (pinned by `tests/test_determinism.c`).
-- **Personal / single-tenant envelope.** The design target is thousands to a
-  few hundred thousand chunks on one machine. ANN indexes and vector
-  quantization — which trade exactness for scale — are intentionally out of
-  scope (see [`ROADMAP.md`](ROADMAP.md)).
+- **Personal / single-tenant envelope.** Exact retrieval is the baseline.
+  Optional pure-C11 HNSW trades recall for latency, persisted inside SQLite.
+  Vector quantization remains out of scope. See [`docs/hnsw.md`](docs/hnsw.md).
 - **Pluggable I/O.** Embedding and generation are vtable-based, so adding a
   backend is a single new `.c` file implementing an interface.
 - **Agent-ready.** The query result carries enough provenance (per-result
@@ -80,12 +79,21 @@ ever calls into the store.**
 
 ### 4. Search — `src/search.c`, `src/store.c`
 
-Three modes:
+Five modes:
 
 - **cosine** — in-memory insertion sort after a full vector scan. Exact.
 - **bm25** — FTS5 BM25. Skips the embedder entirely.
 - **hybrid** (default) — Reciprocal Rank Fusion with `k=60`, blending the
   cosine and BM25 result pools.
+- **hnsw** — approximate cosine via `src/hnsw.c` and `src/store_hnsw.c`.
+- **hybrid-hnsw** — same RRF contract, using HNSW vector candidates.
+
+HNSW stores per-dimension metadata and adjacency BLOBs in SQLite. Chunk
+triggers increment a transactional revision; stale graphs rebuild from chunks.
+Query savepoints keep revision, graph, vectors and returned text on one
+snapshot. Graph adjacency is loaded once per handle; visited vectors are
+fetched through a prepared SQLite statement and cached lazily. Per-layer
+adjacency uses bounded arrays, not pointer-linked lists.
 
 ### 5. Generation — `src/generate.c`, `src/gen_*.c`
 
@@ -108,6 +116,7 @@ nftw() walk
                       └─ store_commit()   every 20 files
 after the walk:
   store_sweep_missing()         ── delete rows for files no longer on disk
+  store_hnsw_prepare()          ── rebuild stale graph after the final commit
 ```
 
 `--workers N` (default 1) spins up an in-process pthread pool around
@@ -121,13 +130,13 @@ whitelist of extension-less basenames.
 
 ```text
 embed_one(query)              ── skipped in bm25 mode
-  └─ store_search_{cosine,bm25,hybrid}()
+  └─ store_search / store_search_bm25 / store_search_hybrid / HNSW variants
        └─ top-K chunks
             └─ generator_run()   ── optional (--generate)
                  └─ text or JSON output
 ```
 
-The confidence gate (`CRAG_GEN_MIN_SCORE`) is only active in cosine mode, since
+The confidence gate (`CRAG_GEN_MIN_SCORE`) is active in cosine and HNSW modes, since
 BM25/RRF scores use a different scale. Its default is resolved per embedder by
 `gen_min_score_resolve` in `src/util.c` (`bge-m3` → 0.38, else 0.60).
 
@@ -194,7 +203,7 @@ Retrieve the top-K chunks for `<text>`.
 | `-k <N>` | Number of chunks to return. |
 | `--format <fmt>` | `text` (default) or `json`. |
 | `--generate` | Synthesise an answer from the retrieved chunks. |
-| `--search <mode>` | `cosine` \| `bm25` \| `hybrid` (default). |
+| `--search <mode>` | `cosine` \| `bm25` \| `hybrid` (default) \| `hnsw` \| `hybrid-hnsw`. |
 | `--backend <name>` | Embedding backend for the query vector. |
 | `--url <url>` | Custom embedding endpoint. |
 

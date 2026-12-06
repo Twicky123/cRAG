@@ -1,0 +1,9 @@
+# Keep source/document line endings consistent across Windows and WSL.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.f32 binary
+*.woff2 binary

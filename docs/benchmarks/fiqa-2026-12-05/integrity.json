@@ -1,0 +1,164 @@
+{
+  "logical_source_revisions_verified": true,
+  "subset_vectors_identical_to_full": true,
+  "all_recall_rows_recomputed": true,
+  "query_rows": 11664,
+  "query_vectors_sha256_unchanged": true,
+  "databases": [
+    {
+      "database": "/home/bigi93/projects/cRAG/data/fiqa/fiqa-10000-bge-m3.db",
+      "documents": 10000,
+      "chunks": 10687,
+      "expected_chunk_revision": 10687,
+      "actual_chunk_revision": 10687,
+      "graph_revision": 10687,
+      "vectors_sha256": "d5ad1e7c3f2ec336f56a30d5799a88a1797aa989b330192559728ad0a00e6728",
+      "logical_contents_sha256": "9de65e5c94fed4442ee54958c51d6e02471b0d91b93d1d70880a3e68319594e9",
+      "physical_sha256_after_checkpoint": "97aa6f29abb93f8cb515cf5cdd8e5b2db44c2ef46e8a14002a0661a6ededd14f",
+      "prepare_main_file_sha256": "8baadbb6c01d5f191195056bc650494b1de654a298bcf2dbba486dca6975da6a",
+      "subset_content_identical_to_full": true,
+      "quick_check": "ok",
+      "checkpoint_result": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "database": "/home/bigi93/projects/cRAG/data/fiqa/fiqa-30000-bge-m3.db",
+      "documents": 30000,
+      "chunks": 32010,
+      "expected_chunk_revision": 32010,
+      "actual_chunk_revision": 32010,
+      "graph_revision": 32010,
+      "vectors_sha256": "84bb983dbb2712814da4efb4f339c72fcb6289c7b00529d1e164107db3bd4e9d",
+      "logical_contents_sha256": "eb673da8460a05f649e9400b782e008055101c8c746dd0ae516e6b127a6c1935",
+      "physical_sha256_after_checkpoint": "2c7129dc507348294efa622bbe887876f3e1db08f4cdb02dc9c754e7c7127279",
+      "prepare_main_file_sha256": "2c7129dc507348294efa622bbe887876f3e1db08f4cdb02dc9c754e7c7127279",
+      "subset_content_identical_to_full": true,
+      "quick_check": "ok",
+      "checkpoint_result": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "database": "/home/bigi93/projects/cRAG/data/fiqa/fiqa-bge-m3.db",
+      "documents": 57600,
+      "chunks": 61444,
+      "expected_chunk_revision": 122888,
+      "actual_chunk_revision": 122888,
+      "graph_revision": 122888,
+      "vectors_sha256": "0f856183d6ac0b40b6eb94f3368672bcd39ab106061c14dbc5d49f13e6d61a06",
+      "logical_contents_sha256": "01ce8c90b140d79d69a47669530a7748818640419f0dae5ec8dee702adb17572",
+      "physical_sha256_after_checkpoint": "e04cb3551c977b2bc859b88133e2f62bd01428c3cef9fc5c5f7f1fa870b48e45",
+      "prepare_main_file_sha256": "e04cb3551c977b2bc859b88133e2f62bd01428c3cef9fc5c5f7f1fa870b48e45",
+      "subset_content_identical_to_full": true,
+      "quick_check": "ok",
+      "checkpoint_result": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "checksum_note": "Prepare-time SHA256 covered the main .db file only. Committed graph pages may still have been in WAL; a later checkpoint changes physical bytes without source changes. Source revisions, identical exact rankings and subset BLOB comparisons verify data consistency. Final file SHA256 is saved after an explicit TRUNCATE checkpoint.",
+  "sqlite_reference": "https://www.sqlite.org/wal.html",
+  "chunk_text_quality": {
+    "invalid_utf8_chunks": 8,
+    "total_chunks": 61444,
+    "original_materialized_files_verified_utf8": 57638,
+    "original_files_match_official_json": true,
+    "chunks": [
+      {
+        "chunk_id": 15416,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/449079.txt",
+        "error_offset": 0,
+        "length": 1204,
+        "first_hex": "8094746865",
+        "last_hex": "6e6565642e",
+        "is_source_substring": true,
+        "source_offset": 1809,
+        "error": "invalid start byte"
+      },
+      {
+        "chunk_id": 15595,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/447385.txt",
+        "error_offset": 0,
+        "length": 1975,
+        "first_hex": "8094207768",
+        "last_hex": "646562742e",
+        "is_source_substring": true,
+        "source_offset": 3602,
+        "error": "invalid start byte"
+      },
+      {
+        "chunk_id": 25451,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/350145.txt",
+        "error_offset": 0,
+        "length": 491,
+        "first_hex": "8093205468",
+        "last_hex": "7465726d2e",
+        "is_source_substring": true,
+        "source_offset": 3611,
+        "error": "invalid start byte"
+      },
+      {
+        "chunk_id": 38701,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/221337.txt",
+        "error_offset": 0,
+        "length": 263,
+        "first_hex": "9972652072",
+        "last_hex": "7265616d2f",
+        "is_source_substring": true,
+        "source_offset": 1849,
+        "error": "invalid start byte"
+      },
+      {
+        "chunk_id": 40071,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/208277.txt",
+        "error_offset": 0,
+        "length": 199,
+        "first_hex": "87696e2764",
+        "last_hex": "9fc4b1722e",
+        "is_source_substring": true,
+        "source_offset": 1802,
+        "error": "invalid start byte"
+      },
+      {
+        "chunk_id": 50188,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/108596.txt",
+        "error_offset": 0,
+        "length": 1913,
+        "first_hex": "9ae0b983e0",
+        "last_hex": "b8a9e0b8b2",
+        "is_source_substring": true,
+        "source_offset": 1820,
+        "error": "invalid start byte"
+      },
+      {
+        "chunk_id": 50189,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/108596.txt",
+        "error_offset": 0,
+        "length": 1992,
+        "first_hex": "b8abe0b8b2",
+        "last_hex": "b8ade0b887",
+        "is_source_substring": true,
+        "source_offset": 3534,
+        "error": "invalid start byte"
+      },
+      {
+        "chunk_id": 50190,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/108596.txt",
+        "error_offset": 0,
+        "length": 1775,
+        "first_hex": "8de0b881e0",
+        "last_hex": "2e636f6d2f",
+        "is_source_substring": true,
+        "source_offset": 5328,
+        "error": "invalid start byte"
+      }
+    ]
+  }
+}

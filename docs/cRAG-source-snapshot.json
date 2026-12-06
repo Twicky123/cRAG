@@ -1,0 +1,37 @@
+{
+  "snapshot_date": "2026-12-06",
+  "timezone": "Asia/Taipei",
+  "git_head": "9223caab5665c7d556eb6b5d9a2ecf89d98a5ac8",
+  "uncommitted_changes": true,
+  "source_sha256": {
+    "web/server.py": "9b1d87443691d89f5d318a4085ca762dd6140d92f06f1f3d9490f68ae218b045",
+    "web/app.js": "8cf5c1f502297355de3484b82b50e2467155d785bcc94ecc0d56f6d9df7f8038",
+    "web/system_prompt.txt": "5b9f722eef399ae781fbce7889477dfcf620bb81644f6e621135d29922bd535e",
+    "src/index.c": "2738d7179f1f73a63250d41720782d960fbcab434d390092ac98a55b65afd250",
+    "src/chunk.c": "447c6ede6a60d14a01c78b185d4f56b2ce6783e988567f7621afa4ce34100064",
+    "src/query.c": "1f9cf0da80f94c97b6a1d6ca270499e3f51949869f0c2c42328c7b9e7dcd5e3a",
+    "src/store.c": "9a0110e263ff61b70d530b51d0935621f126fcc5cb855860c927ce883ad881bc",
+    "src/store_hnsw.c": "3c728030697da3a44829396cf83e076957ca58af1340cdb1f68dc6ff9d46e6ed",
+    "src/hnsw.c": "ce63a7a289ccd9e06e36b8240b9420eca5bb3a4637f9f7ccfd680bfd018056ee",
+    "include/hnsw.h": "d3d63b20d42d6a16bed9bd8cc4662a3cae9c210fda7852b4f27481f99e9cffc2",
+    "include/chunk.h": "441b0dfeb6d64d5ecde96625bd94980c7aed451cd1319ad6a63226e312a243ff",
+    "src/lib.c": "2a67f5725cdd492d8e872ee54953552c2f54d3ec4de70cb3a7d16fcaa55ff6bb"
+  },
+  "knowledge_db": {
+    "chunks": 61444,
+    "documents": 57600,
+    "min_dim": 1024,
+    "max_dim": 1024,
+    "hnsw_meta": {
+      "dim": 1024,
+      "revision": 122888,
+      "format": 1,
+      "n": 61444,
+      "entry": 3961,
+      "max_level": 5
+    }
+  },
+  "new_evaluation_run": false,
+  "new_p90_run": false,
+  "private_conversation_contents_included": false
+}

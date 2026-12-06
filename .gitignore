@@ -42,4 +42,23 @@ python/crag/__pycache__/
 python/tests/__pycache__/
 *.d
 coverage.txt
+/bench/bench_hnsw
 __pycache__/
+
+# Local credentials and private runtime state
+.env
+.env.*
+!.env.example
+!.env.sample
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.cookies
+*.pem
+*.key
+
+# Independent UI reference repository (kept locally)
+/uitest/

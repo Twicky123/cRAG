@@ -1,0 +1,216 @@
+<svg role="img" aria-label="對話記憶、Prompt 與兩個資料庫的責任邊界" width="1636pt" height="1082pt"
+ viewBox="0.00 0.00 1636.00 1082.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="05-memory-prompt-graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 1056.72)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-25.2,25.2 -25.2,-1056.72 1611.2,-1056.72 1611.2,25.2 -25.2,25.2"/>
+<text xml:space="preserve" text-anchor="middle" x="793" y="-1011.32" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="18.00">對話記憶、Prompt 與兩個資料庫的責任邊界</text>
+<g id="05-memory-prompt-clust1" class="cluster">
+<title>cluster_data</title>
+<path fill="white" stroke="#c9d2dd" d="M339,-579.36C339,-579.36 1056,-579.36 1056,-579.36 1062,-579.36 1068,-585.36 1068,-591.36 1068,-591.36 1068,-981.92 1068,-981.92 1068,-987.92 1062,-993.92 1056,-993.92 1056,-993.92 339,-993.92 339,-993.92 333,-993.92 327,-987.92 327,-981.92 327,-981.92 327,-591.36 327,-591.36 327,-585.36 333,-579.36 339,-579.36"/>
+<text xml:space="preserve" text-anchor="middle" x="697.5" y="-973.72" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="18.00">持久化資料</text>
+</g>
+<g id="05-memory-prompt-clust2" class="cluster">
+<title>cluster_context</title>
+<path fill="white" stroke="#c9d2dd" d="M20,-367.52C20,-367.52 1002,-367.52 1002,-367.52 1008,-367.52 1014,-373.52 1014,-379.52 1014,-379.52 1014,-532.16 1014,-532.16 1014,-538.16 1008,-544.16 1002,-544.16 1002,-544.16 20,-544.16 20,-544.16 14,-544.16 8,-538.16 8,-532.16 8,-532.16 8,-379.52 8,-379.52 8,-373.52 14,-367.52 20,-367.52"/>
+<text xml:space="preserve" text-anchor="middle" x="511" y="-523.96" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="18.00">本輪上下文選擇</text>
+</g>
+<g id="05-memory-prompt-clust3" class="cluster">
+<title>cluster_messages</title>
+<path fill="white" stroke="#c9d2dd" d="M1216,-121.24C1216,-121.24 1566,-121.24 1566,-121.24 1572,-121.24 1578,-127.24 1578,-133.24 1578,-133.24 1578,-945.05 1578,-945.05 1578,-951.05 1572,-957.05 1566,-957.05 1566,-957.05 1216,-957.05 1216,-957.05 1210,-957.05 1204,-951.05 1204,-945.05 1204,-945.05 1204,-133.24 1204,-133.24 1204,-127.24 1210,-121.24 1216,-121.24"/>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-936.85" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="18.00">最終 messages：精確順序</text>
+</g>
+<!-- knowledge -->
+<g id="05-memory-prompt-node1" class="node">
+<title>knowledge</title>
+<path fill="#e5f3f2" stroke="#358780" stroke-width="1.2" d="M1046.24,-899.34C1046.24,-906.72 968.14,-912.72 872,-912.72 775.86,-912.72 697.76,-906.72 697.76,-899.34 697.76,-899.34 697.76,-778.92 697.76,-778.92 697.76,-771.54 775.86,-765.54 872,-765.54 968.14,-765.54 1046.24,-771.54 1046.24,-778.92 1046.24,-778.92 1046.24,-899.34 1046.24,-899.34"/>
+<path fill="none" stroke="#358780" stroke-width="1.2" d="M1046.24,-899.34C1046.24,-891.96 968.14,-885.96 872,-885.96 775.86,-885.96 697.76,-891.96 697.76,-899.34"/>
+<text xml:space="preserve" text-anchor="middle" x="872" y="-868.53" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">知識庫：fiqa&#45;bge&#45;m3.db</text>
+<text xml:space="preserve" text-anchor="middle" x="872" y="-851.73" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">chunks：id / source / text / dim / vec</text>
+<text xml:space="preserve" text-anchor="middle" x="872" y="-834.93" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">files：path / mtime / size / indexed_at</text>
+<text xml:space="preserve" text-anchor="middle" x="872" y="-818.13" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">chunks_fts：FTS5 文字索引</text>
+<text xml:space="preserve" text-anchor="middle" x="872" y="-801.33" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">hnsw_state / hnsw_meta / hnsw_nodes</text>
+</g>
+<!-- source -->
+<g id="05-memory-prompt-node6" class="node">
+<title>source</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M980.24,-462.96C980.24,-462.96 763.76,-462.96 763.76,-462.96 757.76,-462.96 751.76,-456.96 751.76,-450.96 751.76,-450.96 751.76,-401.52 751.76,-401.52 751.76,-395.52 757.76,-389.52 763.76,-389.52 763.76,-389.52 980.24,-389.52 980.24,-389.52 986.24,-389.52 992.24,-395.52 992.24,-401.52 992.24,-401.52 992.24,-450.96 992.24,-450.96 992.24,-456.96 986.24,-462.96 980.24,-462.96"/>
+<text xml:space="preserve" text-anchor="middle" x="872" y="-438.84" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">本輪 sources</text>
+<text xml:space="preserve" text-anchor="middle" x="872" y="-422.04" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">需要 FiQA 才提供；最多 3 段</text>
+<text xml:space="preserve" text-anchor="middle" x="872" y="-405.24" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">每段最多 1,150 字元</text>
+</g>
+<!-- knowledge&#45;&gt;source -->
+<g id="05-memory-prompt-edge4" class="edge">
+<title>knowledge&#45;&gt;source</title>
+<path fill="none" stroke="#60748c" stroke-dasharray="5,2" d="M872,-765.14C872,-680.22 872,-542.66 872,-472.11"/>
+<polygon fill="#60748c" stroke="#60748c" points="874.63,-472.45 872,-464.95 869.38,-472.45 874.63,-472.45"/>
+<text xml:space="preserve" text-anchor="start" x="875" y="-647.45" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">透過 crag query</text>
+</g>
+<!-- conv -->
+<g id="05-memory-prompt-node2" class="node">
+<title>conv</title>
+<path fill="#e5f3f2" stroke="#358780" stroke-width="1.2" d="M665.4,-880.44C665.4,-885.51 594.4,-889.62 507,-889.62 419.6,-889.62 348.6,-885.51 348.6,-880.44 348.6,-880.44 348.6,-797.82 348.6,-797.82 348.6,-792.75 419.6,-788.64 507,-788.64 594.4,-788.64 665.4,-792.75 665.4,-797.82 665.4,-797.82 665.4,-880.44 665.4,-880.44"/>
+<path fill="none" stroke="#358780" stroke-width="1.2" d="M665.4,-880.44C665.4,-875.37 594.4,-871.26 507,-871.26 419.6,-871.26 348.6,-875.37 348.6,-880.44"/>
+<text xml:space="preserve" text-anchor="middle" x="507" y="-851.73" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">對話庫：conversations.db</text>
+<text xml:space="preserve" text-anchor="middle" x="507" y="-834.93" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">conversations：id / browser / title</text>
+<text xml:space="preserve" text-anchor="middle" x="507" y="-818.13" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">summary / covered / updated</text>
+</g>
+<!-- turns -->
+<g id="05-memory-prompt-node3" class="node">
+<title>turns</title>
+<path fill="#e5f3f2" stroke="#358780" stroke-width="1.2" d="M763,-693.16C763,-698.23 670.22,-702.34 556,-702.34 441.78,-702.34 349,-698.23 349,-693.16 349,-693.16 349,-610.54 349,-610.54 349,-605.47 441.78,-601.36 556,-601.36 670.22,-601.36 763,-605.47 763,-610.54 763,-610.54 763,-693.16 763,-693.16"/>
+<path fill="none" stroke="#358780" stroke-width="1.2" d="M763,-693.16C763,-688.09 670.22,-683.98 556,-683.98 441.78,-683.98 349,-688.09 349,-693.16"/>
+<text xml:space="preserve" text-anchor="middle" x="556" y="-664.45" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">turns 原始問答</text>
+<text xml:space="preserve" text-anchor="middle" x="556" y="-647.65" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">id / conversation / question / answer / details</text>
+<text xml:space="preserve" text-anchor="middle" x="556" y="-630.85" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">原始歷史保留；摘要不刪除 turns</text>
+</g>
+<!-- conv&#45;&gt;turns -->
+<g id="05-memory-prompt-edge1" class="edge">
+<title>conv&#45;&gt;turns</title>
+<path fill="none" stroke="#60748c" d="M520.13,-788.48C526.42,-764.7 533.99,-736.06 540.56,-711.24"/>
+<polygon fill="#60748c" stroke="#60748c" points="543.07,-712.02 542.45,-704.1 537.99,-710.68 543.07,-712.02"/>
+<text xml:space="preserve" text-anchor="start" x="538.89" y="-729.54" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">一對多；foreign key</text>
+</g>
+<!-- recent -->
+<g id="05-memory-prompt-node4" class="node">
+<title>recent</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M386.32,-462.96C386.32,-462.96 41.68,-462.96 41.68,-462.96 35.68,-462.96 29.68,-456.96 29.68,-450.96 29.68,-450.96 29.68,-401.52 29.68,-401.52 29.68,-395.52 35.68,-389.52 41.68,-389.52 41.68,-389.52 386.32,-389.52 386.32,-389.52 392.32,-389.52 398.32,-395.52 398.32,-401.52 398.32,-401.52 398.32,-450.96 398.32,-450.96 398.32,-456.96 392.32,-462.96 386.32,-462.96"/>
+<text xml:space="preserve" text-anchor="middle" x="214" y="-438.84" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">近期最多 4 輪</text>
+<text xml:space="preserve" text-anchor="middle" x="214" y="-422.04" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">只選 id &gt; covered 的近期輪</text>
+<text xml:space="preserve" text-anchor="middle" x="214" y="-405.24" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">user 最多 700 字元／assistant 最多 900 字元</text>
+</g>
+<!-- turns&#45;&gt;recent -->
+<g id="05-memory-prompt-edge2" class="edge">
+<title>turns&#45;&gt;recent</title>
+<path fill="none" stroke="#60748c" stroke-dasharray="5,2" d="M479.67,-600.95C418.63,-561.03 334.08,-505.75 276.89,-468.36"/>
+<polygon fill="#60748c" stroke="#60748c" points="278.34,-466.17 270.62,-464.26 275.46,-470.56 278.34,-466.17"/>
+<text xml:space="preserve" text-anchor="start" x="428.69" y="-557.36" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">選取</text>
+</g>
+<!-- summary -->
+<g id="05-memory-prompt-node5" class="node">
+<title>summary</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M707.36,-462.96C707.36,-462.96 442.64,-462.96 442.64,-462.96 436.64,-462.96 430.64,-456.96 430.64,-450.96 430.64,-450.96 430.64,-401.52 430.64,-401.52 430.64,-395.52 436.64,-389.52 442.64,-389.52 442.64,-389.52 707.36,-389.52 707.36,-389.52 713.36,-389.52 719.36,-395.52 719.36,-401.52 719.36,-401.52 719.36,-450.96 719.36,-450.96 719.36,-456.96 713.36,-462.96 707.36,-462.96"/>
+<text xml:space="preserve" text-anchor="middle" x="575" y="-438.84" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">較早摘要</text>
+<text xml:space="preserve" text-anchor="middle" x="575" y="-422.04" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">達 7 個未摘要舊輪時，合併最舊 3 輪</text>
+<text xml:space="preserve" text-anchor="middle" x="575" y="-405.24" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">與既有摘要整合；上限 1,300 字元</text>
+</g>
+<!-- turns&#45;&gt;summary -->
+<g id="05-memory-prompt-edge3" class="edge">
+<title>turns&#45;&gt;summary</title>
+<path fill="none" stroke="#60748c" stroke-dasharray="5,2" d="M560.24,-600.95C563.52,-562.34 568.02,-509.35 571.19,-472.08"/>
+<polygon fill="#60748c" stroke="#60748c" points="573.78,-472.64 571.8,-464.94 568.55,-472.19 573.78,-472.64"/>
+<text xml:space="preserve" text-anchor="start" x="567.36" y="-557.36" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">摘要輸入</text>
+</g>
+<!-- history -->
+<g id="05-memory-prompt-node9" class="node">
+<title>history</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M1518.32,-454.56C1518.32,-454.56 1263.68,-454.56 1263.68,-454.56 1257.68,-454.56 1251.68,-448.56 1251.68,-442.56 1251.68,-442.56 1251.68,-409.92 1251.68,-409.92 1251.68,-403.92 1257.68,-397.92 1263.68,-397.92 1263.68,-397.92 1518.32,-397.92 1518.32,-397.92 1524.32,-397.92 1530.32,-403.92 1530.32,-409.92 1530.32,-409.92 1530.32,-442.56 1530.32,-442.56 1530.32,-448.56 1524.32,-454.56 1518.32,-454.56"/>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-430.44" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">3 · 近期 user / assistant 訊息</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-413.64" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">保留角色與時間順序；最多 4 輪</text>
+</g>
+<!-- recent&#45;&gt;history -->
+<g id="05-memory-prompt-edge11" class="edge">
+<title>recent&#45;&gt;history</title>
+<path fill="none" stroke="#60748c" stroke-dasharray="5,2" d="M280.37,-463.44C338.92,-496.26 415,-538.91 415,-538.91 415,-538.91 1159,-538.91 1159,-538.91 1159,-538.91 1255.25,-492.16 1323.77,-458.89"/>
+<polygon fill="#60748c" stroke="#60748c" points="1324.59,-461.41 1330.19,-455.77 1322.3,-456.68 1324.59,-461.41"/>
+<text xml:space="preserve" text-anchor="start" x="738.83" y="-557.36" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">訊息</text>
+</g>
+<!-- reference -->
+<g id="05-memory-prompt-node8" class="node">
+<title>reference</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M1543.88,-688.57C1543.88,-688.57 1238.12,-688.57 1238.12,-688.57 1232.12,-688.57 1226.12,-682.57 1226.12,-676.57 1226.12,-676.57 1226.12,-627.13 1226.12,-627.13 1226.12,-621.13 1232.12,-615.13 1238.12,-615.13 1238.12,-615.13 1543.88,-615.13 1543.88,-615.13 1549.88,-615.13 1555.88,-621.13 1555.88,-627.13 1555.88,-627.13 1555.88,-676.57 1555.88,-676.57 1555.88,-682.57 1549.88,-688.57 1543.88,-688.57"/>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-664.45" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">2 · role=user（有資料時才加入）</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-647.65" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">參考 JSON：older_conversation_summary</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-630.85" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">retrieved_fiqa_passages</text>
+</g>
+<!-- summary&#45;&gt;reference -->
+<g id="05-memory-prompt-edge9" class="edge">
+<title>summary&#45;&gt;reference</title>
+<path fill="none" stroke="#60748c" stroke-dasharray="5,2" d="M624.62,-463.27C671.92,-497.63 736,-544.16 736,-544.16 736,-544.16 1076,-579.36 1076,-579.36 1076,-579.36 1147.59,-595.61 1222.52,-612.61"/>
+<polygon fill="#60748c" stroke="#60748c" points="1221.82,-615.15 1229.72,-614.25 1222.98,-610.03 1221.82,-615.15"/>
+<text xml:space="preserve" text-anchor="start" x="996.83" y="-557.36" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">摘要</text>
+</g>
+<!-- source&#45;&gt;reference -->
+<g id="05-memory-prompt-edge10" class="edge">
+<title>source&#45;&gt;reference</title>
+<path fill="none" stroke="#60748c" stroke-dasharray="5,2" d="M972.3,-463.43C1067.45,-497.77 1196,-544.16 1196,-544.16 1196,-544.16 1454,-552.16 1454,-552.16 1454,-552.16 1454,-571.36 1454,-571.36 1454,-571.36 1439.9,-589.16 1425.04,-607.91"/>
+<polygon fill="#60748c" stroke="#60748c" points="1423.09,-606.13 1420.49,-613.64 1427.21,-609.39 1423.09,-606.13"/>
+<text xml:space="preserve" text-anchor="start" x="1457" y="-557.36" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">來源</text>
+</g>
+<!-- system -->
+<g id="05-memory-prompt-node7" class="node">
+<title>system</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M1543.16,-875.85C1543.16,-875.85 1238.84,-875.85 1238.84,-875.85 1232.84,-875.85 1226.84,-869.85 1226.84,-863.85 1226.84,-863.85 1226.84,-814.41 1226.84,-814.41 1226.84,-808.41 1232.84,-802.41 1238.84,-802.41 1238.84,-802.41 1543.16,-802.41 1543.16,-802.41 1549.16,-802.41 1555.16,-808.41 1555.16,-814.41 1555.16,-814.41 1555.16,-863.85 1555.16,-863.85 1555.16,-869.85 1549.16,-875.85 1543.16,-875.85"/>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-851.73" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">1 · role=system</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-834.93" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">web/system_prompt.txt</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-818.13" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">語言、短段落、格式、上下文信任與來源規則</text>
+</g>
+<!-- system&#45;&gt;reference -->
+<g id="05-memory-prompt-edge5" class="edge">
+<title>system&#45;&gt;reference</title>
+<path fill="none" stroke="#60748c" d="M1391,-801.97C1391,-772.13 1391,-729.64 1391,-697.65"/>
+<polygon fill="#60748c" stroke="#60748c" points="1393.63,-697.94 1391,-690.44 1388.38,-697.94 1393.63,-697.94"/>
+</g>
+<!-- reference&#45;&gt;history -->
+<g id="05-memory-prompt-edge6" class="edge">
+<title>reference&#45;&gt;history</title>
+<path fill="none" stroke="#60748c" d="M1391,-614.92C1391,-573.49 1391,-505.73 1391,-463.96"/>
+<polygon fill="#60748c" stroke="#60748c" points="1393.63,-463.97 1391,-456.47 1388.38,-463.97 1393.63,-463.97"/>
+</g>
+<!-- latest -->
+<g id="05-memory-prompt-node10" class="node">
+<title>latest</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M1505.72,-318.32C1505.72,-318.32 1276.28,-318.32 1276.28,-318.32 1270.28,-318.32 1264.28,-312.32 1264.28,-306.32 1264.28,-306.32 1264.28,-273.68 1264.28,-273.68 1264.28,-267.68 1270.28,-261.68 1276.28,-261.68 1276.28,-261.68 1505.72,-261.68 1505.72,-261.68 1511.72,-261.68 1517.72,-267.68 1517.72,-273.68 1517.72,-273.68 1517.72,-306.32 1517.72,-306.32 1517.72,-312.32 1511.72,-318.32 1505.72,-318.32"/>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-294.2" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">4 · role=user：最新問題</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-277.4" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">完整有效問題；上限 1,200 字元</text>
+</g>
+<!-- history&#45;&gt;latest -->
+<g id="05-memory-prompt-edge7" class="edge">
+<title>history&#45;&gt;latest</title>
+<path fill="none" stroke="#60748c" d="M1391,-397.43C1391,-377.18 1391,-349.56 1391,-327.53"/>
+<polygon fill="#60748c" stroke="#60748c" points="1393.63,-327.79 1391,-320.29 1388.38,-327.79 1393.63,-327.79"/>
+</g>
+<!-- llm -->
+<g id="05-memory-prompt-node11" class="node">
+<title>llm</title>
+<path fill="#eeebfb" stroke="#8272b5" stroke-width="1.2" d="M1506.8,-216.68C1506.8,-216.68 1275.2,-216.68 1275.2,-216.68 1269.2,-216.68 1263.2,-210.68 1263.2,-204.68 1263.2,-204.68 1263.2,-155.24 1263.2,-155.24 1263.2,-149.24 1269.2,-143.24 1275.2,-143.24 1275.2,-143.24 1506.8,-143.24 1506.8,-143.24 1512.8,-143.24 1518.8,-149.24 1518.8,-155.24 1518.8,-155.24 1518.8,-204.68 1518.8,-204.68 1518.8,-210.68 1512.8,-216.68 1506.8,-216.68"/>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-192.56" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">Ollama qwen2.5:3b</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-175.76" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">system 及資料均交給模型解讀</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-158.96" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">沒有額外事實驗證／自動重寫迴圈</text>
+</g>
+<!-- latest&#45;&gt;llm -->
+<g id="05-memory-prompt-edge8" class="edge">
+<title>latest&#45;&gt;llm</title>
+<path fill="none" stroke="#60748c" d="M1391,-261.18C1391,-250.51 1391,-238.06 1391,-226.18"/>
+<polygon fill="#60748c" stroke="#60748c" points="1393.63,-226.27 1391,-218.77 1388.38,-226.27 1393.63,-226.27"/>
+</g>
+<!-- write -->
+<g id="05-memory-prompt-node12" class="node">
+<title>write</title>
+<path fill="#f3f6fa" stroke="#5b7088" stroke-width="1.2" d="M1557.92,-90.24C1557.92,-90.24 1224.08,-90.24 1224.08,-90.24 1218.08,-90.24 1212.08,-84.24 1212.08,-78.24 1212.08,-78.24 1212.08,-12 1212.08,-12 1212.08,-6 1218.08,0 1224.08,0 1224.08,0 1557.92,0 1557.92,0 1563.92,0 1569.92,-6 1569.92,-12 1569.92,-12 1569.92,-78.24 1569.92,-78.24 1569.92,-84.24 1563.92,-90.24 1557.92,-90.24"/>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-66.12" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">生成成功後一起保存</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-49.32" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">turn + sources / rewritten query / mode</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-32.52" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">prior_turns / uses_summary / duration_ms</text>
+<text xml:space="preserve" text-anchor="middle" x="1391" y="-15.72" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="14.00" fill="#18283c">summary 與 covered 同一交易更新</text>
+</g>
+<!-- llm&#45;&gt;write -->
+<g id="05-memory-prompt-edge12" class="edge">
+<title>llm&#45;&gt;write</title>
+<path fill="none" stroke="#60748c" d="M1391,-142.66C1391,-129.3 1391,-113.88 1391,-99.34"/>
+<polygon fill="#60748c" stroke="#60748c" points="1393.63,-99.44 1391,-91.94 1388.38,-99.44 1393.63,-99.44"/>
+</g>
+<!-- write&#45;&gt;conv -->
+<g id="05-memory-prompt-edge14" class="edge">
+<title>write&#45;&gt;conv</title>
+<path fill="none" stroke="#60748c" stroke-dasharray="5,2" d="M1275.03,-90.79C1233.16,-106.93 1196,-121.24 1196,-121.24 1196,-121.24 1051,-544.16 1051,-544.16 1051,-544.16 975,-702.34 975,-702.34 975,-702.34 682,-765.54 682,-765.54 682,-765.54 659.91,-774.7 631.43,-786.52"/>
+<polygon fill="#60748c" stroke="#60748c" points="630.56,-784.04 624.64,-789.33 632.57,-788.88 630.56,-784.04"/>
+<text xml:space="preserve" text-anchor="start" x="1123.39" y="-345.52" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">更新對話狀態</text>
+</g>
+<!-- write&#45;&gt;turns -->
+<g id="05-memory-prompt-edge13" class="edge">
+<title>write&#45;&gt;turns</title>
+<path fill="none" stroke="#60748c" stroke-dasharray="5,2" d="M1223.29,-90.79C1162.74,-106.93 1109,-121.24 1109,-121.24 1109,-121.24 1034,-261.68 1034,-261.68 1034,-261.68 1022,-544.16 1022,-544.16 1022,-544.16 728,-552.16 728,-552.16 728,-552.16 690.63,-573.6 650.73,-596.5"/>
+<polygon fill="#60748c" stroke="#60748c" points="649.77,-594.02 644.57,-600.03 652.38,-598.57 649.77,-594.02"/>
+<text xml:space="preserve" text-anchor="start" x="1037" y="-285.6" font-family="Segoe UI, Microsoft JhengHei, sans-serif" font-size="11.00" fill="#3d536c">新增原始 turn</text>
+</g>
+</g>
+</svg>

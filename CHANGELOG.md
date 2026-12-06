@@ -8,6 +8,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Persistent pure-C11 HNSW: `--search hnsw` and `--search hybrid-hnsw`, with
+  SQLite revision tracking, rebuild after indexing/import and lazy vector
+  loading. Existing exact modes/defaults are unchanged. C API 1.1.0 and Python
+  bindings expose both modes and explicit graph preparation.
+- `make bench-hnsw`: per-query Recall@K/latency CSV, per-process memory CSV and
+  environment/source metadata for later plotting. Includes first-query load
+  cost and isolated exact/HNSW processes.
+
 - HTML input (`--ext html`): `src/html.c` converts it in-process, no new
   dependency. Scripts, styles and comments dropped, entities decoded to
   UTF-8 (invalid code points to U+FFFD), headings kept as Markdown so the

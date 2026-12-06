@@ -1,0 +1,66 @@
+{
+  "query": {
+    "query_id": "7529",
+    "text": "Does the expense ratio of a fund-of-funds include the expense ratios of its holdings?"
+  },
+  "database": "/home/bigi93/projects/cRAG/data/fiqa/fiqa-bge-m3.db",
+  "results": {
+    "cosine": [
+      {
+        "score": 0.681759,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/514529.txt",
+        "text": "\"The 0.14% is coming out of the assets of the fund itself. The expense ratio can be broken down so that on any given day, a portion of the fund's assets are set aside to cover the administrative cost of running the fund. A fund's total return already includes the expense ratio. This depends a lot on what kind of account in which you hold the fund. If you hold the fund in an IRA then you wouldn't have taxes from the fund itself as the account is sheltered. There may be notes in the prospectus and latest annual and semi-annual report of what past distributions have been as remember the fund isn't paying taxes but rather passing that along in the form of distributions to shareholders. Also, there is something to be said for what kinds of investments the fund holds as if the fund is to hold small-cap stocks then it may have to sell the stock if it gets too big and thus would pass on the capital gains to shareholders. Other funds may not have this issue as they invest in large-cap stocks that don't have this problem. Some funds may invest in municipal bonds which would have tax-exempt interest that may be another strategy for lowering taxes in bond funds. Depending on the fund quite a broad range actually. In the case of the Fidelity fund you link, it is a \"\"Fund of funds\"\" and thus has a 0% expense ratio as Fidelity has underlying funds that that fund holds. What level of active management are you expecting, what economies of scale does the fund have to bring down the expense ratio and what expense ratio is typical for that category of fund would come to mind as a few things to consider. That Fidelity link is incorrect as both Morningstar and Fidelity's site list an expense ratio for the fund of funds at .79%."
+      },
+      {
+        "score": 0.674997,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/464337.txt",
+        "text": "The expense ratio is stated as an annual figure but is often broken down to be taken out periodically of the fund's assets. In traditional mutual funds, there will be a percent of assets in cash that can be nibbled to cover the expenses of running the fund and most deposits into the fund are done in cash. In an exchange-traded fund, new shares are often created through creation/redemption units which are baskets of securities that make things a bit different. In the case of an ETF, the dividends may be reduced by the expense ratio as the trading price follows the index usually. Expense ratios can vary as in some cases there may be initial waivers on new funds for a time period to allow them to build an asset base. There is also something to be said for economies of scale that allow a fund to have its expense ratio go down over time as it builds a larger asset base. These would be noted in the prospectus and annual reports of the fund to some degree. SPDR Annual Report on page 312 for the Russell 3000 ETF notes its expense ratio over the past 5 years being the following: 0.20% 0.20% 0.22% 0.20% 0.21% Thus, there is an example of some fluctuation if you want a real world example."
+      },
+      {
+        "score": 0.670656,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/89297.txt",
+        "text": "Annual-report expense ratios reflect the actual fees charged during a particular fiscal year.  Prospectus Expense Ratio (net) shows expenses the fund company anticipates will actually be borne by the fund's shareholders in the upcoming fiscal year less any expense waivers, offsets or reimbursements. Prospectus Gross Expense Ratio is the percentage of fund assets used to pay for operating expenses and management fees, including 12b-1 fees, administrative fees, and all other asset-based costs incurred by the fund, except brokerage costs. Fund expenses are reflected in the fund's NAV. Sales charges are not included in the expense ratio. All of these ratios are gathered from a fund's prospectus."
+      }
+    ],
+    "hnsw": [
+      {
+        "score": 0.681759,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/514529.txt",
+        "text": "\"The 0.14% is coming out of the assets of the fund itself. The expense ratio can be broken down so that on any given day, a portion of the fund's assets are set aside to cover the administrative cost of running the fund. A fund's total return already includes the expense ratio. This depends a lot on what kind of account in which you hold the fund. If you hold the fund in an IRA then you wouldn't have taxes from the fund itself as the account is sheltered. There may be notes in the prospectus and latest annual and semi-annual report of what past distributions have been as remember the fund isn't paying taxes but rather passing that along in the form of distributions to shareholders. Also, there is something to be said for what kinds of investments the fund holds as if the fund is to hold small-cap stocks then it may have to sell the stock if it gets too big and thus would pass on the capital gains to shareholders. Other funds may not have this issue as they invest in large-cap stocks that don't have this problem. Some funds may invest in municipal bonds which would have tax-exempt interest that may be another strategy for lowering taxes in bond funds. Depending on the fund quite a broad range actually. In the case of the Fidelity fund you link, it is a \"\"Fund of funds\"\" and thus has a 0% expense ratio as Fidelity has underlying funds that that fund holds. What level of active management are you expecting, what economies of scale does the fund have to bring down the expense ratio and what expense ratio is typical for that category of fund would come to mind as a few things to consider. That Fidelity link is incorrect as both Morningstar and Fidelity's site list an expense ratio for the fund of funds at .79%."
+      },
+      {
+        "score": 0.674997,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/464337.txt",
+        "text": "The expense ratio is stated as an annual figure but is often broken down to be taken out periodically of the fund's assets. In traditional mutual funds, there will be a percent of assets in cash that can be nibbled to cover the expenses of running the fund and most deposits into the fund are done in cash. In an exchange-traded fund, new shares are often created through creation/redemption units which are baskets of securities that make things a bit different. In the case of an ETF, the dividends may be reduced by the expense ratio as the trading price follows the index usually. Expense ratios can vary as in some cases there may be initial waivers on new funds for a time period to allow them to build an asset base. There is also something to be said for economies of scale that allow a fund to have its expense ratio go down over time as it builds a larger asset base. These would be noted in the prospectus and annual reports of the fund to some degree. SPDR Annual Report on page 312 for the Russell 3000 ETF notes its expense ratio over the past 5 years being the following: 0.20% 0.20% 0.22% 0.20% 0.21% Thus, there is an example of some fluctuation if you want a real world example."
+      },
+      {
+        "score": 0.670656,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/89297.txt",
+        "text": "Annual-report expense ratios reflect the actual fees charged during a particular fiscal year.  Prospectus Expense Ratio (net) shows expenses the fund company anticipates will actually be borne by the fund's shareholders in the upcoming fiscal year less any expense waivers, offsets or reimbursements. Prospectus Gross Expense Ratio is the percentage of fund assets used to pay for operating expenses and management fees, including 12b-1 fees, administrative fees, and all other asset-based costs incurred by the fund, except brokerage costs. Fund expenses are reflected in the fund's NAV. Sales charges are not included in the expense ratio. All of these ratios are gathered from a fund's prospectus."
+      }
+    ],
+    "hybrid-hnsw": [
+      {
+        "score": 0.032018,
+        "cosine": 0.681759,
+        "bm25": 28.490934,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/514529.txt",
+        "text": "\"The 0.14% is coming out of the assets of the fund itself. The expense ratio can be broken down so that on any given day, a portion of the fund's assets are set aside to cover the administrative cost of running the fund. A fund's total return already includes the expense ratio. This depends a lot on what kind of account in which you hold the fund. If you hold the fund in an IRA then you wouldn't have taxes from the fund itself as the account is sheltered. There may be notes in the prospectus and latest annual and semi-annual report of what past distributions have been as remember the fund isn't paying taxes but rather passing that along in the form of distributions to shareholders. Also, there is something to be said for what kinds of investments the fund holds as if the fund is to hold small-cap stocks then it may have to sell the stock if it gets too big and thus would pass on the capital gains to shareholders. Other funds may not have this issue as they invest in large-cap stocks that don't have this problem. Some funds may invest in municipal bonds which would have tax-exempt interest that may be another strategy for lowering taxes in bond funds. Depending on the fund quite a broad range actually. In the case of the Fidelity fund you link, it is a \"\"Fund of funds\"\" and thus has a 0% expense ratio as Fidelity has underlying funds that that fund holds. What level of active management are you expecting, what economies of scale does the fund have to bring down the expense ratio and what expense ratio is typical for that category of fund would come to mind as a few things to consider. That Fidelity link is incorrect as both Morningstar and Fidelity's site list an expense ratio for the fund of funds at .79%."
+      },
+      {
+        "score": 0.032002,
+        "cosine": 0.670656,
+        "bm25": 29.025019,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/89297.txt",
+        "text": "Annual-report expense ratios reflect the actual fees charged during a particular fiscal year.  Prospectus Expense Ratio (net) shows expenses the fund company anticipates will actually be borne by the fund's shareholders in the upcoming fiscal year less any expense waivers, offsets or reimbursements. Prospectus Gross Expense Ratio is the percentage of fund assets used to pay for operating expenses and management fees, including 12b-1 fees, administrative fees, and all other asset-based costs incurred by the fund, except brokerage costs. Fund expenses are reflected in the fund's NAV. Sales charges are not included in the expense ratio. All of these ratios are gathered from a fund's prospectus."
+      },
+      {
+        "score": 0.030835,
+        "cosine": 0.674997,
+        "bm25": 25.820713,
+        "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/464337.txt",
+        "text": "The expense ratio is stated as an annual figure but is often broken down to be taken out periodically of the fund's assets. In traditional mutual funds, there will be a percent of assets in cash that can be nibbled to cover the expenses of running the fund and most deposits into the fund are done in cash. In an exchange-traded fund, new shares are often created through creation/redemption units which are baskets of securities that make things a bit different. In the case of an ETF, the dividends may be reduced by the expense ratio as the trading price follows the index usually. Expense ratios can vary as in some cases there may be initial waivers on new funds for a time period to allow them to build an asset base. There is also something to be said for economies of scale that allow a fund to have its expense ratio go down over time as it builds a larger asset base. These would be noted in the prospectus and annual reports of the fund to some degree. SPDR Annual Report on page 312 for the Russell 3000 ETF notes its expense ratio over the past 5 years being the following: 0.20% 0.20% 0.22% 0.20% 0.21% Thus, there is an example of some fluctuation if you want a real world example."
+      }
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "status": "passed",
+  "model": "bge-m3",
+  "threshold": 0.7,
+  "direct_first": {
+    "status": "ok",
+    "metric": "cosine",
+    "threshold": 0.7,
+    "candidate_count": 2,
+    "cache_misses": 2,
+    "cache_hits": 0,
+    "primary_budget_ratio": 0.8,
+    "secondary_budget_ratio": 0.2,
+    "scores": [
+      {
+        "id": "turn:1",
+        "kind": "turn",
+        "similarity": 0.938517,
+        "group": "primary",
+        "weight": 0.8
+      },
+      {
+        "id": "turn:2",
+        "kind": "turn",
+        "similarity": 0.374512,
+        "group": "secondary",
+        "weight": 0.2
+      }
+    ],
+    "primary_count": 1,
+    "secondary_count": 1,
+    "duration_ms": 7229
+  },
+  "direct_cached": {
+    "status": "ok",
+    "metric": "cosine",
+    "threshold": 0.7,
+    "candidate_count": 2,
+    "cache_misses": 0,
+    "cache_hits": 2,
+    "primary_budget_ratio": 0.8,
+    "secondary_budget_ratio": 0.2,
+    "scores": [
+      {
+        "id": "turn:1",
+        "kind": "turn",
+        "similarity": 0.938517,
+        "group": "primary",
+        "weight": 0.8
+      },
+      {
+        "id": "turn:2",
+        "kind": "turn",
+        "similarity": 0.374512,
+        "group": "secondary",
+        "weight": 0.2
+      }
+    ],
+    "primary_count": 1,
+    "secondary_count": 1,
+    "duration_ms": 26
+  },
+  "conversation_transport": "isolated HTTP server using production modules and real Ollama",
+  "conversation_id": "cBa_t_fxCvPn-5dR1esG6w",
+  "turns": [
+    {
+      "question": "請記住：ORBIT 專案的封存保留期是37天，負責人是Ada。",
+      "answer": "Got it. The retention period for the ORBIT project is 37 days and the responsible person is Ada.",
+      "sources": [],
+      "query": null,
+      "mode": "hybrid-hnsw",
+      "prior_turns": 0,
+      "uses_summary": false,
+      "duration_ms": 26052,
+      "scope": "fiqa",
+      "agents": [],
+      "plan": [],
+      "planning_ms": 25413,
+      "retrieval_ms": 1,
+      "generation_ms": 636,
+      "memory_ranking": {
+        "status": "empty",
+        "metric": "cosine",
+        "threshold": 0.7,
+        "candidate_count": 0,
+        "cache_misses": 0,
+        "cache_hits": 0,
+        "primary_budget_ratio": 0.8,
+        "secondary_budget_ratio": 0.2,
+        "duration_ms": 0,
+        "scores": [],
+        "primary_count": 0,
+        "secondary_count": 0
+      }
+    },
+    {
+      "question": "另外，我最喜歡的甜點是芒果布丁。請記住。",
+      "answer": "Got it. Your favorite dessert is mango pudding and the retention period for the ORBIT project is 37 days and the responsible person is Ada.",
+      "sources": [],
+      "query": null,
+      "mode": "hybrid-hnsw",
+      "prior_turns": 1,
+      "uses_summary": false,
+      "duration_ms": 2514,
+      "scope": "fiqa",
+      "agents": [],
+      "plan": [],
+      "planning_ms": 748,
+      "retrieval_ms": 0,
+      "generation_ms": 524,
+      "memory_ranking": {
+        "status": "ok",
+        "metric": "cosine",
+        "threshold": 0.7,
+        "candidate_count": 1,
+        "cache_misses": 1,
+        "cache_hits": 0,
+        "primary_budget_ratio": 0.8,
+        "secondary_budget_ratio": 0.2,
+        "scores": [
+          {
+            "id": "turn:1",
+            "kind": "turn",
+            "similarity": 0.382629,
+            "group": "secondary",
+            "weight": 0.2
+          }
+        ],
+        "primary_count": 0,
+        "secondary_count": 1,
+        "duration_ms": 1237
+      }
+    },
+    {
+      "question": "先前提到的 ORBIT 專案，其封存保留期與負責人是什麼？",
+      "answer": "ORBIT 專案的封存保留期是 37 天，負責人是 Ada。",
+      "sources": [],
+      "query": null,
+      "mode": "hybrid-hnsw",
+      "prior_turns": 2,
+      "uses_summary": false,
+      "duration_ms": 723,
+      "scope": "fiqa",
+      "agents": [],
+      "plan": [],
+      "planning_ms": 221,
+      "retrieval_ms": 0,
+      "generation_ms": 318,
+      "memory_ranking": {
+        "status": "ok",
+        "metric": "cosine",
+        "threshold": 0.7,
+        "candidate_count": 2,
+        "cache_misses": 1,
+        "cache_hits": 1,
+        "primary_budget_ratio": 0.8,
+        "secondary_budget_ratio": 0.2,
+        "scores": [
+          {
+            "id": "turn:1",
+            "kind": "turn",
+            "similarity": 0.778399,
+            "group": "primary",
+            "weight": 0.8
+          },
+          {
+            "id": "turn:2",
+            "kind": "turn",
+            "similarity": 0.617045,
+            "group": "secondary",
+            "weight": 0.2
+          }
+        ],
+        "primary_count": 1,
+        "secondary_count": 1,
+        "duration_ms": 182
+      }
+    }
+  ]
+}

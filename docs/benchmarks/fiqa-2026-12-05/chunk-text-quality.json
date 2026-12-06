@@ -1,0 +1,96 @@
+{
+  "invalid_utf8_chunks": 8,
+  "total_chunks": 61444,
+  "original_materialized_files_verified_utf8": 57638,
+  "original_files_match_official_json": true,
+  "chunks": [
+    {
+      "chunk_id": 15416,
+      "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/449079.txt",
+      "error_offset": 0,
+      "length": 1204,
+      "first_hex": "8094746865",
+      "last_hex": "6e6565642e",
+      "is_source_substring": true,
+      "source_offset": 1809,
+      "error": "invalid start byte"
+    },
+    {
+      "chunk_id": 15595,
+      "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/447385.txt",
+      "error_offset": 0,
+      "length": 1975,
+      "first_hex": "8094207768",
+      "last_hex": "646562742e",
+      "is_source_substring": true,
+      "source_offset": 3602,
+      "error": "invalid start byte"
+    },
+    {
+      "chunk_id": 25451,
+      "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/350145.txt",
+      "error_offset": 0,
+      "length": 491,
+      "first_hex": "8093205468",
+      "last_hex": "7465726d2e",
+      "is_source_substring": true,
+      "source_offset": 3611,
+      "error": "invalid start byte"
+    },
+    {
+      "chunk_id": 38701,
+      "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/221337.txt",
+      "error_offset": 0,
+      "length": 263,
+      "first_hex": "9972652072",
+      "last_hex": "7265616d2f",
+      "is_source_substring": true,
+      "source_offset": 1849,
+      "error": "invalid start byte"
+    },
+    {
+      "chunk_id": 40071,
+      "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/208277.txt",
+      "error_offset": 0,
+      "length": 199,
+      "first_hex": "87696e2764",
+      "last_hex": "9fc4b1722e",
+      "is_source_substring": true,
+      "source_offset": 1802,
+      "error": "invalid start byte"
+    },
+    {
+      "chunk_id": 50188,
+      "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/108596.txt",
+      "error_offset": 0,
+      "length": 1913,
+      "first_hex": "9ae0b983e0",
+      "last_hex": "b8a9e0b8b2",
+      "is_source_substring": true,
+      "source_offset": 1820,
+      "error": "invalid start byte"
+    },
+    {
+      "chunk_id": 50189,
+      "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/108596.txt",
+      "error_offset": 0,
+      "length": 1992,
+      "first_hex": "b8abe0b8b2",
+      "last_hex": "b8ade0b887",
+      "is_source_substring": true,
+      "source_offset": 3534,
+      "error": "invalid start byte"
+    },
+    {
+      "chunk_id": 50190,
+      "source": "/home/bigi93/projects/cRAG/data/fiqa/documents/108596.txt",
+      "error_offset": 0,
+      "length": 1775,
+      "first_hex": "8de0b881e0",
+      "last_hex": "2e636f6d2f",
+      "is_source_substring": true,
+      "source_offset": 5328,
+      "error": "invalid start byte"
+    }
+  ]
+}

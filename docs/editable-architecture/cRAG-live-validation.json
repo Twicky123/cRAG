@@ -1,0 +1,150 @@
+{
+  "status": "passed",
+  "cloud_provider": "LIVE LlamaParse API",
+  "documents": [
+    {
+      "id": "6WlG0bKKj5MM8T-PUe54NA",
+      "name": "orbit-live.md",
+      "kind": "text",
+      "status": "ready",
+      "error": "",
+      "chunks": 1,
+      "created_at": "2026-12-06 07:36:09",
+      "metrics": {
+        "parse_ms": 34,
+        "rewrite_ms": 16957,
+        "rewrite_fallbacks": 0,
+        "index_ms": 15394,
+        "total_ms": 32432
+      }
+    },
+    {
+      "id": "Iqrnv6gSSKZjnd1KPtV0zw",
+      "name": "orbit-live.pdf",
+      "kind": "pdf",
+      "status": "ready",
+      "error": "",
+      "chunks": 2,
+      "created_at": "2026-12-06 07:36:41",
+      "metrics": {
+        "parse_ms": 5451,
+        "rewrite_ms": 1252,
+        "rewrite_fallbacks": 0,
+        "index_ms": 148,
+        "total_ms": 6886
+      }
+    },
+    {
+      "id": "bBkyuuXAnzmMMN45ga74Aw",
+      "name": "orbit-dashboard.png",
+      "kind": "image",
+      "status": "ready",
+      "error": "",
+      "chunks": 1,
+      "created_at": "2026-12-06 07:36:49",
+      "metrics": {
+        "parse_ms": 4449,
+        "rewrite_ms": 380,
+        "rewrite_fallbacks": 0,
+        "index_ms": 115,
+        "total_ms": 4974
+      }
+    }
+  ],
+  "conversation_id": "n-un_TSw1VkHsv1RUbYk4Q",
+  "turn": {
+    "question": "Compare orbit-live.md, orbit-live.pdf and orbit-dashboard.png. Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each.",
+    "answer": "Based on the provided documents, here is the information you requested:\n\n- **Retention Period**: [S2] The retention period is 37 days.\n- **Project Owner**: [S2] The project owner is Ada.\n- **Deployment Method**: [S1] The deployment method is blue-green releases.\n- **Approved Budget**: [S1] The approved budget is USD 450.\n- **Active Node Count**: [S3] The active nodes are 12.\n- **Monitoring Status**: [S3] The status of the active nodes is GREEN.\n\nPlease review the evidence for each point.",
+    "sources": [
+      {
+        "key": "cragdoc:Iqrnv6gSSKZjnd1KPtV0zw:b2",
+        "document_id": "Iqrnv6gSSKZjnd1KPtV0zw",
+        "name": "orbit-live.pdf · 第 2 頁",
+        "kind": "pdf",
+        "page": 2,
+        "text": "## ORBIT Deployment Details\n\nDeployment method: blue-green releases.\n\nApproved budget: USD 450.\n\nThis page is page 2 of the source PDF.",
+        "url": "/api/documents/Iqrnv6gSSKZjnd1KPtV0zw/original#page=2",
+        "label": "S1"
+      },
+      {
+        "key": "cragdoc:6WlG0bKKj5MM8T-PUe54NA:b1",
+        "document_id": "6WlG0bKKj5MM8T-PUe54NA",
+        "name": "orbit-live.md",
+        "kind": "text",
+        "page": null,
+        "text": "# ORBIT archival policy\n\nThe retention period is 37 days.\nThe project owner is Ada.\n",
+        "url": "/api/documents/6WlG0bKKj5MM8T-PUe54NA/original",
+        "label": "S2"
+      },
+      {
+        "key": "cragdoc:bBkyuuXAnzmMMN45ga74Aw:b1",
+        "document_id": "bBkyuuXAnzmMMN45ga74Aw",
+        "name": "orbit-dashboard.png",
+        "kind": "image",
+        "page": 1,
+        "text": "## ORBIT Monitoring Dashboard\n\n### Active nodes: 12\n\n● Status: GREEN",
+        "url": "/api/documents/bBkyuuXAnzmMMN45ga74Aw/original",
+        "label": "S3"
+      },
+      {
+        "key": "cragdoc:Iqrnv6gSSKZjnd1KPtV0zw:b1",
+        "document_id": "Iqrnv6gSSKZjnd1KPtV0zw",
+        "name": "orbit-live.pdf · 第 1 頁",
+        "kind": "pdf",
+        "page": 1,
+        "text": "## ORBIT Release Brief\n\nSynthetic document for RAG integration testing.\n\nProject code: ORBIT-LIVE-2026\n\nThe deployment and budget are listed on page 2.",
+        "url": "/api/documents/Iqrnv6gSSKZjnd1KPtV0zw/original#page=1",
+        "label": "S4"
+      }
+    ],
+    "query": "orbit-live.pdf: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each. | orbit-live.md: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each. | orbit-dashboard.png: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each.",
+    "mode": "hybrid-hnsw",
+    "prior_turns": 0,
+    "uses_summary": false,
+    "duration_ms": 4817,
+    "scope": "documents",
+    "agents": [
+      {
+        "kind": "pdf",
+        "query": "orbit-live.pdf: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each.",
+        "status": "ok",
+        "candidates": 2,
+        "selection_fallback": false,
+        "duration_ms": 359
+      },
+      {
+        "kind": "text",
+        "query": "orbit-live.md: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each.",
+        "status": "ok",
+        "candidates": 1,
+        "selection_fallback": false,
+        "duration_ms": 229
+      },
+      {
+        "kind": "image",
+        "query": "orbit-dashboard.png: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each.",
+        "status": "ok",
+        "candidates": 1,
+        "selection_fallback": false,
+        "duration_ms": 211
+      }
+    ],
+    "plan": [
+      {
+        "kind": "pdf",
+        "query": "orbit-live.pdf: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each."
+      },
+      {
+        "kind": "text",
+        "query": "orbit-live.md: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each."
+      },
+      {
+        "kind": "image",
+        "query": "orbit-dashboard.png: Report the retention period, project owner, deployment method, approved budget, active node count and monitoring status. Cite the evidence for each."
+      }
+    ],
+    "planning_ms": 2197,
+    "retrieval_ms": 801,
+    "generation_ms": 1812
+  }
+}

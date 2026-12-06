@@ -57,11 +57,13 @@ int cmd_query(int argc, char **argv) {
         fprintf(stderr, "query: invalid --top-k (must be 1..1000)\n");
         return 2;
     }
-    int mode_cosine = strcmp(search, "cosine") == 0;
+    int mode_hnsw = strcmp(search,"hnsw") == 0;
+    int mode_hybrid_hnsw = strcmp(search,"hybrid-hnsw") == 0;
+    int mode_cosine = strcmp(search, "cosine") == 0 || mode_hnsw;
     int mode_bm25   = strcmp(search, "bm25")   == 0;
-    int mode_hybrid = strcmp(search, "hybrid") == 0;
+    int mode_hybrid = strcmp(search, "hybrid") == 0 || mode_hybrid_hnsw;
     if (!mode_cosine && !mode_bm25 && !mode_hybrid) {
-        fprintf(stderr, "query: invalid --search '%s' (cosine|bm25|hybrid)\n", search);
+        fprintf(stderr, "query: invalid --search '%s' (cosine|bm25|hybrid|hnsw|hybrid-hnsw)\n", search);
         return 2;
     }
     if (!db_path) db_path = getenv("CRAG_DB");
@@ -99,11 +101,18 @@ int cmd_query(int argc, char **argv) {
     }
 
     int n;
-    if (mode_cosine)      n = store_search(&store, qchunk.vec, qchunk.dim, top_k, results, scores);
+    if (mode_hnsw)        n = store_search_hnsw(&store,qchunk.vec,qchunk.dim,top_k,results,scores);
+    else if (mode_cosine) n = store_search(&store, qchunk.vec, qchunk.dim, top_k, results, scores);
     else if (mode_bm25)   n = store_search_bm25(&store, query_text, top_k, results, scores);
+    else if (mode_hybrid_hnsw) n = store_search_hybrid_hnsw(&store,qchunk.vec,qchunk.dim,query_text,top_k,results,hscores);
     else                  n = store_search_hybrid(&store, qchunk.vec, qchunk.dim,
                                                   query_text, top_k, results, hscores);
-    if (n < 0) n = 0;
+    if (n < 0) {
+        fprintf(stderr,"query: %s search failed\n",search);
+        free(results);free(scores);free(hscores);
+        store_close(&store);if(emb) embed_backend_free(emb);
+        return 3;
+    }
 
     int rc = 0;
     if (!do_gen) {

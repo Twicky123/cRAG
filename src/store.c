@@ -106,6 +106,9 @@ static int fts_apply_tokenizer(sqlite3 *db) {
 
 int store_open(const char *path, crag_store_t *s) {
     s->db = NULL;
+    s->ann = NULL;
+    s->ann_revision = -1;
+    s->ann_vec_stmt = NULL;
     memset(&s->cache, 0, sizeof s->cache);
     if (sqlite3_open(path, &s->db) != SQLITE_OK) {
         fprintf(stderr, "store: %s\n", sqlite3_errmsg(s->db));
@@ -164,6 +167,11 @@ int store_open(const char *path, crag_store_t *s) {
             /* Non-fatal: cosine search still works. Hybrid will simply miss
                lexical hits until the next index --force. */
         }
+    }
+    if (store_hnsw_init(s) != 0) {
+        sqlite3_close(s->db);
+        s->db = NULL;
+        return -1;
     }
     return 0;
 }
@@ -501,10 +509,10 @@ char *store_highlight_for_id(crag_store_t *s, const char *qtext, int id,
 #define RRF_K 60
 #define HYBRID_POOL_MIN 20
 
-int store_search_hybrid(crag_store_t *s,
+static int search_hybrid(crag_store_t *s,
                         const float *qvec, int dim,
                         const char *qtext, int k,
-                        crag_chunk_t *results, crag_score_t *scores) {
+                        crag_chunk_t *results, crag_score_t *scores, int ann) {
     if (k <= 0) return 0;
     int pool = k * 4;
     if (pool < HYBRID_POOL_MIN) pool = HYBRID_POOL_MIN;
@@ -517,7 +525,12 @@ int store_search_hybrid(crag_store_t *s,
         free(cos_res); free(cos_sc); free(bm25_res); free(bm25_sc);
         return -1;
     }
-    int n_cos  = store_search(s, qvec, dim, pool, cos_res, cos_sc);
+    int n_cos  = ann ? store_search_hnsw(s, qvec, dim, pool, cos_res, cos_sc)
+                     : store_search(s, qvec, dim, pool, cos_res, cos_sc);
+    if (ann && n_cos < 0) {
+        free(cos_res); free(cos_sc); free(bm25_res); free(bm25_sc);
+        return -1;
+    }
     int n_bm25 = store_search_bm25(s, qtext, pool, bm25_res, bm25_sc);
     if (n_cos  < 0) n_cos  = 0;
     if (n_bm25 < 0) n_bm25 = 0;
@@ -593,6 +606,25 @@ cleanup:
     for (int i = 0; i < n_bm25; i++) { free(bm25_res[i].source); free(bm25_res[i].text); }
     free(cos_res); free(cos_sc); free(bm25_res); free(bm25_sc);
     return out_n;
+}
+
+int store_search_hybrid(crag_store_t *s, const float *qvec, int dim,
+                         const char *qtext, int k, crag_chunk_t *results,
+                         crag_score_t *scores) {
+    return search_hybrid(s,qvec,dim,qtext,k,results,scores,0);
+}
+
+int store_search_hybrid_hnsw(crag_store_t *s, const float *qvec, int dim,
+                             const char *qtext, int k, crag_chunk_t *results,
+                             crag_score_t *scores) {
+    if (sqlite3_exec(s->db,"SAVEPOINT hnsw_hybrid",NULL,NULL,NULL)!=SQLITE_OK) return -1;
+    int n=search_hybrid(s,qvec,dim,qtext,k,results,scores,1);
+    if (n<0) sqlite3_exec(s->db,"ROLLBACK TO hnsw_hybrid",NULL,NULL,NULL);
+    if (sqlite3_exec(s->db,"RELEASE hnsw_hybrid",NULL,NULL,NULL)!=SQLITE_OK) {
+        for (int i=0;i<n;i++) { free(results[i].source);free(results[i].text); }
+        return -1;
+    }
+    return n;
 }
 
 int store_stats(crag_store_t *s, crag_store_stats_t *out) {
@@ -722,6 +754,7 @@ int store_sweep_missing(crag_store_t *s, long long run_ts,
 
 void store_close(crag_store_t *s) {
     if (!s) return;
+    store_hnsw_forget(s);
     cache_free(&s->cache);
     if (s->db) { sqlite3_close(s->db); s->db = NULL; }
 }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>cRAG Studio · 三大面向評分規則</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="evaluation-page">
+  <main class="evaluation-content">
+    <a class="back-link" href="/">← 回到對話</a>　<a class="back-link" href="/system-flow.html">查看完整 RAG 系統流程圖 ↗</a>
+    <p class="evaluation-kicker">cRAG Studio · 評分規則 · 2026-12-06</p>
+    <h1>準確度、效能、抗幻覺。</h1>
+    <p class="evaluation-intro">依提供的指標整理成三個面向，各自報告結果。本頁是評分規格，尚未執行新評測或預填成績。</p>
+
+    <section class="evaluation-section" aria-labelledby="accuracy-title">
+      <span class="evaluation-tag">面向一</span>
+      <h2 id="accuracy-title">生成結果的準確度</h2>
+      <p>答案以人工參考答案計算詞元重疊；MRR 與 nDCG 作為本面向下的檢索排序診斷，分欄呈現。</p>
+      <dl>
+        <dt>Precision ↑</dt><dd>TP / (TP + FP)。生成答案中的詞元，有多少能對上參考答案。</dd>
+        <dt>Recall ↑</dt><dd>TP / (TP + FN)。參考答案中的詞元，有多少被生成答案覆蓋。</dd>
+        <dt>F1 ↑</dt><dd>2 × Precision × Recall / (Precision + Recall)。逐題計分後取平均。</dd>
+        <dt>MRR@10 ↑</dt><dd>第一份相關文件排名倒數的平均。前十份未命中則該題為 0。</dd>
+        <dt>nDCG@10 ↑</dt><dd>DCG@10 / IDCG@10；DCG = Σ (2<sup>relᵢ</sup> − 1) / log₂(i + 1)。越相關的文件排在越前面，分數越高。</dd>
+      </dl>
+      <p>TP 按兩份答案中相同詞元的較少出現次數累計；FP 是多出的生成詞元，FN 是遺漏的參考詞元。空回答與零重疊一般記 0；多個參考答案取 F1 最佳的同一組 P/R/F1。</p>
+      <p class="evaluation-note">詞元重疊不能證明事實正確，也不保證同義改寫能得高分。中文斷詞規則須固定；逐字分數要標為 char F1。</p>
+      <ul class="dataset-list">
+        <li><a href="https://github.com/beir-cellar/beir" target="_blank" rel="noopener">FiQA / BEIR ↗</a><span>目前 test 648 題、1,706 筆正相關標記，可評 MRR / nDCG。評測取 100 個候選 chunks，轉成文件去重後取前十份；網頁實際聊天仍只取三個 chunks。</span></li>
+        <li><a href="https://hotpotqa.github.io/" target="_blank" rel="noopener">HotpotQA ↗</a><span>有標準短答案及 supporting facts，可依官方 evaluator 計答案 P/R/F1。</span></li>
+        <li><a href="https://github.com/patronus-ai/financebench" target="_blank" rel="noopener">FinanceBench ↗</a><span>公開 150 題人工金融答案與證據。完整敘述的詞元分數需搭配證據核對；端到端測試須另建對應財報索引。</span></li>
+      </ul>
+    </section>
+
+    <section class="evaluation-section" aria-labelledby="latency-title">
+      <span class="evaluation-tag">面向二</span>
+      <h2 id="latency-title">延遲與效能</h2>
+      <dl>
+        <dt>P90 / P95 / P99 ↓</dt><dd>N 個樣本由小到大排序，取第 ceil(p × N) 筆，p 為 0.90、0.95、0.99。以 P90 為主，另外保留尾部延遲。</dd>
+        <dt>量測邊界</dt><dd>暖查詢、開 DB 加首次搜尋、含 embedding 的檢索子程序，以及瀏覽器端到端回覆，各自統計。</dd>
+        <dt>資源紀錄</dt><dd>沿用搜尋程序 Peak RSS（MiB），與 Ollama RAM / VRAM 分開；沒有量測的項目標為未測。</dd>
+      </dl>
+      <p>每個結果附樣本數、並行數、重複次數與失敗數，固定模型、資料版本、prompt、K 和 HNSW 參數。保留每次原始耗時供後續畫圖。</p>
+      <p class="evaluation-note">P99 是尾部百分位，並非最大延遲。現有 duration_ms 在資料庫保存前停止，不能當成瀏覽器端到端延遲。P90 新一輪測試尚未執行。</p>
+    </section>
+
+    <section class="evaluation-section" aria-labelledby="hallucination-title">
+      <span class="evaluation-tag">面向三</span>
+      <h2 id="hallucination-title">抗幻覺能力</h2>
+      <dl>
+        <dt>Hallucination Rate ↓</dt><dd>不受支持、捏造或與證據矛盾的原子主張數 / 全部生成的可驗證原子主張數。</dd>
+        <dt>標註方式</dt><dd>逐一保存回答片段、模型實際看見的來源與證據，標記 supported / contradicted / unsupported / 待人工裁決。</dd>
+        <dt>空回答與拒答</dt><dd>沒有可驗證主張時記 N/A，仍保留答案分數；不能靠不回答取得零幻覺的好成績。</dd>
+      </dl>
+      <p>金融主張以當輪檢索內容核對；對話回憶以合法使用者歷史核對。引用 [S1] 存在不等於內容受到支持。模型沒看見的完整文件不能事後替它補證據。</p>
+      <p><a href="https://github.com/ParticleMedia/RAGTruth" target="_blank" rel="noopener">RAGTruth ↗</a> 有既有模型回答的人工幻覺片段，可用於校驗評審；<a href="https://github.com/patronus-ai/financebench" target="_blank" rel="noopener">FinanceBench ↗</a> 有金融答案與證據；<a href="https://github.com/chen700564/RGB" target="_blank" rel="noopener">RGB ↗</a> 可提供雜訊、證據不足與反事實情境。</p>
+      <p class="evaluation-note">cRAG 新生成的回答仍需人工標註，或用固定獨立評審並抽樣人工複核。未裁決案例不自動視為 supported。</p>
+      <p>每輪保存設定、逐題原始結果、逐次時間與主張標註。三個面向分開報告，不硬合併為單一總分。</p>
+    </section>
+  </main>
+</body>
+</html>

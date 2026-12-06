@@ -3,6 +3,7 @@
 
 #include <sqlite3.h>
 #include "crag.h"
+#include "hnsw.h"
 
 /* The vectors of one dimension, contiguous in RAM, with their norms: the
    cosine scan reads these instead of stepping SQLite rows, whose vector sits
@@ -21,7 +22,13 @@ typedef struct {
     int        valid;
 } crag_vec_cache_t;
 
-typedef struct { sqlite3 *db; crag_vec_cache_t cache; } crag_store_t;
+typedef struct {
+    sqlite3 *db;
+    crag_vec_cache_t cache;
+    hnsw_t *ann;
+    long long ann_revision;
+    sqlite3_stmt *ann_vec_stmt;
+} crag_store_t;
 
 typedef struct {
     int chunks;
@@ -53,6 +60,17 @@ int  store_commit(crag_store_t *s);
 /* Returns number of results (<=k). results[] and scores[] must be pre-allocated to k. */
 int  store_search(crag_store_t *s, const float *qvec, int dim, int k,
                   crag_chunk_t *results, float *scores);
+/* Prepare persisted graph; rebuild only if missing/stale/invalid. A current
+ * graph loads adjacency only; vectors load on demand during search. */
+int store_hnsw_prepare(crag_store_t *s, int dim);
+int store_search_hnsw(crag_store_t *s, const float *qvec, int dim, int k,
+                      crag_chunk_t *results, float *scores);
+int store_search_hybrid_hnsw(crag_store_t *s, const float *qvec, int dim,
+                             const char *qtext, int k,
+                             crag_chunk_t *results, crag_score_t *scores);
+/* Internal store lifecycle hooks. */
+int store_hnsw_init(crag_store_t *s);
+void store_hnsw_forget(crag_store_t *s);
 /* BM25 full-text search over chunks.text via FTS5. `qtext` is the raw user
    query; it's sanitized internally (non-token chars stripped, tokens quoted
    and ORed). Scores returned are BM25 values (higher = better match; note

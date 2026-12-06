@@ -193,7 +193,11 @@ int cmd_import(int argc, char **argv) {
     }
     free(line);
 
-    store_commit(&store);
+    int graph_error = store_commit(&store) != 0;
+    crag_store_stats_t graph_stats;
+    if (!graph_error && store_stats(&store,&graph_stats)==0 && graph_stats.dim>0)
+        graph_error = store_hnsw_prepare(&store,graph_stats.dim)!=0;
+    if (graph_error) fprintf(stderr,"import: HNSW preparation failed; graph remains stale\n");
 
     fprintf(stderr, "\n=== import summary ===\n");
     fprintf(stderr, "  lines read:      %d\n", total_in);
@@ -206,5 +210,6 @@ int cmd_import(int argc, char **argv) {
     fclose(fp);
 
     if (total_inserted == 0 && total_errors > 0) return 4;
+    if (graph_error) return 6;
     return 0;
 }

@@ -1,0 +1,8 @@
+﻿scenario,turn,unit_id,kind,cosine_similarity,threshold,group,context_quota_weight,ranking_ms,cache_hits,cache_misses
+direct_first,0,turn:1,turn,0.938517,0.7,primary,0.8,7229,0,2
+direct_first,0,turn:2,turn,0.374512,0.7,secondary,0.2,7229,0,2
+direct_cached,0,turn:1,turn,0.938517,0.7,primary,0.8,26,2,0
+direct_cached,0,turn:2,turn,0.374512,0.7,secondary,0.2,26,2,0
+conversation,2,turn:1,turn,0.382629,0.7,secondary,0.2,1237,0,1
+conversation,3,turn:1,turn,0.778399,0.7,primary,0.8,182,1,1
+conversation,3,turn:2,turn,0.617045,0.7,secondary,0.2,182,1,1

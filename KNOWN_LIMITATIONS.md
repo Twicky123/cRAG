@@ -6,10 +6,20 @@ one. Unless noted: Ryzen 7 5800X, Ollama 0.40.4 embedders, measured
 
 ## Scale and speed (by design)
 
-- **Exact search scans every vector.** There is no approximate index (no
-  HNSW, no IVF, no quantization). That is a choice: exact, deterministic,
-  byte-identical results ([`ROADMAP.md`](ROADMAP.md#out-of-scope-by-design)).
-- **It is linear in the index, level with FAISS's flat index:**
+- **Exact search scans every vector.** It remains exact and deterministic.
+  Opt-in `hnsw` and `hybrid-hnsw` reduce the vector search work using
+  approximation. Recall depends on the dataset; no IVF or quantization.
+- **HNSW maintenance rebuilds the full graph.** Chunk changes invalidate it;
+  `index`/`import` rebuild after completion, or the next HNSW query rebuilds.
+  This adds ingestion time and memory. Existing databases must be prepared
+  before comparing normal query latency.
+- **HNSW still has loading and memory costs.** Every fresh process loads all
+  adjacency lists. Visited vectors cache until the handle closes or the graph
+  changes; repeated broad queries may eventually cache the whole corpus.
+  `CRAG_VEC_CACHE_MB` controls only exact scan, not HNSW's lazy cache. The
+  graph adds overhead on top of vectors; HNSW is not a memory reduction guarantee.
+  Synthetic measurements are in [`docs/hnsw.md`](docs/hnsw.md).
+- **Exact search is linear in the index, level with FAISS's flat index:**
 
   | chunks | cRAG P50 | NumPy P50 | FAISS `IndexFlatIP` P50 |
   |---|---|---|---|

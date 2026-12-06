@@ -49,6 +49,9 @@ test: $(TEST_BIN)
 test-cli: $(BIN)
 	python3 tests/test_cli.py ./$(BIN)
 
+test-bench-hnsw: bench/bench_hnsw
+	python3 tests/test_bench_hnsw.py
+
 # Exact cosine scan latency vs a double-precision brute force (bench/bench_scan.c).
 bench/bench_scan: bench/bench_scan.c $(filter-out src/main.o, $(OBJ)) $(SQLITE_OBJ)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
@@ -56,6 +59,12 @@ bench/bench_scan: bench/bench_scan.c $(filter-out src/main.o, $(OBJ)) $(SQLITE_O
 bench-scan: bench/bench_scan
 	./bench/bench_scan 10000
 	./bench/bench_scan 100000 1024 40
+
+bench/bench_hnsw: bench/bench_hnsw.c $(filter-out src/main.o, $(OBJ)) $(SQLITE_OBJ)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
+
+bench-hnsw: bench/bench_hnsw
+	python3 bench/run_hnsw.py --out docs/benchmarks/hnsw-$$(date +%Y%m%d-%H%M%S)
 
 # Offline retrieval-quality gate on its own (no embedding server, no network).
 # Same binary that runs inside `make test`; this target is for a quick check.
@@ -72,7 +81,7 @@ valgrind: $(TEST_BIN)
 
 clean:
 	rm -f $(OBJ) $(SQLITE_OBJ) $(BIN) $(TEST_BIN) $(OBJ:.o=.d) $(TEST_BIN:=.d)
-	rm -f src/*.gcda src/*.gcno tests/*.gcda tests/*.gcno bench/bench_scan
+	rm -f src/*.gcda src/*.gcno tests/*.gcda tests/*.gcno bench/bench_scan bench/bench_hnsw
 
 # ---- Sanitizer builds ----------------------------------------------------
 # ASan/UBSan find memory-safety + undefined-behaviour bugs that valgrind
@@ -170,7 +179,7 @@ DATASET ?= scifact
 eval: $(BIN) tests/eval_beir
 	@DATASET=$(DATASET) bash tests/eval/run.sh
 
-.PHONY: all test test-cli coverage bench-scan valgrind test-asan test-tsan check clean manual manual-smoke \
+.PHONY: all test test-cli test-bench-hnsw coverage bench-scan bench-hnsw valgrind test-asan test-tsan check clean manual manual-smoke \
         manual-recall manual-gen manual-record manual-compare eval eval-ci
 
 -include $(OBJ:.o=.d) $(TEST_BIN:=.d)

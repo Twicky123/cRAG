@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>cRAG Studio · 多模態對話研究室</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+  <script src="/carriers.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>cRAG <b>Studio</b></span></div>
+    <span class="workspace">多模態對話研究室</span>
+    <span class="status" id="connection"><span class="status-dot" aria-hidden="true"></span><span>連線中</span></span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="對話紀錄">
+      <button id="new-chat" type="button" class="new-chat"><span aria-hidden="true">＋</span> 新對話</button>
+      <div class="history-label">對話紀錄</div>
+      <nav id="history" aria-label="已儲存對話"></nav>
+      <div class="sidebar-bottom"><span class="memory-dot" aria-hidden="true"></span><div><strong>對話記憶</strong><small>儲存在這台電腦</small></div></div>
+    </aside>
+
+    <main class="main" aria-label="FiQA 對話">
+      <div class="viewport" id="viewport">
+        <div class="content">
+          <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+            <h1 id="welcome-title" class="sr-only">FiQA 對話</h1>
+            <div class="hero carrier-stage">
+              <canvas id="carriers" role="img" aria-label="紅、岩石、黃皮克敏三隻起初往左；白、紫、藍、冰皮克敏四隻起初往右。兩隊各搬一顆果實，碰到牆壁後折返。"></canvas>
+            </div>
+            <div class="suggestions-heading">
+              <div class="suggestions-title">試問這些問題</div>
+              <button id="motion-toggle" class="motion-toggle" type="button" aria-label="暫停動畫" title="暫停動畫" hidden><span aria-hidden="true"></span></button>
+            </div>
+            <div class="suggestions">
+              <button class="suggestion" type="button" data-question="緊急預備金通常要準備多少？">
+                <span class="tile tile-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8l8-4 8 4-8 4-8-4Zm0 4 8 4 8-4M4 16l8 4 8-4"/></svg></span>
+                <span><strong>緊急預備金</strong><small>通常要存幾個月的開銷？</small></span><span class="corner" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-question="ETF 和共同基金有什麼差別？">
+                <span class="tile tile-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M6 16l4-5 3 2 5-7m-4 0h4v4"/></svg></span>
+                <span><strong>ETF 與共同基金</strong><small>比較交易方式與費用。</small></span><span class="corner" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-question="信用卡只繳最低應繳金額，利息會怎麼算？">
+                <span class="tile tile-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 10h16m-13 5h4"/></svg></span>
+                <span><strong>信用卡利息</strong><small>只繳最低金額會怎樣？</small></span><span class="corner" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </section>
+          <section id="messages" class="messages" aria-label="訊息" aria-live="polite" hidden></section>
+        </div>
+      </div>
+      <div class="composer-wrap">
+        <section class="documents-panel" aria-label="提問附件">
+          <div class="document-tools">
+            <button id="upload-document" class="upload-button" type="button">＋ 附加檔案</button>
+            <input id="document-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.md" hidden>
+            <details id="document-library"><summary id="document-count">本次附件 0 / 3</summary><div id="document-list" class="document-list"></div></details>
+            <span id="upload-status" role="status" aria-live="polite"></span>
+          </div>
+          <p id="parser-status" class="parser-status">PDF／圖片由 LlamaParse 解析；Markdown 留在本機。單檔上限 10 MiB。</p>
+        </section>
+        <form id="composer" class="composer">
+          <div class="input-row">
+            <label class="sr-only" for="question">輸入訊息</label>
+            <textarea id="question" rows="2" maxlength="1200" placeholder="問一個問題，或接著上一輪聊⋯" required></textarea>
+            <button class="send" id="send" type="submit" disabled>送出 <span aria-hidden="true">↑</span></button>
+          </div>
+          <div class="composer-tools">
+            <label for="mode">檢索方式</label>
+            <select id="mode">
+              <option value="hybrid-hnsw">HNSW + BM25</option>
+              <option value="hnsw">HNSW</option>
+              <option value="cosine">Exact cosine</option>
+              <option value="bm25">BM25</option>
+            </select>
+            <span class="keyboard-hint">Enter 送出 · Shift + Enter 換行</span>
+          </div>
+        </form>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="under-composer"><span id="model-name">Ollama</span><a href="/evaluation.html" target="_blank" rel="noopener">評測規則 ↗</a><a href="/system-flow.html" target="_blank" rel="noopener">系統流程圖 ↗</a><span id="memory-state">記憶開啟</span></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

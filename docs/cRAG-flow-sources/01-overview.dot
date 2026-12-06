@@ -1,0 +1,34 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=.35, nodesep=.45, ranksep=.6, splines=polyline, fontname="Arial", fontsize=18, labelloc=t, label="目前 cRAG：離線建庫與線上對話總覽"];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=14, fontcolor="#18283c", penwidth=1.2, margin=".22,.16", width=2.8];
+edge [fontname="Arial", fontsize=11, color="#60748c", fontcolor="#3d536c", arrowsize=.75];
+subgraph cluster_offline { label="離線：文件維護"; color="#c9d2dd"; style="rounded"; margin=22; "raw" [width=3.45, label="FiQA 原始 corpus\n57,638 筆；38 筆空內容未建庫", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"index" [width=3.37, label="cRAG index：切塊與向量化\nbge-m3 · 1,024 維\n新增／異動／移除 → 版本變更", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"knowledge" [width=3.78, label="知識庫 SQLite\n57,600 份文件 · 61,444 chunks\nchunks + FTS5 + 持久化 HNSW", fillcolor="#e5f3f2", color="#358780", shape="cylinder"];
+"raw" -> "index" [label=""];
+"index" -> "knowledge" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="69"><TR><TD>寫入並準備圖</TD></TR></TABLE> >]; }
+subgraph cluster_online { label="線上：一輪對話"; color="#c9d2dd"; style="rounded"; margin=22; "user" [width=3.89, label="使用者送出問題\n瀏覽器 · http://localhost:8765", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"http" [width=4.60, label="Python HTTP 服務\n同源與輸入檢查 · 對話歸屬 · 單一生成鎖", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"memory" [width=2.80, label="讀取對話記憶\n近期 4 輪 + 已有摘要\n必要時合併較早 3 輪", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"route" [width=3.54, label="qwen2.5:3b 判斷與改寫\n需要 FiQA？→ 獨立搜尋句\n保留金融主題的規則式 fallback", fillcolor="#eeebfb", color="#8272b5", shape="box"];
+"need" [width=3.92, label="需要 FiQA？", fillcolor="#fff1cc", color="#bc9135", shape="diamond"];
+"retrieve" [width=4.02, label="啟動新的 crag query 子程序\n預設 hybrid-hnsw · Top-3 chunks\n每輪重新開 DB／載入圖", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"prompt" [width=4.22, label="組合模型訊息\n固定 system prompt\n摘要與來源資料 + 近期訊息 + 最新問題", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"generate" [width=4.02, label="Ollama 生成回答\nqwen2.5:3b · 非串流\ntemperature 0 · 最多 420 tokens", fillcolor="#eeebfb", color="#8272b5", shape="box"];
+"save" [width=3.53, label="SQLite 交易保存本輪\nquestion + answer + details\n同步更新 summary / covered", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"render" [width=2.97, label="瀏覽器呈現與下輪延續\n純文字回答 · 可展開來源\n歷史對話可重新開啟", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"user" -> "http" [label=""];
+"http" -> "memory" [label=""];
+"memory" -> "route" [label=""];
+"route" -> "need" [label=""];
+"need" -> "retrieve" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="12"><TR><TD>是</TD></TR></TABLE> >];
+"need" -> "prompt" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="69"><TR><TD>否：略過檢索</TD></TR></TABLE> >];
+"retrieve" -> "prompt" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="152"><TR><TD>S1…S3；各最多 1,150 字元</TD></TR></TABLE> >];
+"prompt" -> "generate" [label=""];
+"generate" -> "save" [label=""];
+"save" -> "render" [label=""]; }
+"historydb" [width=4.80, label="對話 SQLite（獨立 DB）\nconversations.db\n以 browser token + conversation ID 隔離", fillcolor="#e5f3f2", color="#358780", shape="cylinder"];
+"knowledge" -> "retrieve" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="69"><TR><TD>讀取知識索引</TD></TR></TABLE> >, style=dashed, constraint=false];
+"historydb" -> "memory" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="23"><TR><TD>讀取</TD></TR></TABLE> >, style=dashed, constraint=false];
+"save" -> "historydb" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="35"><TR><TD>持久化</TD></TR></TABLE> >, style=dashed, constraint=false];
+}

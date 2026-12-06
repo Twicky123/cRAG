@@ -164,6 +164,26 @@ class CliTest(unittest.TestCase):
         self.crag("reindex", str(self.corpus))
         self.assertTrue(Fake.calls)
 
+    def test_hnsw_modes_persist_and_reindex(self):
+        import sqlite3
+        self.index()
+        with sqlite3.connect(self.db) as con:
+            self.assertGreater(con.execute("SELECT n FROM hnsw_meta").fetchone()[0],0)
+        for mode in ("hnsw","hybrid-hnsw"):
+            hits=self.query_json("reciprocal rank fusion","--search",mode,"-k","2")
+            self.assertIn("fusion.md",hits[0]["source"])
+        (self.corpus/"fusion.md").unlink()
+        self.index()
+        hits=self.query_json("reciprocal rank fusion","--search","hnsw")
+        self.assertTrue(all("fusion.md" not in h["source"] for h in hits))
+
+    def test_hnsw_generation_uses_cosine_gate(self):
+        self.index()
+        Fake.calls.clear()
+        self.crag("query","zzz qqq unrelated","--generate","--search","hnsw",
+                  CRAG_GEN_MIN_SCORE="0.99",ok=False)
+        self.assertNotIn("/completion",Fake.calls)
+
     def test_generate_through_each_backend(self):
         self.index()
         for backend, path in (("local", "/completion"), ("ollama", "/api/generate"),

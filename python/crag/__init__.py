@@ -25,14 +25,17 @@ from typing import Any
 
 from ._native import ffi, lib
 
-__all__ = ["Index", "Hit", "CragError", "COSINE", "BM25", "HYBRID"]
+__all__ = ["Index", "Hit", "CragError", "COSINE", "BM25", "HYBRID", "HNSW", "HYBRID_HNSW"]
 __version__ = "0.2.0"
 
 COSINE = "cosine"
 BM25 = "bm25"
 HYBRID = "hybrid"
+HNSW = "hnsw"
+HYBRID_HNSW = "hybrid-hnsw"
 _MODES = {COSINE: lib.CRAG_MODE_COSINE, BM25: lib.CRAG_MODE_BM25,
-          HYBRID: lib.CRAG_MODE_HYBRID}
+           HYBRID: lib.CRAG_MODE_HYBRID, HNSW: lib.CRAG_MODE_HNSW,
+           HYBRID_HNSW: lib.CRAG_MODE_HYBRID_HNSW}
 
 
 class CragError(RuntimeError):
@@ -117,6 +120,10 @@ class Index:
         finally:
             _check(lib.crag_db_commit(db), "commit")
         return n
+
+    def prepare_hnsw(self) -> None:
+        """Persist/rebuild the graph now, keeping maintenance off the query path."""
+        _check(lib.crag_db_prepare_hnsw(self._handle()), "prepare HNSW")
 
     def search(self, vector: Any = None, text: str | None = None, k: int = 10,
                mode: str | None = None) -> list[Hit]:

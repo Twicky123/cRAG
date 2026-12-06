@@ -1,0 +1,1445 @@
+{
+  "id": "crag-architecture",
+  "title": "cRAG 知識庫與提問附件架構",
+  "width": 2112,
+  "height": 1344,
+  "elements": [
+    {
+      "id": "D00",
+      "kind": "canvas",
+      "label": "整張架構圖／整體配置"
+    },
+    {
+      "id": "G01",
+      "kind": "group",
+      "label": "Step 1：既有知識庫索引建置",
+      "x": 38.4,
+      "y": 100.8,
+      "width": 2035.2,
+      "height": 326.4,
+      "fill": "#ffffff",
+      "stroke": "#4d4d4d"
+    },
+    {
+      "id": "G02",
+      "kind": "group",
+      "label": "Step 2：階層式多代理檢索",
+      "x": 38.4,
+      "y": 460.8,
+      "width": 1483.2,
+      "height": 830.4,
+      "fill": "#ffffff",
+      "stroke": "#4d4d4d"
+    },
+    {
+      "id": "G03",
+      "kind": "group",
+      "label": "Step 3：生成",
+      "x": 1547.52,
+      "y": 460.8,
+      "width": 526.08,
+      "height": 830.4,
+      "fill": "#ffffff",
+      "stroke": "#4d4d4d"
+    },
+    {
+      "id": "E01",
+      "kind": "edge",
+      "label": "A01 既有知識庫來源 → A02 Parse",
+      "source": "A01",
+      "target": "A02",
+      "points": [
+        [
+          302.4,
+          240.0
+        ],
+        [
+          369.6,
+          240.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E02",
+      "kind": "edge",
+      "label": "A02 Parse → A03 Chunk",
+      "source": "A02",
+      "target": "A03",
+      "points": [
+        [
+          590.4,
+          240.0
+        ],
+        [
+          657.5999999999999,
+          240.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E03",
+      "kind": "edge",
+      "label": "A03 Chunk → A04 Embedding Model",
+      "source": "A03",
+      "target": "A04",
+      "points": [
+        [
+          926.3999999999999,
+          240.0
+        ],
+        [
+          993.5999999999999,
+          240.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E04",
+      "kind": "edge",
+      "label": "A04 Embedding Model → A16 HNSW Graph",
+      "source": "A04",
+      "target": "A16",
+      "points": [
+        [
+          1248.0,
+          240.0
+        ],
+        [
+          1324.8000000000002,
+          240.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E05",
+      "kind": "edge",
+      "label": "A16 HNSW Graph → A06 FiQA SQLite",
+      "source": "A16",
+      "target": "A06",
+      "points": [
+        [
+          1588.8000000000002,
+          240.0
+        ],
+        [
+          1728.0,
+          264.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E06",
+      "kind": "edge",
+      "label": "A03 Chunk → A05 FTS5 文字索引",
+      "source": "A03",
+      "target": "A05",
+      "points": [
+        [
+          791.9999999999999,
+          288.0
+        ],
+        [
+          791.9999999999999,
+          331.20000000000005
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E07",
+      "kind": "edge",
+      "label": "A05 FTS5 文字索引 → A06 FiQA SQLite",
+      "source": "A05",
+      "target": "A06",
+      "points": [
+        [
+          791.9999999999999,
+          398.40000000000003
+        ],
+        [
+          792.0,
+          410.88
+        ],
+        [
+          1651.2,
+          410.88
+        ],
+        [
+          1651.2,
+          264.0
+        ],
+        [
+          1728.0,
+          264.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E08",
+      "kind": "edge",
+      "label": "A15 資料異動 → 標記失效 → 重建圖 → A16 HNSW Graph",
+      "source": "A15",
+      "target": "A16",
+      "points": [
+        [
+          1322.4,
+          331.20000000000005
+        ],
+        [
+          1322.4,
+          307.2
+        ],
+        [
+          1456.8,
+          307.2
+        ],
+        [
+          1456.8000000000002,
+          288.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E09",
+      "kind": "edge",
+      "label": "使用者／圖面 → B01 Prompt / Query",
+      "source": null,
+      "target": "B01",
+      "points": [
+        [
+          127.68,
+          590.4
+        ],
+        [
+          172.8,
+          590.4000000000001
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E10",
+      "kind": "edge",
+      "label": "B01 Prompt / Query → B02 Query / Retrieval Supervisor",
+      "source": "B01",
+      "target": "B02",
+      "points": [
+        [
+          422.40000000000003,
+          590.4000000000001
+        ],
+        [
+          691.2,
+          590.3999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E11",
+      "kind": "edge",
+      "label": "B02 Query / Retrieval Supervisor → B11 Knowledge Retrieval Agent",
+      "source": "B02",
+      "target": "B11",
+      "points": [
+        [
+          1051.2,
+          590.3999999999999
+        ],
+        [
+          1152.0,
+          590.3999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E12",
+      "kind": "edge",
+      "label": "A06 FiQA SQLite → B11 Knowledge Retrieval Agent",
+      "source": "A06",
+      "target": "B11",
+      "points": [
+        [
+          1864.8,
+          350.40000000000003
+        ],
+        [
+          1864.8,
+          441.6
+        ],
+        [
+          1488.0,
+          441.6
+        ],
+        [
+          1488.0,
+          465.6
+        ],
+        [
+          1300.8,
+          465.6
+        ],
+        [
+          1300.8,
+          537.5999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#79539e"
+    },
+    {
+      "id": "E13",
+      "kind": "edge",
+      "label": "B01 Prompt / Query → B03 使用者提問附件（選填）",
+      "source": "B01",
+      "target": "B03",
+      "points": [
+        [
+          297.6,
+          638.4000000000001
+        ],
+        [
+          213.59999999999997,
+          763.2
+        ]
+      ],
+      "dashed": true,
+      "stroke": "#6886a3"
+    },
+    {
+      "id": "E14",
+      "kind": "edge",
+      "label": "B03 使用者提問附件（選填） → B04 Attachment Supervisor",
+      "source": "B03",
+      "target": "B04",
+      "points": [
+        [
+          336.0,
+          816.0
+        ],
+        [
+          379.20000000000005,
+          816.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E15",
+      "kind": "edge",
+      "label": "B04 Attachment Supervisor → A08 Markdown Parser",
+      "source": "B04",
+      "target": "A08",
+      "points": [
+        [
+          624.0,
+          816.0
+        ],
+        [
+          652.8,
+          816.0
+        ],
+        [
+          652.8,
+          732.0
+        ],
+        [
+          691.2,
+          732.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E16",
+      "kind": "edge",
+      "label": "A08 Markdown Parser → A11 Attachment Rewrite Agent",
+      "source": "A08",
+      "target": "A11",
+      "points": [
+        [
+          964.8000000000001,
+          732.0
+        ],
+        [
+          1003.2,
+          732.0
+        ],
+        [
+          1003.2,
+          835.2
+        ],
+        [
+          1041.6,
+          835.1999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E17",
+      "kind": "edge",
+      "label": "B04 Attachment Supervisor → A09 PDF Parser Agent",
+      "source": "B04",
+      "target": "A09",
+      "points": [
+        [
+          624.0,
+          816.0
+        ],
+        [
+          652.8,
+          816.0
+        ],
+        [
+          652.8,
+          830.4
+        ],
+        [
+          691.2,
+          830.4000000000001
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E18",
+      "kind": "edge",
+      "label": "A09 PDF Parser Agent → A11 Attachment Rewrite Agent",
+      "source": "A09",
+      "target": "A11",
+      "points": [
+        [
+          964.8000000000001,
+          830.4000000000001
+        ],
+        [
+          1003.2,
+          830.4
+        ],
+        [
+          1003.2,
+          835.2
+        ],
+        [
+          1041.6,
+          835.1999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E19",
+      "kind": "edge",
+      "label": "B04 Attachment Supervisor → A10 Image Parser Agent",
+      "source": "B04",
+      "target": "A10",
+      "points": [
+        [
+          624.0,
+          816.0
+        ],
+        [
+          652.8,
+          816.0
+        ],
+        [
+          652.8,
+          931.2
+        ],
+        [
+          691.2,
+          931.2000000000002
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E20",
+      "kind": "edge",
+      "label": "A10 Image Parser Agent → A11 Attachment Rewrite Agent",
+      "source": "A10",
+      "target": "A11",
+      "points": [
+        [
+          964.8000000000001,
+          931.2000000000002
+        ],
+        [
+          1003.2,
+          931.2
+        ],
+        [
+          1003.2,
+          835.2
+        ],
+        [
+          1041.6,
+          835.1999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E21",
+      "kind": "edge",
+      "label": "A11 Attachment Rewrite Agent → B02 Query / Retrieval Supervisor",
+      "source": "A11",
+      "target": "B02",
+      "points": [
+        [
+          1212.0,
+          787.1999999999999
+        ],
+        [
+          1212.0,
+          768.0
+        ],
+        [
+          1089.6,
+          768.0
+        ],
+        [
+          1089.6,
+          662.4
+        ],
+        [
+          871.2,
+          662.4
+        ],
+        [
+          871.2,
+          643.1999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E22",
+      "kind": "edge",
+      "label": "B11 Knowledge Retrieval Agent → B06 Evidence Coordinator",
+      "source": "B11",
+      "target": "B06",
+      "points": [
+        [
+          1300.8,
+          643.1999999999999
+        ],
+        [
+          1300.8,
+          691.1999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E23",
+      "kind": "edge",
+      "label": "B06 Evidence Coordinator → B07 Context Assembly",
+      "source": "B06",
+      "target": "B07",
+      "points": [
+        [
+          1449.6,
+          722.4
+        ],
+        [
+          1492.8,
+          722.4
+        ],
+        [
+          1492.8,
+          1008.0
+        ],
+        [
+          1300.8,
+          1008.0
+        ],
+        [
+          1300.8,
+          1041.6
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E24",
+      "kind": "edge",
+      "label": "A11 Attachment Rewrite Agent → B07 Context Assembly",
+      "source": "A11",
+      "target": "B07",
+      "points": [
+        [
+          1382.3999999999999,
+          835.1999999999999
+        ],
+        [
+          1473.6,
+          835.2
+        ],
+        [
+          1473.6,
+          1104.0
+        ],
+        [
+          1449.6,
+          1104.0
+        ]
+      ],
+      "dashed": true,
+      "stroke": "#6886a3"
+    },
+    {
+      "id": "E25",
+      "kind": "edge",
+      "label": "B08 Conversation Memory → B09 Memory Relevance",
+      "source": "B08",
+      "target": "B09",
+      "points": [
+        [
+          446.40000000000003,
+          1156.8000000000002
+        ],
+        [
+          465.6,
+          1156.8
+        ],
+        [
+          465.6,
+          1185.6
+        ],
+        [
+          489.59999999999997,
+          1185.6
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E26",
+      "kind": "edge",
+      "label": "B09 Memory Relevance → B14 Primary Memory",
+      "source": "B09",
+      "target": "B14",
+      "points": [
+        [
+          835.2,
+          1185.6
+        ],
+        [
+          859.2,
+          1185.6
+        ],
+        [
+          859.2,
+          1092.0
+        ],
+        [
+          883.1999999999999,
+          1092.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E27",
+      "kind": "edge",
+      "label": "B09 Memory Relevance → B15 Recent Context",
+      "source": "B09",
+      "target": "B15",
+      "points": [
+        [
+          835.2,
+          1185.6
+        ],
+        [
+          859.2,
+          1185.6
+        ],
+        [
+          859.2,
+          1221.6
+        ],
+        [
+          883.1999999999999,
+          1221.6
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E28",
+      "kind": "edge",
+      "label": "B14 Primary Memory → B07 Context Assembly",
+      "source": "B14",
+      "target": "B07",
+      "points": [
+        [
+          1099.1999999999998,
+          1092.0
+        ],
+        [
+          1128.0,
+          1092.0
+        ],
+        [
+          1128.0,
+          1104.0
+        ],
+        [
+          1152.0,
+          1104.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E29",
+      "kind": "edge",
+      "label": "B15 Recent Context → B07 Context Assembly",
+      "source": "B15",
+      "target": "B07",
+      "points": [
+        [
+          1099.1999999999998,
+          1221.6
+        ],
+        [
+          1300.8,
+          1221.6
+        ],
+        [
+          1300.8,
+          1166.3999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E30",
+      "kind": "edge",
+      "label": "B01 Prompt / Query → B09 Memory Relevance",
+      "source": "B01",
+      "target": "B09",
+      "points": [
+        [
+          172.8,
+          590.4000000000001
+        ],
+        [
+          67.2,
+          590.4
+        ],
+        [
+          67.2,
+          984.0
+        ],
+        [
+          475.2,
+          984.0
+        ],
+        [
+          475.2,
+          1099.2
+        ],
+        [
+          662.4,
+          1099.2
+        ],
+        [
+          662.4,
+          1128.0
+        ]
+      ],
+      "dashed": true,
+      "stroke": "#6886a3"
+    },
+    {
+      "id": "E31",
+      "kind": "edge",
+      "label": "B10 Existing System Prompt → B07 Context Assembly",
+      "source": "B10",
+      "target": "B07",
+      "points": [
+        [
+          811.1999999999999,
+          1039.1999999999998
+        ],
+        [
+          916.8,
+          1039.2
+        ],
+        [
+          916.8,
+          1022.4
+        ],
+        [
+          1123.2,
+          1022.4
+        ],
+        [
+          1123.2,
+          1104.0
+        ],
+        [
+          1152.0,
+          1104.0
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E32",
+      "kind": "edge",
+      "label": "B09 Memory Relevance → B02 Query / Retrieval Supervisor",
+      "source": "B09",
+      "target": "B02",
+      "points": [
+        [
+          662.4,
+          1128.0
+        ],
+        [
+          662.4,
+          1099.2
+        ],
+        [
+          643.2,
+          1099.2
+        ],
+        [
+          643.2,
+          648.0
+        ],
+        [
+          624.0,
+          648.0
+        ],
+        [
+          624.0,
+          590.4
+        ],
+        [
+          691.2,
+          590.3999999999999
+        ]
+      ],
+      "dashed": true,
+      "stroke": "#6886a3"
+    },
+    {
+      "id": "E33",
+      "kind": "edge",
+      "label": "B02 Query / Retrieval Supervisor → B07 Context Assembly",
+      "source": "B02",
+      "target": "B07",
+      "points": [
+        [
+          871.2,
+          537.5999999999999
+        ],
+        [
+          871.2,
+          480.0
+        ],
+        [
+          1118.4,
+          480.0
+        ],
+        [
+          1118.4,
+          1104.0
+        ],
+        [
+          1152.0,
+          1104.0
+        ]
+      ],
+      "dashed": true,
+      "stroke": "#6886a3"
+    },
+    {
+      "id": "E34",
+      "kind": "edge",
+      "label": "B07 Context Assembly → C01 LLM Generator",
+      "source": "B07",
+      "target": "C01",
+      "points": [
+        [
+          1449.6,
+          1104.0
+        ],
+        [
+          1516.8,
+          1104.0
+        ],
+        [
+          1516.8,
+          621.6
+        ],
+        [
+          1612.8000000000002,
+          621.5999999999999
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E35",
+      "kind": "edge",
+      "label": "C01 LLM Generator → C02 保存 Query／Response",
+      "source": "C01",
+      "target": "C02",
+      "points": [
+        [
+          1809.6000000000001,
+          681.5999999999999
+        ],
+        [
+          1809.6000000000001,
+          796.8000000000001
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E36",
+      "kind": "edge",
+      "label": "C02 保存 Query／Response → C03 Response + Citations",
+      "source": "C02",
+      "target": "C03",
+      "points": [
+        [
+          1809.6000000000001,
+          916.8000000000001
+        ],
+        [
+          1809.6000000000001,
+          1051.1999999999998
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E37",
+      "kind": "edge",
+      "label": "C02 保存 Query／Response → B08 Conversation Memory",
+      "source": "C02",
+      "target": "B08",
+      "points": [
+        [
+          1612.8000000000002,
+          856.8000000000001
+        ],
+        [
+          1579.2,
+          856.8
+        ],
+        [
+          1579.2,
+          1262.4
+        ],
+        [
+          273.6,
+          1262.4
+        ],
+        [
+          273.6,
+          1228.8000000000002
+        ]
+      ],
+      "dashed": true,
+      "stroke": "#6886a3"
+    },
+    {
+      "id": "A01",
+      "kind": "node",
+      "label": "既有知識庫來源\nFiQA 純文字語料",
+      "stage": "Step 1",
+      "x": 81.6,
+      "y": 192.0,
+      "width": 220.79999999999998,
+      "height": 96.0,
+      "fill": "#fff8e5",
+      "stroke": "#cb9d38",
+      "font_size": 16.0
+    },
+    {
+      "id": "A02",
+      "kind": "node",
+      "label": "Parse\n讀取語料與文件 ID",
+      "stage": "Step 1",
+      "x": 369.6,
+      "y": 192.0,
+      "width": 220.79999999999998,
+      "height": 96.0,
+      "fill": "#eef5fd",
+      "stroke": "#4e83bd",
+      "font_size": 16.0
+    },
+    {
+      "id": "A03",
+      "kind": "node",
+      "label": "Chunk\n文字切塊・保留來源 ID",
+      "stage": "Step 1",
+      "x": 657.5999999999999,
+      "y": 192.0,
+      "width": 268.79999999999995,
+      "height": 96.0,
+      "fill": "#eef5fd",
+      "stroke": "#4e83bd",
+      "font_size": 16.0
+    },
+    {
+      "id": "A04",
+      "kind": "node",
+      "label": "Embedding Model\nbge-m3・1024 維",
+      "stage": "Step 1",
+      "x": 993.5999999999999,
+      "y": 192.0,
+      "width": 254.39999999999998,
+      "height": 96.0,
+      "fill": "#fff0ef",
+      "stroke": "#bd615d",
+      "font_size": 16.0
+    },
+    {
+      "id": "A16",
+      "kind": "node",
+      "label": "HNSW Graph\n持久化節點與連線",
+      "stage": "Step 1",
+      "x": 1324.8000000000002,
+      "y": 192.0,
+      "width": 264.0,
+      "height": 96.0,
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 16.0
+    },
+    {
+      "id": "A06",
+      "kind": "database",
+      "label": "FiQA SQLite\nChunks＋Vectors\nHNSW＋FTS5",
+      "stage": "Step 1",
+      "x": 1728.0,
+      "y": 177.60000000000002,
+      "width": 273.6,
+      "height": 172.8,
+      "fill": "#f3eefb",
+      "stroke": "#79539e",
+      "font_size": 16.0
+    },
+    {
+      "id": "A05",
+      "kind": "node",
+      "label": "FTS5 文字索引\n供 BM25 查詢",
+      "stage": "Step 1",
+      "x": 657.5999999999999,
+      "y": 331.20000000000005,
+      "width": 268.79999999999995,
+      "height": 67.19999999999999,
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 14.7
+    },
+    {
+      "id": "A15",
+      "kind": "node",
+      "label": "資料異動 → 標記失效 → 重建圖\n保存索引版本與原文來源",
+      "stage": "Step 1",
+      "x": 1056.0,
+      "y": 331.20000000000005,
+      "width": 532.8,
+      "height": 67.19999999999999,
+      "fill": "#f3f5f7",
+      "stroke": "#718095",
+      "font_size": 13.3
+    },
+    {
+      "id": "B01",
+      "kind": "node",
+      "label": "Prompt / Query\n使用者最新問題",
+      "stage": "Step 2",
+      "x": 172.8,
+      "y": 542.4000000000001,
+      "width": 249.60000000000002,
+      "height": 96.0,
+      "fill": "#fff8e5",
+      "stroke": "#cb9d38",
+      "font_size": 16.0
+    },
+    {
+      "id": "B02",
+      "kind": "node",
+      "label": "Query / Retrieval Supervisor\n問題＋附件＋相關記憶\nRewrite・最多 3 個子問題",
+      "stage": "Step 2",
+      "x": 691.2,
+      "y": 537.5999999999999,
+      "width": 360.0,
+      "height": 105.60000000000001,
+      "fill": "#fff8e5",
+      "stroke": "#cb9d38",
+      "font_size": 14.7
+    },
+    {
+      "id": "B11",
+      "kind": "node",
+      "label": "Knowledge Retrieval Agent\nbge-m3 查詢向量\n同一 FiQA：HNSW＋BM25",
+      "stage": "Step 2",
+      "x": 1152.0,
+      "y": 537.5999999999999,
+      "width": 297.6,
+      "height": 105.60000000000001,
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 14.7
+    },
+    {
+      "id": "B03",
+      "kind": "node",
+      "label": "使用者提問附件（選填）\nPDF・PNG / JPG・MD\n不加入知識庫索引",
+      "stage": "Step 2",
+      "x": 91.19999999999999,
+      "y": 763.2,
+      "width": 244.79999999999998,
+      "height": 105.60000000000001,
+      "fill": "#fff8e5",
+      "stroke": "#cb9d38",
+      "font_size": 14.7
+    },
+    {
+      "id": "B04",
+      "kind": "node",
+      "label": "Attachment Supervisor\n型別檢查・分派解析",
+      "stage": "Step 2",
+      "x": 379.20000000000005,
+      "y": 763.2,
+      "width": 244.79999999999998,
+      "height": 105.60000000000001,
+      "fill": "#eef5fd",
+      "stroke": "#4e83bd",
+      "font_size": 14.7
+    },
+    {
+      "id": "A08",
+      "kind": "node",
+      "label": "Markdown Parser\n本機解析・保留結構",
+      "stage": "Step 2",
+      "x": 691.2,
+      "y": 700.8,
+      "width": 273.6,
+      "height": 62.400000000000006,
+      "fill": "#eef5fd",
+      "stroke": "#4e83bd",
+      "font_size": 13.3
+    },
+    {
+      "id": "A09",
+      "kind": "node",
+      "label": "PDF Parser Agent\nLlamaParse・頁面／表格",
+      "stage": "Step 2",
+      "x": 691.2,
+      "y": 796.8000000000001,
+      "width": 273.6,
+      "height": 67.19999999999999,
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 13.3
+    },
+    {
+      "id": "A10",
+      "kind": "node",
+      "label": "Image Parser Agent\nLlamaParse・圖像文字化",
+      "stage": "Step 2",
+      "x": 691.2,
+      "y": 897.6000000000001,
+      "width": 273.6,
+      "height": 67.19999999999999,
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 13.3
+    },
+    {
+      "id": "A11",
+      "kind": "node",
+      "label": "Attachment Rewrite Agent\nOllama 理解／整理附件\n保留原文・頁碼・附件 ID",
+      "stage": "Step 2",
+      "x": 1041.6,
+      "y": 787.1999999999999,
+      "width": 340.79999999999995,
+      "height": 96.0,
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 14.7
+    },
+    {
+      "id": "B06",
+      "kind": "node",
+      "label": "Evidence Coordinator\nRRF・去重・保留證據來源",
+      "stage": "Step 2",
+      "x": 1152.0,
+      "y": 691.1999999999999,
+      "width": 297.6,
+      "height": 62.400000000000006,
+      "fill": "#eef5fd",
+      "stroke": "#4e83bd",
+      "font_size": 13.3
+    },
+    {
+      "id": "B07",
+      "kind": "node",
+      "label": "Context Assembly\n問題＋FiQA 證據 [S]\n本次附件原文 [A]＋記憶／規則",
+      "stage": "Step 2",
+      "x": 1152.0,
+      "y": 1041.6,
+      "width": 297.6,
+      "height": 124.80000000000001,
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 14.7
+    },
+    {
+      "id": "B08",
+      "kind": "database",
+      "label": "Conversation Memory\n歷史 Query＋Response／摘要\nSQLite 持久化向量快取",
+      "stage": "Step 2",
+      "x": 100.80000000000001,
+      "y": 1084.8000000000002,
+      "width": 345.6,
+      "height": 144.0,
+      "fill": "#f3eefb",
+      "stroke": "#79539e",
+      "font_size": 16.0
+    },
+    {
+      "id": "B09",
+      "kind": "node",
+      "label": "Memory Relevance\ncosine(Memory, latest input)\nthreshold = 0.70",
+      "stage": "Step 2",
+      "x": 489.59999999999997,
+      "y": 1128.0,
+      "width": 345.6,
+      "height": 115.19999999999999,
+      "fill": "#eef5fd",
+      "stroke": "#4e83bd",
+      "font_size": 14.7
+    },
+    {
+      "id": "B14",
+      "kind": "node",
+      "label": "Primary Memory\nsimilarity >= 0.70\n80% 記憶配額",
+      "stage": "Step 2",
+      "x": 883.1999999999999,
+      "y": 1056.0,
+      "width": 216.0,
+      "height": 72.0,
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 13.3
+    },
+    {
+      "id": "B15",
+      "kind": "node",
+      "label": "Recent Context\nsimilarity < 0.70\n20% 記憶配額",
+      "stage": "Step 2",
+      "x": 883.1999999999999,
+      "y": 1185.6,
+      "width": 216.0,
+      "height": 72.0,
+      "fill": "#f3f5f7",
+      "stroke": "#718095",
+      "font_size": 13.3
+    },
+    {
+      "id": "B10",
+      "kind": "node",
+      "label": "Existing System Prompt",
+      "stage": "Step 2",
+      "x": 513.5999999999999,
+      "y": 1003.1999999999999,
+      "width": 297.6,
+      "height": 72.0,
+      "fill": "#f3f5f7",
+      "stroke": "#718095",
+      "font_size": 16.0
+    },
+    {
+      "id": "C01",
+      "kind": "node",
+      "label": "LLM Generator\nOllama · qwen2.5:3b\n依據證據與附件原文回答",
+      "stage": "Step 3",
+      "x": 1612.8000000000002,
+      "y": 561.5999999999999,
+      "width": 393.59999999999997,
+      "height": 120.0,
+      "fill": "#fff0ef",
+      "stroke": "#bd615d",
+      "font_size": 17.3
+    },
+    {
+      "id": "C02",
+      "kind": "node",
+      "label": "保存 Query／Response\n附件 ID・來源・執行耗時\nMemory 相關性分數",
+      "stage": "Step 3",
+      "x": 1612.8000000000002,
+      "y": 796.8000000000001,
+      "width": 393.59999999999997,
+      "height": 120.0,
+      "fill": "#eef5fd",
+      "stroke": "#4e83bd",
+      "font_size": 16.0
+    },
+    {
+      "id": "C03",
+      "kind": "node",
+      "label": "Response + Citations\n[S] 知識庫來源\n[A] 附件檔名／頁碼",
+      "stage": "Step 3",
+      "x": 1612.8000000000002,
+      "y": 1051.1999999999998,
+      "width": 393.59999999999997,
+      "height": 124.80000000000001,
+      "fill": "#fff8e5",
+      "stroke": "#cb9d38",
+      "font_size": 16.0
+    },
+    {
+      "id": "T01",
+      "kind": "text",
+      "label": "cRAG 系統架構：知識庫檢索＋多模態提問附件",
+      "x": 476.0,
+      "y": -3.2,
+      "width": 1160.0,
+      "height": 64.0,
+      "align": "center",
+      "font_size": 29.3,
+      "color": "#17202c",
+      "bold": true
+    },
+    {
+      "id": "T02",
+      "kind": "text",
+      "label": "Step 1：既有知識庫的索引建置  /  Knowledge Ingestion",
+      "x": 57.6,
+      "y": 97.6,
+      "width": 720.0,
+      "height": 64.0,
+      "align": "left",
+      "font_size": 21.3,
+      "color": "#17202c",
+      "bold": true
+    },
+    {
+      "id": "T03",
+      "kind": "text",
+      "label": "Step 2：問題／附件理解、知識庫檢索與上下文組合  /  Retrieval",
+      "x": 57.6,
+      "y": 457.6,
+      "width": 720.0,
+      "height": 64.0,
+      "align": "left",
+      "font_size": 20.0,
+      "color": "#17202c",
+      "bold": true
+    },
+    {
+      "id": "T04",
+      "kind": "text",
+      "label": "Step 3：生成  /  Generation",
+      "x": 1566.72,
+      "y": 457.6,
+      "width": 720.0,
+      "height": 64.0,
+      "align": "left",
+      "font_size": 21.3,
+      "color": "#17202c",
+      "bold": true
+    },
+    {
+      "id": "T05",
+      "kind": "text",
+      "label": "附件僅供本次問題理解\n解析結果不寫入 FiQA 索引",
+      "x": 72.0,
+      "y": 678.4,
+      "width": 720.0,
+      "height": 64.0,
+      "align": "center",
+      "font_size": 13.3,
+      "color": "#667081",
+      "bold": false
+    },
+    {
+      "id": "T06",
+      "kind": "text",
+      "label": "知識庫與附件\n分別保留引用標籤",
+      "x": 916.8,
+      "y": 904.0,
+      "width": 720.0,
+      "height": 64.0,
+      "align": "center",
+      "font_size": 13.3,
+      "color": "#667081",
+      "bold": false
+    },
+    {
+      "id": "T07",
+      "kind": "text",
+      "label": "Memory 門檻：cosine 0.70；主要配額 80%，次要配額上限 20%。附件與知識庫原文分開保存。",
+      "x": 696.0,
+      "y": 1293.76,
+      "width": 720.0,
+      "height": 64.0,
+      "align": "center",
+      "font_size": 12.0,
+      "color": "#667081",
+      "bold": false
+    },
+    {
+      "id": "U01",
+      "kind": "actor",
+      "label": "使用者",
+      "x": 67.2,
+      "y": 541.44,
+      "width": 57.6,
+      "height": 105.6
+    }
+  ],
+  "revision": "3afaadc1df9997bfed069e9dde8c75c59501f7117b67598a1b5558ba23437e82"
+}

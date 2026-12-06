@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "nodes": {
+    "corpus": {
+      "tag": "A01",
+      "stage": "Step 1",
+      "text": "既有知識庫來源\nFiQA 純文字語料",
+      "annotation": ""
+    },
+    "parse": {
+      "tag": "A02",
+      "stage": "Step 1",
+      "text": "Parse\n讀取語料與文件 ID",
+      "annotation": ""
+    },
+    "chunk": {
+      "tag": "A03",
+      "stage": "Step 1",
+      "text": "Chunk\n文字切塊・保留來源 ID",
+      "annotation": ""
+    },
+    "embed": {
+      "tag": "A04",
+      "stage": "Step 1",
+      "text": "Embedding Model\nbge-m3・1024 維",
+      "annotation": ""
+    },
+    "fts": {
+      "tag": "A05",
+      "stage": "Step 1",
+      "text": "FTS5 文字索引\n供 BM25 查詢",
+      "annotation": ""
+    },
+    "graph": {
+      "tag": "A16",
+      "stage": "Step 1",
+      "text": "HNSW Graph\n持久化節點與連線",
+      "annotation": ""
+    },
+    "index": {
+      "tag": "A06",
+      "stage": "Step 1",
+      "text": "FiQA SQLite\nChunks＋Vectors\nHNSW＋FTS5",
+      "annotation": ""
+    },
+    "version": {
+      "tag": "A15",
+      "stage": "Step 1",
+      "text": "資料異動 → 標記失效 → 重建圖\n保存索引版本與原文來源",
+      "annotation": ""
+    },
+    "query": {
+      "tag": "B01",
+      "stage": "Step 2",
+      "text": "Prompt / Query\n使用者最新問題",
+      "annotation": ""
+    },
+    "attachments": {
+      "tag": "B03",
+      "stage": "Step 2",
+      "text": "使用者提問附件（選填）\nPDF・PNG / JPG・MD\n不加入知識庫索引",
+      "annotation": ""
+    },
+    "dispatcher": {
+      "tag": "B04",
+      "stage": "Step 2",
+      "text": "Attachment Supervisor\n型別檢查・分派解析",
+      "annotation": ""
+    },
+    "md": {
+      "tag": "A08",
+      "stage": "Step 2",
+      "text": "Markdown Parser\n本機解析・保留結構",
+      "annotation": ""
+    },
+    "pdf": {
+      "tag": "A09",
+      "stage": "Step 2",
+      "text": "PDF Parser Agent\nLlamaParse・頁面／表格",
+      "annotation": ""
+    },
+    "image": {
+      "tag": "A10",
+      "stage": "Step 2",
+      "text": "Image Parser Agent\nLlamaParse・圖像文字化",
+      "annotation": ""
+    },
+    "rewrite": {
+      "tag": "A11",
+      "stage": "Step 2",
+      "text": "Attachment Rewrite Agent\nOllama 理解／整理附件\n保留原文・頁碼・附件 ID",
+      "annotation": ""
+    },
+    "supervisor": {
+      "tag": "B02",
+      "stage": "Step 2",
+      "text": "Query / Retrieval Supervisor\n問題＋附件＋相關記憶\nRewrite・最多 3 個子問題",
+      "annotation": ""
+    },
+    "retrieval": {
+      "tag": "B11",
+      "stage": "Step 2",
+      "text": "Knowledge Retrieval Agent\nbge-m3 查詢向量\n同一 FiQA：HNSW＋BM25",
+      "annotation": ""
+    },
+    "fusion": {
+      "tag": "B06",
+      "stage": "Step 2",
+      "text": "Evidence Coordinator\nRRF・去重・保留證據來源",
+      "annotation": ""
+    },
+    "context": {
+      "tag": "B07",
+      "stage": "Step 2",
+      "text": "Context Assembly\n問題＋FiQA 證據 [S]\n本次附件原文 [A]＋記憶／規則",
+      "annotation": ""
+    },
+    "memory": {
+      "tag": "B08",
+      "stage": "Step 2",
+      "text": "Conversation Memory\n歷史 Query＋Response／摘要\nSQLite 持久化向量快取",
+      "annotation": ""
+    },
+    "weights": {
+      "tag": "B09",
+      "stage": "Step 2",
+      "text": "Memory Relevance\ncosine(Memory, latest input)\nthreshold = 0.70",
+      "annotation": ""
+    },
+    "primary": {
+      "tag": "B14",
+      "stage": "Step 2",
+      "text": "Primary Memory\nsimilarity >= 0.70\n80% 記憶配額",
+      "annotation": ""
+    },
+    "secondary": {
+      "tag": "B15",
+      "stage": "Step 2",
+      "text": "Recent Context\nsimilarity < 0.70\n20% 記憶配額",
+      "annotation": ""
+    },
+    "system": {
+      "tag": "B10",
+      "stage": "Step 2",
+      "text": "Existing System Prompt",
+      "annotation": ""
+    },
+    "llm": {
+      "tag": "C01",
+      "stage": "Step 3",
+      "text": "LLM Generator\nOllama · qwen2.5:3b\n依據證據與附件原文回答",
+      "annotation": ""
+    },
+    "save": {
+      "tag": "C02",
+      "stage": "Step 3",
+      "text": "保存 Query／Response\n附件 ID・來源・執行耗時\nMemory 相關性分數",
+      "annotation": ""
+    },
+    "answer": {
+      "tag": "C03",
+      "stage": "Step 3",
+      "text": "Response + Citations\n[S] 知識庫來源\n[A] 附件檔名／頁碼",
+      "annotation": ""
+    }
+  }
+}

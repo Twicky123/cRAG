@@ -1,0 +1,15 @@
+{
+  "dataset": "FiQA",
+  "documents": 57638,
+  "docs": "/tmp/crag_fiqa_bge_m3_docs_20261205",
+  "database": "/tmp/crag_fiqa_bge_m3_20261205.db",
+  "embed_model": "bge-m3",
+  "workers": 4,
+  "started_epoch": 1796485147.572421,
+  "source_url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip",
+  "archive_md5": "17918ed23cd04fb15047f73e6c3bd9d9",
+  "pid": 15672,
+  "exit_code": 0,
+  "completed_epoch": 1796486477.0557866,
+  "elapsed_seconds": 1329.4833669662476
+}

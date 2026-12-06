@@ -1,0 +1,31 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=.35, nodesep=.45, ranksep=.6, splines=polyline, fontname="Arial", fontsize=18, labelloc=t, label="對話記憶、Prompt 與兩個資料庫的責任邊界"];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=14, fontcolor="#18283c", penwidth=1.2, margin=".22,.16", width=2.8];
+edge [fontname="Arial", fontsize=11, color="#60748c", fontcolor="#3d536c", arrowsize=.75];
+subgraph cluster_data { label="持久化資料"; color="#c9d2dd"; style="rounded"; margin=22; "knowledge" [width=4.84, label="知識庫：fiqa-bge-m3.db\nchunks：id / source / text / dim / vec\nfiles：path / mtime / size / indexed_at\nchunks_fts：FTS5 文字索引\nhnsw_state / hnsw_meta / hnsw_nodes", fillcolor="#e5f3f2", color="#358780", shape="cylinder"];
+"conv" [width=4.40, label="對話庫：conversations.db\nconversations：id / browser / title\nsummary / covered / updated", fillcolor="#e5f3f2", color="#358780", shape="cylinder"];
+"turns" [width=5.75, label="turns 原始問答\nid / conversation / question / answer / details\n原始歷史保留；摘要不刪除 turns", fillcolor="#e5f3f2", color="#358780", shape="cylinder"];
+"conv" -> "turns" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="118"><TR><TD>一對多；foreign key</TD></TR></TABLE> >]; }
+subgraph cluster_context { label="本輪上下文選擇"; color="#c9d2dd"; style="rounded"; margin=22; "recent" [width=5.12, label="近期最多 4 輪\n只選 id > covered 的近期輪\nuser 最多 700 字元／assistant 最多 900 字元", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"summary" [width=4.01, label="較早摘要\n達 7 個未摘要舊輪時，合併最舊 3 輪\n與既有摘要整合；上限 1,300 字元", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"source" [width=3.34, label="本輪 sources\n需要 FiQA 才提供；最多 3 段\n每段最多 1,150 字元", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"turns" -> "recent" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="23"><TR><TD>選取</TD></TR></TABLE> >, style=dashed];
+"turns" -> "summary" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="46"><TR><TD>摘要輸入</TD></TR></TABLE> >, style=dashed];
+"knowledge" -> "source" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="95"><TR><TD>透過 crag query</TD></TR></TABLE> >, style=dashed]; }
+subgraph cluster_messages { label="最終 messages：精確順序"; color="#c9d2dd"; style="rounded"; margin=22; "system" [width=4.56, label="1 · role=system\nweb/system_prompt.txt\n語言、短段落、格式、上下文信任與來源規則", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"reference" [width=4.58, label="2 · role=user（有資料時才加入）\n參考 JSON：older_conversation_summary\nretrieved_fiqa_passages", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"history" [width=3.87, label="3 · 近期 user / assistant 訊息\n保留角色與時間順序；最多 4 輪", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"latest" [width=3.52, label="4 · role=user：最新問題\n完整有效問題；上限 1,200 字元", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"llm" [width=3.55, label="Ollama qwen2.5:3b\nsystem 及資料均交給模型解讀\n沒有額外事實驗證／自動重寫迴圈", fillcolor="#eeebfb", color="#8272b5", shape="box"];
+"system" -> "reference" [label=""];
+"reference" -> "history" [label=""];
+"history" -> "latest" [label=""];
+"latest" -> "llm" [label=""]; }
+"write" [width=4.97, label="生成成功後一起保存\nturn + sources / rewritten query / mode\nprior_turns / uses_summary / duration_ms\nsummary 與 covered 同一交易更新", fillcolor="#f3f6fa", color="#5b7088", shape="box"];
+"summary" -> "reference" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="23"><TR><TD>摘要</TD></TR></TABLE> >, style=dashed, constraint=false];
+"source" -> "reference" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="23"><TR><TD>來源</TD></TR></TABLE> >, style=dashed, constraint=false];
+"recent" -> "history" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="23"><TR><TD>訊息</TD></TR></TABLE> >, style=dashed, constraint=false];
+"llm" -> "write" [label=""];
+"write" -> "turns" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="79"><TR><TD>新增原始 turn</TD></TR></TABLE> >, style=dashed, constraint=false];
+"write" -> "conv" [label=< <TABLE BORDER="0" CELLBORDER="0" CELLPADDING="1" WIDTH="69"><TR><TD>更新對話狀態</TD></TR></TABLE> >, style=dashed, constraint=false];
+}

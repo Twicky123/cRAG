@@ -57,11 +57,11 @@ interrupts. Built as a portfolio piece, hardened with sanitizer/fuzzer gates,
 and designed to be driven by an LLM agent through an
 [MCP wrapper](#mcp--agent-integration) — which exists and is validated.
 
-It deliberately targets the **personal / single-tenant** operating envelope
-(thousands to a few hundred thousand chunks): exact brute-force cosine, a
-single SQLite file, byte-identical deterministic results. ANN indexes and
-vector quantization — the enterprise scale story — are out of scope by
-design. See [`ROADMAP.md`](ROADMAP.md) for the reasoning.
+It targets the **personal / single-tenant** operating envelope with a single
+SQLite file. Exact cosine remains the deterministic baseline; opt-in HNSW
+adds approximate vector search for lower retrieval latency. Its graph is
+persisted alongside chunks and rebuilt after data changes. See
+[`docs/hnsw.md`](docs/hnsw.md) for the design and reproducible measurements.
 
 ## How it works
 
@@ -116,6 +116,7 @@ make test       # builds and runs the full test suite (incl. the eval-ci gate)
 make check      # full robustness gate: tests + valgrind + ASan/UBSan + TSan
 make test-cli   # the CLI end to end against fake model servers (python3)
 make coverage   # line coverage of src/ (gcovr), 80% floor
+make bench-hnsw # save Recall@10, latency and RSS CSVs plus metadata
 make valgrind   # tests under valgrind only
 make clean      # remove objects and binaries
 ```
@@ -197,7 +198,7 @@ per-chunk embedding calls — see [Indexing](#indexing).
 
 ## Retrieval
 
-Three search modes, selected with `--search`:
+Search modes, selected with `--search`:
 
 - **`cosine`** — exact brute-force scan over all vectors. Deterministic and
   byte-identical; the quality baseline.
@@ -227,8 +228,23 @@ Three search modes, selected with `--search`:
   re-embedding.
 - **`hybrid`** (default) — Reciprocal Rank Fusion (k=60) over the cosine and
   BM25 result pools. Robust to embedder weakness on rare-keyword queries.
+- **`hnsw`** — approximate cosine using a persistent C11 HNSW graph.
+- **`hybrid-hnsw`** — RRF over HNSW and BM25. Same fusion/scoring contract,
+  with an approximate vector candidate pool.
 
-**Confidence-gated generation:** with cosine search, if the top-1 score is
+```bash
+./crag query "how does the scheduler work" --db notes.db --search hnsw -k 10
+./crag query "how does the scheduler work" --db notes.db --search hybrid-hnsw -k 10
+```
+
+`index` and `import` prepare the graph after storing chunks. Existing databases
+without a current graph build it on their first HNSW query; schedule that
+maintenance beforehand to measure normal query latency. Fresh query processes
+load adjacency lists and fetch/cache visited vectors on demand. Parameters
+are internal defaults; no tuning flags are needed. HNSW trades recall for
+speed and does not improve answer quality. Details: [`docs/hnsw.md`](docs/hnsw.md).
+
+**Confidence-gated generation:** with cosine or HNSW search, if the top-1 score is
 below `CRAG_GEN_MIN_SCORE` the generator is not called and the raw chunks are
 printed instead. The default is embedder-aware (`bge-m3` → 0.38, else 0.60).
 
@@ -248,6 +264,10 @@ piped or redirected. JSON output stays unmarked; cosine output is unchanged.
 - **Incremental.** A `files` table keyed on `(path, mtime, size)` drives
   skip-unchanged on rerun. Files removed from disk are swept from the DB.
   `--force` bypasses the skip path.
+- **Persistent HNSW.** Chunk mutations invalidate the graph transactionally.
+  After indexing, the full graph is rebuilt if stale. Unchanged-file bookkeeping
+  does not rebuild it. Interrupted runs leave a stale revision that is detected
+  before the next HNSW search.
 - **Interrupt-safe.** Periodic commits every 20 files bound the blast radius of
   a kill or crash. A `CRAG_ECONTEXT` recursive split recovers chunks that exceed
   the embedder's context window; splits are funneled back through the pool so
@@ -351,7 +371,7 @@ The answer the data gives:
 
 The index underneath the `crag` program is a stable C API,
 [`include/crag_lib.h`](include/crag_lib.h): open an index, add chunks with
-your own vectors, search in any of the three modes, free the hits. Every
+your own vectors, select a search mode, free the hits. Every
 function documents who owns each pointer; return codes are `crag_err_t`.
 
 The same API is packaged for Python with **cffi** (API mode, so the compiler
@@ -431,7 +451,8 @@ cRAG is at **v0.2.0**: the engine, a stable C library API, the
 valgrind + ASan/UBSan + TSan + offline eval). Retrieval is at the architecture
 ceiling for the personal/single-tenant target; the live levers are
 generation/reasoning and the agent-side abstention contract, not new retrieval
-machinery. Deferred work (HNSW, PDF, Windows port) is gated on a real need — see [`ROADMAP.md`](ROADMAP.md).
+machinery. HNSW is available as an opt-in latency optimization; PDF and a
+Windows port remain deferred — see [`ROADMAP.md`](ROADMAP.md).
 
 ## Limitations
 
@@ -442,3 +463,12 @@ FTS5 BM25, text, Markdown and HTML only, Linux and macOS only.
 ## License
 
 [MIT](LICENSE). © Simon-oid.
+
+### LLM / RAG evaluation and system flow
+
+See [the three evaluation dimensions](docs/evaluation.md): answer accuracy, latency and performance, and hallucination resistance. See [the current system flow](docs/system-flow.md) for five detailed diagrams covering indexing, retrieval, conversation memory and generation. The local UI links to `/evaluation.html` and `/system-flow.html`. New model scores and the P90 rerun are pending.
+
+
+## Multimodal web RAG
+
+The local Studio now accepts Markdown, PDF and PNG/JPEG uploads with per-browser document storage. Markdown stays local; PDF/images use the LlamaParse v2 API configured through `LLAMA_CLOUD_API_KEY`. A bounded supervisor delegates to text, PDF and image retrieval workers, each using persistent HNSW/FTS5 indexes, then merges original evidence for cited answers. See [setup and limitations](docs/multimodal.md). Run `python3 -m unittest discover -s web -v` for web tests.

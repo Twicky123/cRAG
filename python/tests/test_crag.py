@@ -29,6 +29,16 @@ def fixture():
 
 
 class TestIndex(unittest.TestCase):
+    def test_hnsw_modes(self):
+        with fixture() as idx:
+            idx.prepare_hnsw()
+            hits=idx.search(vector=vec(1,0,0),k=2,mode=crag.HNSW)
+            self.assertEqual([h.source for h in hits],["alpha.md","gamma.md"])
+            self.assertAlmostEqual(hits[0].cosine,1.0,places=5)
+            hits=idx.search(vector=vec(0.9,0.1,0),text="red fox",mode=crag.HYBRID_HNSW)
+            self.assertEqual(hits[0].source,"gamma.md")
+            self.assertGreater(hits[0].bm25,0)
+
     def test_stats(self):
         with fixture() as idx:
             self.assertEqual(idx.stats(), {"chunks": 3, "sources": 3, "dim": 3})

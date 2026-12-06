@@ -59,7 +59,7 @@ static void usage(const char *prog) {
     fprintf(stderr, "                 [--include-known-docs]\n");
     fprintf(stderr, "  reindex <dir>  alias for: index --force <dir> [opts...]\n");
     fprintf(stderr, "  query   <text> [--db path] [-k N] [--format text|json] [--generate]\n");
-    fprintf(stderr, "                 [--search cosine|bm25|hybrid] [--backend local|openai] [--url url]\n");
+    fprintf(stderr, "                 [--search cosine|bm25|hybrid|hnsw|hybrid-hnsw] [--backend local|openai|ollama] [--url url]\n");
     fprintf(stderr, "  export         [--db path] [--out path]\n");
     fprintf(stderr, "  import  <file> [--db path] [--backend local|openai|ollama] [--url url]\n");
     fprintf(stderr, "  stats          [--db path]\n");
