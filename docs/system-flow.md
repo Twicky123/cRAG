@@ -1,5 +1,9 @@
 # 現行架構：FiQA 知識庫＋提問附件
 
+![cRAG 系統架構](images/cRAG-system-architecture.png)
+
+最新圖面已套用批次 g1gZXfsRQoswuJW4ElR88A 的 14 則註解：移除可見編號、更新標籤與顏色，並分開虛實線路徑。RAG 執行方式未變更。
+
 知識庫來源只有既有 FiQA 純文字語料。Step 1 建立同一 SQLite 的 HNSW＋FTS5；查詢使用 HNSW＋BM25。
 PDF／圖片／Markdown 位於 Step 2，屬於使用者提問附件。解析與 Rewrite 後協助理解問題，不建立附件索引、不寫入 FiQA。
 附件原文 [A] 與知識庫證據 [S] 在 Context Assembly 合併。Memory cosine 門檻 0.70 的主要／次要配額保持 80%／20%。

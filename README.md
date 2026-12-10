@@ -24,6 +24,14 @@ dependencies are `libcurl`, `libm`, `libpthread`, `libdl`.
 
 ---
 
+## cRAG Studio 系統架構
+
+![cRAG 系統架構：FiQA HNSW＋BM25、提問附件解析、相關記憶與 Qwen 回答](docs/images/cRAG-system-architecture.png)
+
+FiQA 是既有知識庫；PDF、圖片與 Markdown 是使用者提問附件，不寫入 FiQA 索引。
+詳見 [系統流程](docs/system-flow.md)、[三面向評分規則與實驗結果](docs/evaluation.md)，
+以及 [FinanceBench 公開150題最新報告](docs/benchmarks/financebench-qwen-20261210-150/README.md)。
+
 ## Table of contents
 
 - [Why](#why)

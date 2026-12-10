@@ -85,6 +85,8 @@ def group(x, y, w, h, title, color='#4d4d4d', fill='#ffffff', size=17):
         text(x+.2,y+h-.3,title,size,weight='bold',ha='left')
 
 def badge(name,x,y,w,h):
+    if not CONFIG.get('show_tags', True):
+        return
     tag = LABELS[name]['tag']
     stroke = P[node_data[name]['kind']][1]
     ax.add_patch(FancyBboxPatch((x+.04,y+h+.035),.56,.24,
@@ -117,7 +119,13 @@ def db(name,x,y,w,h,kind='purple',size=15):
 
 def port(name,side):
     x,y,w,h=nodes[name]
-    return {'l':(x,y+h/2),'r':(x+w,y+h/2),'t':(x+w/2,y+h),'b':(x+w/2,y)}[side]
+    fraction=.5
+    if isinstance(side,tuple):
+        side,fraction=side
+        assert 0<=fraction<=1
+    return {'l':(x,y+h*fraction),'r':(x+w,y+h*fraction),
+            't':(x+w*fraction,y+h),'b':(x+w*fraction,y)}[side]
+
 
 def arrow(points,dashed=False,color='#3c424c',lw=1.35):
     edges.append(dict(points=points,dashed=dashed,color=color))
@@ -142,20 +150,23 @@ def actor(x,y,label='使用者'):
     text(x,y-.5,label,13,role='actor')
 
 
-text(11,13.7,'cRAG 系統架構：知識庫檢索＋多模態提問附件',22,weight='bold')
+
+text(11,13.7,'cRAG 系統架構',22,weight='bold')
 group(.4,9.55,21.2,3.4,'Step 1：既有知識庫的索引建置  /  Knowledge Ingestion',size=16)
 box('corpus',.85,11.0,2.3,1.0,'gold',12)
 box('parse',3.85,11.0,2.3,1.0,'blue',12)
 box('chunk',6.85,11.0,2.8,1.0,'blue',12)
 box('embed',10.35,11.0,2.65,1.0,'red',12)
-box('graph',13.8,11.0,2.75,1.0,'green',12)
+box('fts',13.8,11.0,2.75,1.0,'green',12)
 db('index',18.0,10.35,2.85,1.8,'purple',12)
-box('fts',6.85,9.85,2.8,.7,'green',11)
-box('version',11.0,9.85,5.55,.7,'gray',10)
-for a,b in [('corpus','parse'),('parse','chunk'),('chunk','embed'),('embed','graph'),('graph','index')]:connect(a,b)
-connect('chunk','fts',sa='b',sb='t')
-connect('fts','index',sa='b',via=((8.25,9.72),(17.2,9.72),(17.2,11.25)))
-connect('version','graph',sa='t',sb='b',via=((13.775,10.8),(15.175,10.8)))
+box('indexing',6.85,9.85,6.15,.7,'green',11)
+box('version',13.8,9.85,2.75,.7,'gray',9)
+for a,b in [('corpus','parse'),('parse','chunk'),('chunk','embed')]:connect(a,b)
+connect('chunk','fts',sa='t',sb='t',via=((8.25,12.3),(15.175,12.3)))
+connect('embed','indexing',sa='b',sb='t',via=((11.675,10.78),(9.925,10.78)))
+connect('indexing','index',sa='b',via=((9.925,9.7),(17.2,9.7),(17.2,11.25)))
+connect('fts','index',sb='t',via=((17.0,11.5),(17.0,12.4),(19.425,12.4)))
+connect('version','indexing',sa='l',sb='r')
 
 group(.4,.55,15.45,8.65,'Step 2：問題／附件理解、知識庫檢索與上下文組合  /  Retrieval',size=15)
 group(16.12,.55,5.48,8.65,'Step 3：生成  /  Generation',size=16)
@@ -164,30 +175,30 @@ box('query',1.8,7.35,2.6,1.0,'gold',12)
 box('supervisor',7.2,7.3,3.75,1.1,'gold',11)
 box('retrieval',12.0,7.3,3.1,1.1,'green',11)
 box('attachments',.95,4.95,2.55,1.1,'gold',11)
-box('dispatcher',3.95,4.95,2.55,1.1,'blue',11)
-box('md',7.2,6.05,2.85,.65,'blue',10)
+box('dispatcher',3.95,4.95,2.55,1.1,'blue',12)
+box('md',7.2,6.05,2.85,.65,'green',12)
 box('pdf',7.2,5.0,2.85,.7,'green',10)
 box('image',7.2,3.95,2.85,.7,'green',10)
-box('rewrite',10.85,4.8,3.55,1.0,'green',11)
+box('rewrite',10.85,4.8,3.55,1.0,'green',12)
 box('fusion',12.0,6.15,3.1,.65,'blue',10)
 box('context',12.0,1.85,3.1,1.3,'green',11)
 arrow([(1.33,7.85),port('query','l')])
 connect('query','supervisor')
 connect('supervisor','retrieval')
 connect('index','retrieval',sa='b',sb='t',via=((19.425,9.4),(15.5,9.4),(15.5,9.15),(13.55,9.15)),color='#79539e')
-connect('query','attachments',sa='b',sb='t',dashed=True,color='#6886a3')
+connect('query','attachments',sa=('b',.25),sb='t',via=((2.45,6.65),(2.225,6.65)),dashed=True,color='#6886a3')
 connect('attachments','dispatcher')
 for key,y in [('md',6.375),('pdf',5.35),('image',4.3)]:
     connect('dispatcher',key,via=((6.8,5.5),(6.8,y)))
     connect(key,'rewrite',via=((10.45,y),(10.45,5.3)))
-connect('rewrite','supervisor',sa='t',sb='b',via=((12.625,6.0),(11.35,6.0),(11.35,7.1),(9.075,7.1)))
+connect('rewrite','supervisor',sa='t',sb=('b',.75),via=((12.625,6.0),(11.35,6.0),(11.35,7.1),(10.0125,7.1)))
 connect('retrieval','fusion',sa='b',sb='t')
-connect('fusion','context',sa='r',sb='t',via=((15.55,6.475),(15.55,3.5),(13.55,3.5)))
-connect('rewrite','context',sa='r',sb='r',via=((15.35,5.3),(15.35,2.5)),dashed=True,color='#6886a3')
+connect('fusion','context',sa='r',sb='t',via=((15.55,6.475),(15.55,3.6),(13.55,3.6)))
+connect('rewrite','context',sa='r',sb=('r',.18),via=((15.35,5.3),(15.35,2.084)),dashed=True,color='#6886a3')
 text(4.5,6.6,'附件僅供本次問題理解\n解析結果不寫入 FiQA 索引',10,color='#667081')
 text(13.3,4.25,'知識庫與附件\n分別保留引用標籤',10,color='#667081')
 
-db('memory',1.05,1.2,3.6,1.5,'purple',12)
+db('memory',1.05,1.2,3.6,1.5,'purple',11)
 box('weights',5.1,1.05,3.6,1.2,'blue',11)
 box('primary',9.2,2.25,2.25,.75,'green',10)
 box('secondary',9.2,.9,2.25,.75,'gray',10)
@@ -195,12 +206,12 @@ box('system',5.35,2.8,3.1,.75,'gray',12)
 connect('memory','weights',via=((4.85,1.95),(4.85,1.65)))
 connect('weights','primary',via=((8.95,1.65),(8.95,2.625)))
 connect('weights','secondary',via=((8.95,1.65),(8.95,1.275)))
-connect('primary','context',via=((11.75,2.625),(11.75,2.5)))
+connect('primary','context',sb=('l',.48),via=((11.7,2.625),(11.7,2.474)))
 connect('secondary','context',sb='b',via=((13.55,1.275),))
-connect('query','weights',sa='l',sb='t',via=((.7,7.85),(.7,3.75),(4.95,3.75),(4.95,2.55),(6.9,2.55)),dashed=True,color='#6886a3',lw=1.1)
-connect('system','context',via=((9.55,3.175),(9.55,3.35),(11.7,3.35),(11.7,2.5)))
-connect('weights','supervisor',sa='t',sb='l',via=((6.9,2.55),(6.7,2.55),(6.7,7.25),(6.5,7.25),(6.5,7.85)),dashed=True,color='#6886a3')
-connect('supervisor','context',sa='t',sb='l',via=((9.075,9.0),(11.65,9.0),(11.65,2.5)),dashed=True,color='#6886a3',lw=.9)
+connect('query','weights',sa=('b',.8),sb=('l',.8),via=((3.88,6.9),(.7,6.9),(.7,3.8),(4.75,3.8),(4.75,2.01)),dashed=True,color='#6886a3',lw=1.1)
+connect('system','context',sb=('l',.82),via=((8.9,3.175),(8.9,3.5),(11.6,3.5),(11.6,2.916)))
+connect('weights','supervisor',sa=('t',.65),sb=('b',.25),via=((7.44,2.5),(4.95,2.5),(4.95,3.7),(6.65,3.7),(6.65,7.05),(8.1375,7.05)),dashed=True,color='#6886a3')
+connect('supervisor','context',sa='t',sb=('l',.98),via=((9.075,8.7),(11.1,8.7),(11.1,6.1),(10.65,6.1),(10.65,3.75),(11.85,3.75),(11.85,3.124)),dashed=True,color='#6886a3',lw=.9)
 box('llm',16.8,6.9,4.1,1.25,'red',13)
 box('save',16.8,4.45,4.1,1.25,'blue',12)
 box('answer',16.8,1.75,4.1,1.3,'gold',12)
@@ -266,9 +277,10 @@ def export_drawio():
         cell=ET.SubElement(obj,'mxCell',style=shape+f'whiteSpace=wrap;html=0;fillColor={fill};strokeColor={stroke};fontFamily=Microsoft JhengHei;fontSize={n["size"]*4/3:.1f};spacing=5;',vertex='1',parent='1')
         ET.SubElement(cell,'mxGeometry',x=str(n['x']*scale),y=str((14-n['y']-n['h'])*scale),
                       width=str(n['w']*scale),height=str(n['h']*scale),attrib={'as':'geometry'})
-        badge_cell=ET.SubElement(cells,'mxCell',id=label['tag']+'-tag',value=label['tag'],vertex='1',
-                    parent=label['tag'],connectable='0',style=f'rounded=1;html=0;fillColor=#ffffff;strokeColor={stroke};fontColor={stroke};fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;')
-        ET.SubElement(badge_cell,'mxGeometry',x='4',y='-26',width='54',height='23',attrib={'as':'geometry'})
+        if CONFIG.get('show_tags', True):
+            badge_cell=ET.SubElement(cells,'mxCell',id=label['tag']+'-tag',value=label['tag'],vertex='1',
+                        parent=label['tag'],connectable='0',style=f'rounded=1;html=0;fillColor=#ffffff;strokeColor={stroke};fontColor={stroke};fontSize=12;fontStyle=1;movable=0;resizable=0;editable=0;')
+            ET.SubElement(badge_cell,'mxGeometry',x='4',y='-26',width='54',height='23',attrib={'as':'geometry'})
     for i,t in enumerate(free_text,1):
         x,y=xy((t['x'],t['y']))
         width=1450 if len(t['text'])>55 else 1160 if t['size']>=17 else 720
@@ -283,7 +295,7 @@ def export_drawio():
     file=OUT/'cRAG-system-architecture.drawio'
     ET.ElementTree(root).write(file,encoding='utf-8',xml_declaration=True)
     # Keep literal labels in one source; the Markdown is a readable batch-edit sheet.
-    rows=['# cRAG 架構圖標籤與批次修改表','','編號對應圖片與 draw.io 方框。修改 JSON 的 text 後重新產圖；annotation 保存意見，不會印入圖片。','','| 編號 | 區塊 | 目前文字（↵ 表示換行） | 標註／修改意見 |','|---|---|---|---|']
+    rows=['# cRAG 架構圖標籤與批次修改表','','識別碼僅供註解對應，不顯示在圖上。修改 JSON 的 text 後重新產圖；annotation 保存意見。','','| 編號 | 區塊 | 目前文字（↵ 表示換行） | 標註／修改意見 |','|---|---|---|---|']
     for n in LABELS.values():
         rows.append('| '+n['tag']+' | '+n['stage']+' | '+n['text'].replace('\n',' ↵ ').replace('|','\\|')+' | '+n.get('annotation','').replace('\n',' ↵ ').replace('|','\\|')+' |')
     rows.extend(['','可一次提供修改：','','```text','A06：改成「FTS5 倒排索引；BM25 關鍵字檢索」','B04：改成「混合檢索：HNSW + BM25」','C01：保留模型名稱，增加說明','```',''])

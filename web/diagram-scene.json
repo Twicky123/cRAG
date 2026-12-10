@@ -1,6 +1,6 @@
 {
   "id": "crag-architecture",
-  "title": "cRAG 知識庫與提問附件架構",
+  "title": "cRAG 系統架構",
   "width": 2112,
   "height": 1344,
   "elements": [
@@ -45,7 +45,7 @@
     {
       "id": "E01",
       "kind": "edge",
-      "label": "A01 既有知識庫來源 → A02 Parse",
+      "label": "A01 FiQA 文件庫 → A02 Parse",
       "source": "A01",
       "target": "A02",
       "points": [
@@ -102,17 +102,25 @@
     {
       "id": "E04",
       "kind": "edge",
-      "label": "A04 Embedding Model → A16 HNSW Graph",
-      "source": "A04",
+      "label": "A03 Chunk → A16 FTS5 文字索引",
+      "source": "A03",
       "target": "A16",
       "points": [
         [
-          1248.0,
-          240.0
+          791.9999999999999,
+          192.0
         ],
         [
-          1324.8000000000002,
-          240.0
+          792.0,
+          163.2
+        ],
+        [
+          1456.8,
+          163.2
+        ],
+        [
+          1456.8000000000002,
+          192.0
         ]
       ],
       "dashed": false,
@@ -121,17 +129,25 @@
     {
       "id": "E05",
       "kind": "edge",
-      "label": "A16 HNSW Graph → A06 FiQA SQLite",
-      "source": "A16",
-      "target": "A06",
+      "label": "A04 Embedding Model → A05 Indexing",
+      "source": "A04",
+      "target": "A05",
       "points": [
         [
-          1588.8000000000002,
-          240.0
+          1120.8,
+          288.0
         ],
         [
-          1728.0,
-          264.0
+          1120.8,
+          309.12
+        ],
+        [
+          952.8,
+          309.12
+        ],
+        [
+          952.8,
+          331.20000000000005
         ]
       ],
       "dashed": false,
@@ -140,40 +156,21 @@
     {
       "id": "E06",
       "kind": "edge",
-      "label": "A03 Chunk → A05 FTS5 文字索引",
-      "source": "A03",
-      "target": "A05",
-      "points": [
-        [
-          791.9999999999999,
-          288.0
-        ],
-        [
-          791.9999999999999,
-          331.20000000000005
-        ]
-      ],
-      "dashed": false,
-      "stroke": "#3c424c"
-    },
-    {
-      "id": "E07",
-      "kind": "edge",
-      "label": "A05 FTS5 文字索引 → A06 FiQA SQLite",
+      "label": "A05 Indexing → A06 Vector Database",
       "source": "A05",
       "target": "A06",
       "points": [
         [
-          791.9999999999999,
+          952.8,
           398.40000000000003
         ],
         [
-          792.0,
-          410.88
+          952.8,
+          412.8
         ],
         [
           1651.2,
-          410.88
+          412.8
         ],
         [
           1651.2,
@@ -188,27 +185,50 @@
       "stroke": "#3c424c"
     },
     {
-      "id": "E08",
+      "id": "E07",
       "kind": "edge",
-      "label": "A15 資料異動 → 標記失效 → 重建圖 → A16 HNSW Graph",
-      "source": "A15",
-      "target": "A16",
+      "label": "A16 FTS5 文字索引 → A06 Vector Database",
+      "source": "A16",
+      "target": "A06",
       "points": [
         [
-          1322.4,
-          331.20000000000005
+          1588.8000000000002,
+          240.0
         ],
         [
-          1322.4,
-          307.2
+          1632.0,
+          240.0
         ],
         [
-          1456.8,
-          307.2
+          1632.0,
+          153.6
         ],
         [
-          1456.8000000000002,
-          288.0
+          1864.8,
+          153.6
+        ],
+        [
+          1864.8,
+          177.60000000000002
+        ]
+      ],
+      "dashed": false,
+      "stroke": "#3c424c"
+    },
+    {
+      "id": "E08",
+      "kind": "edge",
+      "label": "A15 資料異動 → 標記失效 → A05 Indexing",
+      "source": "A15",
+      "target": "A05",
+      "points": [
+        [
+          1324.8000000000002,
+          364.80000000000007
+        ],
+        [
+          1248.0,
+          364.80000000000007
         ]
       ],
       "dashed": false,
@@ -274,7 +294,7 @@
     {
       "id": "E12",
       "kind": "edge",
-      "label": "A06 FiQA SQLite → B11 Knowledge Retrieval Agent",
+      "label": "A06 Vector Database → B11 Knowledge Retrieval Agent",
       "source": "A06",
       "target": "B11",
       "points": [
@@ -309,13 +329,21 @@
     {
       "id": "E13",
       "kind": "edge",
-      "label": "B01 Prompt / Query → B03 使用者提問附件（選填）",
+      "label": "B01 Prompt / Query → B03 使用者提問附件",
       "source": "B01",
       "target": "B03",
       "points": [
         [
-          297.6,
+          235.20000000000002,
           638.4000000000001
+        ],
+        [
+          235.2,
+          705.6
+        ],
+        [
+          213.6,
+          705.6
         ],
         [
           213.59999999999997,
@@ -328,7 +356,7 @@
     {
       "id": "E14",
       "kind": "edge",
-      "label": "B03 使用者提問附件（選填） → B04 Attachment Supervisor",
+      "label": "B03 使用者提問附件 → B04 Source Separation",
       "source": "B03",
       "target": "B04",
       "points": [
@@ -347,7 +375,7 @@
     {
       "id": "E15",
       "kind": "edge",
-      "label": "B04 Attachment Supervisor → A08 Markdown Parser",
+      "label": "B04 Source Separation → A08 Markdown Parser",
       "source": "B04",
       "target": "A08",
       "points": [
@@ -374,7 +402,7 @@
     {
       "id": "E16",
       "kind": "edge",
-      "label": "A08 Markdown Parser → A11 Attachment Rewrite Agent",
+      "label": "A08 Markdown Parser → A11 Rewrite Agent",
       "source": "A08",
       "target": "A11",
       "points": [
@@ -401,7 +429,7 @@
     {
       "id": "E17",
       "kind": "edge",
-      "label": "B04 Attachment Supervisor → A09 PDF Parser Agent",
+      "label": "B04 Source Separation → A09 PDF Parser Agent",
       "source": "B04",
       "target": "A09",
       "points": [
@@ -428,7 +456,7 @@
     {
       "id": "E18",
       "kind": "edge",
-      "label": "A09 PDF Parser Agent → A11 Attachment Rewrite Agent",
+      "label": "A09 PDF Parser Agent → A11 Rewrite Agent",
       "source": "A09",
       "target": "A11",
       "points": [
@@ -455,7 +483,7 @@
     {
       "id": "E19",
       "kind": "edge",
-      "label": "B04 Attachment Supervisor → A10 Image Parser Agent",
+      "label": "B04 Source Separation → A10 Image Parser Agent",
       "source": "B04",
       "target": "A10",
       "points": [
@@ -482,7 +510,7 @@
     {
       "id": "E20",
       "kind": "edge",
-      "label": "A10 Image Parser Agent → A11 Attachment Rewrite Agent",
+      "label": "A10 Image Parser Agent → A11 Rewrite Agent",
       "source": "A10",
       "target": "A11",
       "points": [
@@ -509,7 +537,7 @@
     {
       "id": "E21",
       "kind": "edge",
-      "label": "A11 Attachment Rewrite Agent → B02 Query / Retrieval Supervisor",
+      "label": "A11 Rewrite Agent → B02 Query / Retrieval Supervisor",
       "source": "A11",
       "target": "B02",
       "points": [
@@ -530,11 +558,11 @@
           662.4
         ],
         [
-          871.2,
+          961.2,
           662.4
         ],
         [
-          871.2,
+          961.2,
           643.1999999999999
         ]
       ],
@@ -577,11 +605,11 @@
         ],
         [
           1492.8,
-          1008.0
+          998.4
         ],
         [
           1300.8,
-          1008.0
+          998.4
         ],
         [
           1300.8,
@@ -594,7 +622,7 @@
     {
       "id": "E24",
       "kind": "edge",
-      "label": "A11 Attachment Rewrite Agent → B07 Context Assembly",
+      "label": "A11 Rewrite Agent → B07 Context Assembly",
       "source": "A11",
       "target": "B07",
       "points": [
@@ -608,11 +636,11 @@
         ],
         [
           1473.6,
-          1104.0
+          1143.94
         ],
         [
           1449.6,
-          1104.0
+          1143.936
         ]
       ],
       "dashed": true,
@@ -621,7 +649,7 @@
     {
       "id": "E25",
       "kind": "edge",
-      "label": "B08 Conversation Memory → B09 Memory Relevance",
+      "label": "B08 Conversation Memory → B09 記憶權重分配",
       "source": "B08",
       "target": "B09",
       "points": [
@@ -648,7 +676,7 @@
     {
       "id": "E26",
       "kind": "edge",
-      "label": "B09 Memory Relevance → B14 Primary Memory",
+      "label": "B09 記憶權重分配 → B14 Primary Memory",
       "source": "B09",
       "target": "B14",
       "points": [
@@ -675,7 +703,7 @@
     {
       "id": "E27",
       "kind": "edge",
-      "label": "B09 Memory Relevance → B15 Recent Context",
+      "label": "B09 記憶權重分配 → B15 Recent Context",
       "source": "B09",
       "target": "B15",
       "points": [
@@ -711,16 +739,16 @@
           1092.0
         ],
         [
-          1128.0,
+          1123.2,
           1092.0
         ],
         [
-          1128.0,
-          1104.0
+          1123.2,
+          1106.5
         ],
         [
           1152.0,
-          1104.0
+          1106.4959999999999
         ]
       ],
       "dashed": false,
@@ -752,37 +780,37 @@
     {
       "id": "E30",
       "kind": "edge",
-      "label": "B01 Prompt / Query → B09 Memory Relevance",
+      "label": "B01 Prompt / Query → B09 記憶權重分配",
       "source": "B01",
       "target": "B09",
       "points": [
         [
-          172.8,
-          590.4000000000001
+          372.48,
+          638.4000000000001
+        ],
+        [
+          372.48,
+          681.6
         ],
         [
           67.2,
-          590.4
+          681.6
         ],
         [
           67.2,
-          984.0
+          979.2
         ],
         [
-          475.2,
-          984.0
+          456.0,
+          979.2
         ],
         [
-          475.2,
-          1099.2
+          456.0,
+          1151.04
         ],
         [
-          662.4,
-          1099.2
-        ],
-        [
-          662.4,
-          1128.0
+          489.59999999999997,
+          1151.04
         ]
       ],
       "dashed": true,
@@ -800,24 +828,24 @@
           1039.1999999999998
         ],
         [
-          916.8,
+          854.4,
           1039.2
         ],
         [
-          916.8,
-          1022.4
+          854.4,
+          1008.0
         ],
         [
-          1123.2,
-          1022.4
+          1113.6,
+          1008.0
         ],
         [
-          1123.2,
-          1104.0
+          1113.6,
+          1064.06
         ],
         [
           1152.0,
-          1104.0
+          1064.0639999999999
         ]
       ],
       "dashed": false,
@@ -826,37 +854,41 @@
     {
       "id": "E32",
       "kind": "edge",
-      "label": "B09 Memory Relevance → B02 Query / Retrieval Supervisor",
+      "label": "B09 記憶權重分配 → B02 Query / Retrieval Supervisor",
       "source": "B09",
       "target": "B02",
       "points": [
         [
-          662.4,
+          714.24,
           1128.0
         ],
         [
-          662.4,
-          1099.2
+          714.24,
+          1104.0
         ],
         [
-          643.2,
-          1099.2
+          475.2,
+          1104.0
         ],
         [
-          643.2,
-          648.0
+          475.2,
+          988.8
         ],
         [
-          624.0,
-          648.0
+          638.4,
+          988.8
         ],
         [
-          624.0,
-          590.4
+          638.4,
+          667.2
         ],
         [
-          691.2,
-          590.3999999999999
+          781.2,
+          667.2
+        ],
+        [
+          781.2,
+          643.1999999999999
         ]
       ],
       "dashed": true,
@@ -875,19 +907,35 @@
         ],
         [
           871.2,
-          480.0
+          508.8
         ],
         [
-          1118.4,
-          480.0
+          1065.6,
+          508.8
         ],
         [
-          1118.4,
-          1104.0
+          1065.6,
+          758.4
+        ],
+        [
+          1022.4,
+          758.4
+        ],
+        [
+          1022.4,
+          984.0
+        ],
+        [
+          1137.6,
+          984.0
+        ],
+        [
+          1137.6,
+          1044.1
         ],
         [
           1152.0,
-          1104.0
+          1044.096
         ]
       ],
       "dashed": true,
@@ -992,7 +1040,7 @@
     {
       "id": "A01",
       "kind": "node",
-      "label": "既有知識庫來源\nFiQA 純文字語料",
+      "label": "FiQA 文件庫\n57,600 份文件",
       "stage": "Step 1",
       "x": 81.6,
       "y": 192.0,
@@ -1018,7 +1066,7 @@
     {
       "id": "A03",
       "kind": "node",
-      "label": "Chunk\n文字切塊・保留來源 ID",
+      "label": "Chunk\n段落／結構切塊",
       "stage": "Step 1",
       "x": 657.5999999999999,
       "y": 192.0,
@@ -1044,7 +1092,7 @@
     {
       "id": "A16",
       "kind": "node",
-      "label": "HNSW Graph\n持久化節點與連線",
+      "label": "FTS5 文字索引\n供 BM25 查詢",
       "stage": "Step 1",
       "x": 1324.8000000000002,
       "y": 192.0,
@@ -1057,7 +1105,7 @@
     {
       "id": "A06",
       "kind": "database",
-      "label": "FiQA SQLite\nChunks＋Vectors\nHNSW＋FTS5",
+      "label": "Vector Database\nHNSW＋FTS5\n61,444 chunks",
       "stage": "Step 1",
       "x": 1728.0,
       "y": 177.60000000000002,
@@ -1070,11 +1118,11 @@
     {
       "id": "A05",
       "kind": "node",
-      "label": "FTS5 文字索引\n供 BM25 查詢",
+      "label": "Indexing\n以 Graph 建立各 chunk 向量間的連結",
       "stage": "Step 1",
       "x": 657.5999999999999,
       "y": 331.20000000000005,
-      "width": 268.79999999999995,
+      "width": 590.4000000000001,
       "height": 67.19999999999999,
       "fill": "#eff7e9",
       "stroke": "#7d9f5c",
@@ -1083,15 +1131,15 @@
     {
       "id": "A15",
       "kind": "node",
-      "label": "資料異動 → 標記失效 → 重建圖\n保存索引版本與原文來源",
+      "label": "資料異動 → 標記失效\n→ 重建圖\n保存索引版本與原文來源",
       "stage": "Step 1",
-      "x": 1056.0,
+      "x": 1324.8000000000002,
       "y": 331.20000000000005,
-      "width": 532.8,
+      "width": 264.0,
       "height": 67.19999999999999,
       "fill": "#f3f5f7",
       "stroke": "#718095",
-      "font_size": 13.3
+      "font_size": 12.0
     },
     {
       "id": "B01",
@@ -1122,7 +1170,7 @@
     {
       "id": "B11",
       "kind": "node",
-      "label": "Knowledge Retrieval Agent\nbge-m3 查詢向量\n同一 FiQA：HNSW＋BM25",
+      "label": "Knowledge Retrieval Agent\nbge-m3 查詢向量\nFiQA：HNSW＋BM25",
       "stage": "Step 2",
       "x": 1152.0,
       "y": 537.5999999999999,
@@ -1135,7 +1183,7 @@
     {
       "id": "B03",
       "kind": "node",
-      "label": "使用者提問附件（選填）\nPDF・PNG / JPG・MD\n不加入知識庫索引",
+      "label": "使用者提問附件\nPDF・PNG / JPG・MD",
       "stage": "Step 2",
       "x": 91.19999999999999,
       "y": 763.2,
@@ -1148,7 +1196,7 @@
     {
       "id": "B04",
       "kind": "node",
-      "label": "Attachment Supervisor\n型別檢查・分派解析",
+      "label": "Source Separation",
       "stage": "Step 2",
       "x": 379.20000000000005,
       "y": 763.2,
@@ -1156,20 +1204,20 @@
       "height": 105.60000000000001,
       "fill": "#eef5fd",
       "stroke": "#4e83bd",
-      "font_size": 14.7
+      "font_size": 16.0
     },
     {
       "id": "A08",
       "kind": "node",
-      "label": "Markdown Parser\n本機解析・保留結構",
+      "label": "Markdown Parser",
       "stage": "Step 2",
       "x": 691.2,
       "y": 700.8,
       "width": 273.6,
       "height": 62.400000000000006,
-      "fill": "#eef5fd",
-      "stroke": "#4e83bd",
-      "font_size": 13.3
+      "fill": "#eff7e9",
+      "stroke": "#7d9f5c",
+      "font_size": 16.0
     },
     {
       "id": "A09",
@@ -1200,7 +1248,7 @@
     {
       "id": "A11",
       "kind": "node",
-      "label": "Attachment Rewrite Agent\nOllama 理解／整理附件\n保留原文・頁碼・附件 ID",
+      "label": "Rewrite Agent\n理解、整理目前附件",
       "stage": "Step 2",
       "x": 1041.6,
       "y": 787.1999999999999,
@@ -1208,7 +1256,7 @@
       "height": 96.0,
       "fill": "#eff7e9",
       "stroke": "#7d9f5c",
-      "font_size": 14.7
+      "font_size": 16.0
     },
     {
       "id": "B06",
@@ -1239,7 +1287,7 @@
     {
       "id": "B08",
       "kind": "database",
-      "label": "Conversation Memory\n歷史 Query＋Response／摘要\nSQLite 持久化向量快取",
+      "label": "Conversation Memory\n過去 Query／Response 切塊、Summary\n組合記憶 Prompt",
       "stage": "Step 2",
       "x": 100.80000000000001,
       "y": 1084.8000000000002,
@@ -1247,12 +1295,12 @@
       "height": 144.0,
       "fill": "#f3eefb",
       "stroke": "#79539e",
-      "font_size": 16.0
+      "font_size": 14.7
     },
     {
       "id": "B09",
       "kind": "node",
-      "label": "Memory Relevance\ncosine(Memory, latest input)\nthreshold = 0.70",
+      "label": "記憶權重分配\nCosine 相關性分類\nThreshold = 0.70",
       "stage": "Step 2",
       "x": 489.59999999999997,
       "y": 1128.0,
@@ -1343,7 +1391,7 @@
     {
       "id": "T01",
       "kind": "text",
-      "label": "cRAG 系統架構：知識庫檢索＋多模態提問附件",
+      "label": "cRAG 系統架構",
       "x": 476.0,
       "y": -3.2,
       "width": 1160.0,
@@ -1393,19 +1441,6 @@
       "bold": true
     },
     {
-      "id": "T05",
-      "kind": "text",
-      "label": "附件僅供本次問題理解\n解析結果不寫入 FiQA 索引",
-      "x": 72.0,
-      "y": 678.4,
-      "width": 720.0,
-      "height": 64.0,
-      "align": "center",
-      "font_size": 13.3,
-      "color": "#667081",
-      "bold": false
-    },
-    {
       "id": "T06",
       "kind": "text",
       "label": "知識庫與附件\n分別保留引用標籤",
@@ -1441,5 +1476,5 @@
       "height": 105.6
     }
   ],
-  "revision": "3afaadc1df9997bfed069e9dde8c75c59501f7117b67598a1b5558ba23437e82"
+  "revision": "f2e11d6a657e309fe16d6ad714e65fcedf94f56ae672f5aaea026e12dc6ba4a2"
 }

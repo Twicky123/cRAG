@@ -1,31 +1,118 @@
 {
-  "batch_id": "hGSb_oVJQgq8y7wSczcVOg",
-  "submitted_at": "2026-12-06T06:26:49.382Z",
-  "applied_at": "2026-12-06T06:28:36.873649+00:00",
-  "previous_revision": "57dcfbe75602753779df8ba82bf7ccf3d6bf4f3489410addda11d78da13238a5",
-  "applied_revision": "7ec1c11954b9f5ab3f82df744a0bd83bc3c622350c685cb94bb55deed41a954d",
-  "scope": "diagram text only; RAG execution unchanged",
+  "batch_id": "g1gZXfsRQoswuJW4ElR88A",
+  "submitted_at": "2026-12-06T09:13:53.312Z",
+  "applied_at": "2026-12-06T09:24:15.923907+00:00",
+  "previous_revision": "3afaadc1df9997bfed069e9dde8c75c59501f7117b67598a1b5558ba23437e82",
+  "applied_revision": "f2e11d6a657e309fe16d6ad714e65fcedf94f56ae672f5aaea026e12dc6ba4a2",
+  "scope": "diagram labels, colors and connector routing only; RAG execution unchanged",
+  "annotation_count": 14,
   "annotations": [
     {
-      "comment": "既有規則與腳色設定 刪掉",
-      "element_id": "B10",
+      "comment": "FIQA文件庫\n57600份文件",
+      "element_id": "A01",
       "kind": "node",
-      "label": "Existing System Prompt\n既有規則與角色設定",
+      "label": "既有知識庫來源\nFiQA 純文字語料",
       "suggested_text": ""
     },
     {
-      "comment": "刪掉",
-      "element_id": "T02",
-      "kind": "text",
-      "label": "記憶重新切塊、相關性權重 W_i 與記憶 System Prompt 為待實作設計",
+      "comment": "Chunk\n段落/結構切塊",
+      "element_id": "A03",
+      "kind": "node",
+      "label": "Chunk\n文字切塊・保留來源 ID",
       "suggested_text": ""
     },
     {
-      "comment": "刪掉",
-      "element_id": "T11",
+      "comment": "Indexing：以Graph建立各chunk向量間的連結",
+      "element_id": "A05",
+      "kind": "node",
+      "label": "FTS5 文字索引\n供 BM25 查詢",
+      "suggested_text": ""
+    },
+    {
+      "comment": "Vector Database\nHNSW+FTSS\n61444 chunks",
+      "element_id": "A06",
+      "kind": "database",
+      "label": "FiQA SQLite\nChunks＋Vectors\nHNSW＋FTS5",
+      "suggested_text": ""
+    },
+    {
+      "comment": "改成綠色\n文字換成：\nMarkdown Parser",
+      "element_id": "A08",
+      "kind": "node",
+      "label": "Markdown Parser\n本機解析・保留結構",
+      "suggested_text": ""
+    },
+    {
+      "comment": "Rewrite Agent\n理解、整理目前附件",
+      "element_id": "A11",
+      "kind": "node",
+      "label": "Attachment Rewrite Agent\nOllama 理解／整理附件\n保留原文・頁碼・附件 ID",
+      "suggested_text": ""
+    },
+    {
+      "comment": "(選填)、不加入知識庫索引 刪掉",
+      "element_id": "B03",
+      "kind": "node",
+      "label": "使用者提問附件（選填）\nPDF・PNG / JPG・MD\n不加入知識庫索引",
+      "suggested_text": ""
+    },
+    {
+      "comment": "Source Separation",
+      "element_id": "B04",
+      "kind": "node",
+      "label": "Attachment Supervisor\n型別檢查・分派解析",
+      "suggested_text": ""
+    },
+    {
+      "comment": "Conversation Memory\n過去Query重新chunk、Summary作為記憶System prompt",
+      "element_id": "B08",
+      "kind": "database",
+      "label": "Conversation Memory\n歷史 Query＋Response／摘要\nSQLite 持久化向量快取",
+      "suggested_text": ""
+    },
+    {
+      "comment": "記憶權重分配\nCosine相關性分類(Threshold=0.70)",
+      "element_id": "B09",
+      "kind": "node",
+      "label": "Memory Relevance\ncosine(Memory, latest input)\nthreshold = 0.70",
+      "suggested_text": ""
+    },
+    {
+      "comment": "同一 刪掉",
+      "element_id": "B11",
+      "kind": "node",
+      "label": "Knowledge Retrieval Agent\nbge-m3 查詢向量\n同一 FiQA：HNSW＋BM25",
+      "suggested_text": ""
+    },
+    {
+      "comment": "注意虛線跟實線不要重疊，各個block上面的編號全部刪掉。",
+      "element_id": "D00",
+      "kind": "canvas",
+      "label": "整張架構圖／整體配置",
+      "suggested_text": ""
+    },
+    {
+      "comment": "cRAG 系統架構",
+      "element_id": "T01",
       "kind": "text",
-      "label": "來源標籤 S1–S3",
+      "label": "cRAG 系統架構：知識庫檢索＋多模態提問附件",
+      "suggested_text": ""
+    },
+    {
+      "comment": "刪除",
+      "element_id": "T05",
+      "kind": "text",
+      "label": "附件僅供本次問題理解\n解析結果不寫入 FiQA 索引",
       "suggested_text": ""
     }
-  ]
+  ],
+  "normalizations": [
+    "FTSS corrected to FTS5. A05 is graph indexing; lexical FTS5 retained as A16.",
+    "B08 describes QA memory units and summaries as Memory Prompt; current role remains reference context, not system instructions."
+  ],
+  "verification": {
+    "visible_number_badges": 0,
+    "solid_dashed_overlapping_segments": 0,
+    "logical_elements": 75
+  }
 }
