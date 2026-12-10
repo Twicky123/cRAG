@@ -30,10 +30,10 @@ class AgentTests(unittest.TestCase):
         engine,calls=self.engine({});result=engine.run('alice','',[],'What is a bond?','bm25')
         self.assertEqual(result['attachment_sources'],[]);self.assertEqual(len(calls),1)
 
-    def test_attachment_only_can_skip_external_retrieval(self):
+    def test_attachment_only_retrieves_under_default_policy(self):
         engine,calls=self.engine({'needs_retrieval':False,'tasks':[]})
         result=engine.run('alice','',[],'Summarize attachment','bm25',attachment_ids=['a'])
-        self.assertEqual(calls,[]);self.assertTrue(result['attachment_sources'])
+        self.assertEqual(calls,[('Summarize attachment','bm25')]);self.assertTrue(result['attachment_sources'])
 
     def test_invalid_tasks_cannot_select_modal_index_or_tools(self):
         engine,calls=self.engine({'needs_retrieval':True,'tasks':[{'kind':'shell','query':'bad'}]*10})

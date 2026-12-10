@@ -1,0 +1,602 @@
+[
+  {
+    "id": "financebench_id_00799",
+    "question": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not something that a financial analyst would ask about a company like this, then state that and explain why.",
+    "old_retrieved": false,
+    "query": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If not, explain why a quick ratio might not be relevant for AMCOR.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 33266.26507600304
+  },
+  {
+    "id": "financebench_id_02987",
+    "question": "What is the FY2019 fixed asset turnover ratio for Activision Blizzard? Fixed asset turnover ratio is defined as: FY2019 revenue / (average PP&E between FY2018 and FY2019). Round your answer to two decimal places. Base your judgments on the information provided primarily in the statement of income and the statement of financial position.",
+    "old_retrieved": false,
+    "query": "What is the FY2019 fixed asset turnover ratio for Activision Blizzard? Fixed asset turnover ratio is defined as: FY2019 revenue / (average PP&E between FY2018 and FY2019). Round your answer to two decimal places. Base your judgments on the information provided primarily in the statement of income and the statement of financial position.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 954.226252011722
+  },
+  {
+    "id": "financebench_id_01107",
+    "question": "Has CVS Health reported any materially important ongoing legal battles from 2022, 2021 and 2020?",
+    "old_retrieved": false,
+    "query": "Has CVS Health reported any materially important ongoing legal battles from 2022, 2021 and 2020?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 441.304958978435
+  },
+  {
+    "id": "financebench_id_00521",
+    "question": "What are major acquisitions that Ulta Beauty has done in FY2023 and FY2022?",
+    "old_retrieved": false,
+    "query": "major acquisitions Ulta Beauty FY2023 FY2022",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 274.9194010102656
+  },
+  {
+    "id": "financebench_id_00702",
+    "question": "Were there any potential events that are not in Pfizer's standard business operations that substantially increased net income in 2019?",
+    "old_retrieved": false,
+    "query": "Were there any potential events not part of Pfizer's standard business operations that substantially increased net income in 2019?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 363.91652902239
+  },
+  {
+    "id": "financebench_id_00206",
+    "question": "Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+    "old_retrieved": false,
+    "query": "Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If not, please explain why gross margins may not be a relevant metric for JPM.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 493.8255710003432
+  },
+  {
+    "id": "financebench_id_01964",
+    "question": "What was the largest liability in American Express's Balance Sheet in 2022?",
+    "old_retrieved": false,
+    "query": "largest liability american express balance sheet 2022",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 251.1395449982956
+  },
+  {
+    "id": "financebench_id_01091",
+    "question": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+    "old_retrieved": false,
+    "query": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 251.94169199676253
+  },
+  {
+    "id": "financebench_id_00669",
+    "question": "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.",
+    "old_retrieved": false,
+    "query": "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for JnJ, then please explain why.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 453.97331201820634
+  },
+  {
+    "id": "financebench_id_06655",
+    "question": "What is Amazon's FY2017 days payable outstanding (DPO)? DPO is defined as: 365 * (average accounts payable between FY2016 and FY2017) / (FY2017 COGS + change in inventory between FY2016 and FY2017). Round your answer to two decimal places. Address the question by using the line items and information shown within the balance sheet and the P&L statement.",
+    "old_retrieved": false,
+    "query": "What is Amazon's FY2017 days payable outstanding (DPO)? DPO is defined as: 365 * (average accounts payable between FY2016 and FY2017) / (FY2017 COGS + change in inventory between FY2016 and FY2017). Round your answer to two decimal places.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 925.6387729838025
+  },
+  {
+    "id": "financebench_id_03531",
+    "question": "According to the details clearly outlined within the balance sheet, how much total current assets did Nike have at the end of FY2019? Answer in USD millions.",
+    "old_retrieved": false,
+    "query": "total current assets of nike at the end of fy2019 in millions of us dollars",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 300.61024698079564
+  },
+  {
+    "id": "financebench_id_01491",
+    "question": "What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Consumer Health business segment), as of August 30, 2023?",
+    "old_retrieved": false,
+    "query": "amount of cash proceeds realized by JnJ from the separation of Kenvue (former Consumer Health business segment) as of August 30, 2023",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 455.0460090104025
+  },
+  {
+    "id": "financebench_id_10136",
+    "question": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the cash flow statement and the income statement. Here's the question: what is the FY2022 retention ratio (using total cash dividends paid and net income attributable to shareholders) for General Mills? Round answer to two decimal places.",
+    "old_retrieved": true,
+    "query": "what is the FY2022 retention ratio (using total cash dividends paid and net income attributable to shareholders) for General Mills? Round answer to two decimal places.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 468.47808198072016
+  },
+  {
+    "id": "financebench_id_01009",
+    "question": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+    "old_retrieved": false,
+    "query": "What geographies does Pepsico primarily operate in as of FY2022?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 292.4195480009075
+  },
+  {
+    "id": "financebench_id_01928",
+    "question": "What Was AMCOR's Adjusted Non GAAP EBITDA for FY 2023",
+    "old_retrieved": false,
+    "query": "What was AMCOR's Adjusted Non GAAP EBITDA for FY 2023",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 358.2029980025254
+  },
+  {
+    "id": "financebench_id_04700",
+    "question": "What is the FY2016 COGS for Microsoft? Please state answer in USD millions. Provide a response to the question by primarily using the statement of income.",
+    "old_retrieved": false,
+    "query": "What is the FY2016 COGS for Microsoft? Please state the answer in USD millions. Provide a response using the statement of income.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 406.38716498506255
+  },
+  {
+    "id": "financebench_id_04458",
+    "question": "We want to calculate a financial metric. Please help us compute it by basing your answers off of the statement of income and the statement of cash flows. Here's the question: what is the FY2015 unadjusted EBITDA % margin for Netflix? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement).",
+    "old_retrieved": true,
+    "query": "what is the FY2015 unadjusted EBITDA % margin for Netflix",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 340.97021899651736
+  },
+  {
+    "id": "financebench_id_04417",
+    "question": "What is the year end FY2019 total amount of inventories for Best Buy? Answer in USD millions. Base your judgments on the information provided primarily in the balance sheet.",
+    "old_retrieved": false,
+    "query": "Year end FY2019 total amount of inventories for Best Buy in USD millions based on the balance sheet.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 389.87008499680087
+  },
+  {
+    "id": "financebench_id_06247",
+    "question": "What is FY2018 days payable outstanding (DPO) for Walmart? DPO is defined as: 365 * (average accounts payable between FY2017 and FY2018) / (FY2018 COGS + change in inventory between FY2017 and FY2018). Round your answer to two decimal places. Please base your judgments on the information provided primarily in the statement of financial position and the P&L statement.",
+    "old_retrieved": false,
+    "query": "What is Walmart's FY2018 days payable outstanding (DPO) based on the provided financial statements? DPO is defined as: 365 * (average accounts payable between FY2017 and FY2018) / (FY2018 COGS + change in inventory between FY2017 and FY2018). Round the answer to two decimal places.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 1025.696708005853
+  },
+  {
+    "id": "financebench_id_02419",
+    "question": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+    "old_retrieved": false,
+    "query": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 1678.519545996096
+  },
+  {
+    "id": "financebench_id_01936",
+    "question": "What is the nature & purpose of AMCOR's restructuring liability as oF Q2 of FY2023 close?",
+    "old_retrieved": false,
+    "query": "nature & purpose of AMCOR's restructuring liability as of Q2 of FY2023",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 391.3527830154635
+  },
+  {
+    "id": "financebench_id_00591",
+    "question": "Does Adobe have an improving Free cashflow conversion as of FY2022?",
+    "old_retrieved": false,
+    "query": "Does Adobe have an improving free cash flow conversion as of FY2022?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 345.9035440173466
+  },
+  {
+    "id": "financebench_id_01163",
+    "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Nike in FY2023?",
+    "old_retrieved": false,
+    "query": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Nike in FY2023?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 540.1198409963399
+  },
+  {
+    "id": "financebench_id_10285",
+    "question": "We need to calculate a financial metric by using information only provided within the balance sheet. Please answer the following question: what is Boeing's year end FY2018 net property, plant, and equipment (in USD millions)?",
+    "old_retrieved": false,
+    "query": "what is boeing's year end fy2018 net property, plant, and equipment (in usd millions)",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 410.87688301922753
+  },
+  {
+    "id": "financebench_id_01244",
+    "question": "Has CVS Health paid dividends to common shareholders in Q2 of FY2022?",
+    "old_retrieved": false,
+    "query": "Has CVS Health paid dividends to common shareholders in Q2 of FY2022?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 270.3590609889943
+  },
+  {
+    "id": "financebench_id_01290",
+    "question": "Who are the primary customers of Boeing as of FY2022?",
+    "old_retrieved": false,
+    "query": "primary customers of boeing as of fy2022",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 228.03115399437957
+  },
+  {
+    "id": "financebench_id_00839",
+    "question": "Does Foot Locker's new CEO have previous CEO experience in a similar company to Footlocker?",
+    "old_retrieved": false,
+    "query": "Does the new CEO of Foot Locker have previous CEO experience in a similar retail company?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 296.15301699959673
+  },
+  {
+    "id": "financebench_id_03620",
+    "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+    "old_retrieved": false,
+    "query": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 897.3190029792022
+  },
+  {
+    "id": "financebench_id_01490",
+    "question": "What is the amount of the gain accruing to JnJ as a result of the separation of its Consumer Health business segment, as of August 30, 2023?",
+    "old_retrieved": false,
+    "query": "amount of gain accruing to JnJ as a result of the separation of its Consumer Health business segment as of August 30, 2023",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 495.8941279910505
+  },
+  {
+    "id": "financebench_id_04481",
+    "question": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+    "old_retrieved": true,
+    "query": "FY2022 unadjusted EBITDA % margin PepsiCo calculation using P&L and cash flow statement",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 365.82455699681304
+  },
+  {
+    "id": "financebench_id_01930",
+    "question": "How much was the Real change in Sales for AMCOR in FY 2023 vs FY 2022, if we exclude the impact of FX movement, passthrough costs and one-off items?",
+    "old_retrieved": false,
+    "query": "Real change in Sales for AMCOR in FY 2023 vs FY 2022 excluding FX movement, passthrough costs and one-off items",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 510.65668399678543
+  },
+  {
+    "id": "financebench_id_01077",
+    "question": "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?",
+    "old_retrieved": false,
+    "query": "What major acquisitions has Best Buy made in financial years 2023, 2022, and 2021?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 399.61072700680234
+  },
+  {
+    "id": "financebench_id_00216",
+    "question": "Does Verizon have a reasonably healthy liquidity profile based on its quick ratio for FY 2022? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+    "old_retrieved": false,
+    "query": "is the quick ratio relevant to measure the liquidity profile of Verizon for fiscal year 2022 and what is Verizon's quick ratio for FY 2022",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 508.6190060246736
+  },
+  {
+    "id": "financebench_id_03838",
+    "question": "What is the FY2019 - FY2020 total revenue growth rate for Block (formerly known as Square)? Answer in units of percents and round to one decimal place. Approach the question asked by assuming the standpoint of an investment banking analyst who only has access to the statement of income.",
+    "old_retrieved": false,
+    "query": "FY2019 - FY2020 total revenue growth rate for Block (formerly known as Square) in percent rounded to one decimal place",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 466.6991049889475
+  },
+  {
+    "id": "financebench_id_01484",
+    "question": "How did JnJ's US sales growth compare to international sales growth in FY2022?",
+    "old_retrieved": false,
+    "query": "How did JnJ's US sales growth compare to international sales growth in fiscal year 2022?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 344.0112520183902
+  },
+  {
+    "id": "financebench_id_00283",
+    "question": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?",
+    "old_retrieved": false,
+    "query": "How much does Pfizer expect to pay to spin off Upjohn in future in USD million?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 317.5058019987773
+  },
+  {
+    "id": "financebench_id_03031",
+    "question": "What is Lockheed Martin's FY2021 net working capital? Define net working capital as total current assets less total current liabilities. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the balance sheet.",
+    "old_retrieved": false,
+    "query": "What is Lockheed Martin's FY2021 net working capital? Define net working capital as total current assets less total current liabilities. Answer in USD millions.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 491.37363297631964
+  },
+  {
+    "id": "financebench_id_01198",
+    "question": "What drove revenue change as of the FY22 for AMD?",
+    "old_retrieved": false,
+    "query": "What drove revenue change as of FY22 for AMD?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 256.45511801121756
+  },
+  {
+    "id": "financebench_id_00917",
+    "question": "What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+    "old_retrieved": false,
+    "query": "What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for AMD, then please explain why.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 422.7561640145723
+  },
+  {
+    "id": "financebench_id_02049",
+    "question": "Looking at VaR, did the risk that JPM faced in the second fiscal quarter of 2023 decrease compared to the same period in the prior year?",
+    "old_retrieved": false,
+    "query": "did the JPM VAR risk in the second quarter of fiscal year 2023 decrease compared to the same period in the prior fiscal year",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 434.8330619977787
+  },
+  {
+    "id": "financebench_id_00070",
+    "question": "Does American Water Works have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.",
+    "old_retrieved": false,
+    "query": "Is working capital a useful metric for American Water Works and does it have positive working capital based on FY2022 data?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 390.4376809950918
+  },
+  {
+    "id": "financebench_id_00684",
+    "question": "Does AMCOR have an improving gross margin profile as of FY2023? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+    "old_retrieved": false,
+    "query": "Does AMCOR have an improving gross margin profile as of FY2023? If not, explain why gross margin may not be a useful metric for AMCOR.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 460.2553699805867
+  },
+  {
+    "id": "financebench_id_05718",
+    "question": "How much (in USD billions) did American Water Works pay out in cash dividends for FY2020? Compute or extract the answer by primarily using the details outlined in the statement of cash flows.",
+    "old_retrieved": false,
+    "query": "How much (in USD billions) did American Water Works pay out in cash dividends for FY2020? Compute or extract the answer by primarily using the details outlined in the statement of cash flows.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 549.752938997699
+  },
+  {
+    "id": "financebench_id_03069",
+    "question": "Answer the following question as if you are an equity research analyst and have lost internet connection so you do not have access to financial metric providers. According to the details clearly outlined within the P&L statement and the statement of cash flows, what is the FY2015 depreciation and amortization (D&A from cash flow statement) % margin for AMD?",
+    "old_retrieved": true,
+    "query": "what is the fy2015 depreciation and amortization (d&a from cash flow statement) % margin for amd",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 364.0349669731222
+  },
+  {
+    "id": "financebench_id_01911",
+    "question": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?",
+    "old_retrieved": false,
+    "query": "MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 399.76128400303423
+  },
+  {
+    "id": "financebench_id_02024",
+    "question": "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?",
+    "old_retrieved": false,
+    "query": "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 442.0826369896531
+  },
+  {
+    "id": "financebench_id_01474",
+    "question": "As of FY2023Q1, why did Pepsico raise full year guidance for FY2023?",
+    "old_retrieved": false,
+    "query": "As of FY2023Q1, why did Pepsico raise full year guidance for FY2023?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 359.7819299902767
+  },
+  {
+    "id": "financebench_id_04209",
+    "question": "Using only the information within the balance sheet, how much total assets did Costco have at the end of FY2021? Answer in USD millions.",
+    "old_retrieved": false,
+    "query": "What total assets did Costco have at the end of FY2021 based on the balance sheet data in USD millions?",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 407.9920119838789
+  },
+  {
+    "id": "financebench_id_00723",
+    "question": "Does AMEX have an improving operating margin profile as of 2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+    "old_retrieved": false,
+    "query": "Does American Express have an improving operating margin profile as of 2022? If not, explain why using operating margin as a metric.",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 444.15274099446833
+  },
+  {
+    "id": "financebench_id_04302",
+    "question": "We need to calculate a reasonable approximation (or exact number if possible) of a financial metric. Basing your judgment by information plainly provided in the statement of income, what is Nike's three year average of cost of goods sold as a % of revenue from FY2016 to FY2018? Answer in units of percents and round to one decimal place.",
+    "old_retrieved": true,
+    "query": "Nike's three year average of cost of goods sold as a % of revenue from FY2016 to FY2018 in units of percents rounded to one decimal place",
+    "search_calls": 1,
+    "statuses": [
+      "ok"
+    ],
+    "source_count": 3,
+    "elapsed_ms": 536.4968490030151
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "snapshot_utc": "2026-12-09T17:11:07.054162+00:00",
+  "claim_cases_completed": 96,
+  "pending_cases": 54,
+  "snapshot_file_sha256": "70035e89e62cedd434dc497158569578ae85cc4ea1f9710a34ad26879bfc0bc3",
+  "worker_status": "stopped_for_claim_eligibility_review",
+  "worker_continues_in_background": false
+}

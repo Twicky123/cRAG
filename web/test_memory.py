@@ -43,7 +43,7 @@ class MemoryTests(unittest.TestCase):
                 memory.read("browser-b", first)
             self.assertEqual(error.exception.status, 404)
 
-    def test_memory_only_plan_skips_retrieval(self):
+    def test_memory_only_plan_retrieves_without_losing_memory(self):
         with TemporaryDirectory() as directory:
             memory = Memory(Path(directory) / "memory.db")
             cid = memory.create("browser-a")
@@ -53,11 +53,11 @@ class MemoryTests(unittest.TestCase):
             chat.ollama = lambda messages, tokens, schema=None: (
                 '{"needs_fiqa": false, "query": ""}' if schema else "$450"
             )
-            def unexpected_retrieval(*args):
-                self.fail("A memory-only question should not query FiQA")
-            chat.retrieve = unexpected_retrieval
+            searches = []
+            chat.retrieve = lambda query, mode: searches.append(query) or []
             turn = chat.send("browser-a", cid, "How much did I say?", "hybrid-hnsw")
-            self.assertIsNone(turn["query"])
+            self.assertEqual(turn["query"], "How much did I say?")
+            self.assertEqual(len(searches), 1)
             self.assertEqual(turn["sources"], [])
             self.assertEqual(turn["answer"], "$450")
 
@@ -80,7 +80,7 @@ class MemoryTests(unittest.TestCase):
             turn = chat.send("browser-a", cid, "你好", "hybrid-hnsw")
             self.assertEqual(turn["answer"], "你好！")
             self.assertEqual(turn["sources"], [])
-            self.assertEqual(len(requests), 2)
+            self.assertEqual(len(requests), 1)
             self.assertIn("繁體中文", requests[-1][0]["content"])
             self.assertEqual(requests[-1][-1], {"role": "user", "content": "你好"})
 
@@ -96,7 +96,7 @@ class MemoryTests(unittest.TestCase):
                  "details": '{"query":null,"sources":[]}'},
             ]
             self.assertIn("emergency fund", chat.search_plan("", recent, "What expenses can it cover?"))
-            self.assertIsNone(chat.search_plan("", recent, "What did I say it costs in fees?"))
+            self.assertEqual(chat.search_plan("", recent, "What did I say it costs in fees?"), "What did I say it costs in fees?")
 
 
 if __name__ == "__main__":

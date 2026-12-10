@@ -1,0 +1,109 @@
+{
+  "started_utc": "2026-12-06T15:58:50.352595+00:00",
+  "signature": {
+    "ollama_model_digests": {
+      "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "bge-m3:latest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+    },
+    "dataset_sha256": "a5a2aa673e573e55675fc3c0f9aa38c1cf59d2abc91edb077534f71f10a71877",
+    "sample_ids": [
+      "financebench_id_00799",
+      "financebench_id_02987",
+      "financebench_id_01107",
+      "financebench_id_00521",
+      "financebench_id_00702",
+      "financebench_id_00206",
+      "financebench_id_01964",
+      "financebench_id_01091",
+      "financebench_id_00669",
+      "financebench_id_06655",
+      "financebench_id_03531",
+      "financebench_id_01491",
+      "financebench_id_10136",
+      "financebench_id_01009",
+      "financebench_id_01928",
+      "financebench_id_04700",
+      "financebench_id_04458",
+      "financebench_id_04417",
+      "financebench_id_06247",
+      "financebench_id_02419",
+      "financebench_id_01936",
+      "financebench_id_00591",
+      "financebench_id_01163",
+      "financebench_id_10285",
+      "financebench_id_01244",
+      "financebench_id_01290",
+      "financebench_id_00839",
+      "financebench_id_03620",
+      "financebench_id_01490",
+      "financebench_id_04481",
+      "financebench_id_01930",
+      "financebench_id_01077",
+      "financebench_id_00216",
+      "financebench_id_03838",
+      "financebench_id_01484",
+      "financebench_id_00283",
+      "financebench_id_03031",
+      "financebench_id_01198",
+      "financebench_id_00917",
+      "financebench_id_02049",
+      "financebench_id_00070",
+      "financebench_id_00684",
+      "financebench_id_05718",
+      "financebench_id_03069",
+      "financebench_id_01911",
+      "financebench_id_02024",
+      "financebench_id_01474",
+      "financebench_id_04209",
+      "financebench_id_00723",
+      "financebench_id_04302"
+    ],
+    "mode": "hybrid-hnsw",
+    "model": "qwen2.5:3b",
+    "seed": 20261206,
+    "source_sha256": {
+      "web/server.py": "6330819882743456281c219ea63ce6855b7471516e5d57a2399b79f2dd9b4da4",
+      "web/agents.py": "76f00c9d1c7e353cbc808de47be31087984fb6c54478d2a99310dba5c095c1df",
+      "web/memory_ranking.py": "40c71ffc5f8eb84990a4d1210456dd453af4a9554bbe0f23a9bdb581a06b3925",
+      "web/system_prompt.txt": "31bc8a3ba8c8c64ef32a64ea42b8fb3e75bf083c32e91c73f5a061d3014fb324",
+      "src/query.c": "1f9cf0da80f94c97b6a1d6ca270499e3f51949869f0c2c42328c7b9e7dcd5e3a",
+      "src/store_hnsw.c": "3c728030697da3a44829396cf83e076957ca58af1340cdb1f68dc6ff9d46e6ed",
+      "src/hnsw.c": "ce63a7a289ccd9e06e36b8240b9420eca5bb3a4637f9f7ccfd680bfd018056ee",
+      "bench/quality_metrics.py": "1c5a3352ed1425790e334cd674e09eeb658f57d1399627d84b6909b11ad5acf8",
+      "bench/run_quality.py": "6a31f99288a8e0048df6d433ca0435a021405a6c6f6eb9bf683be81844d3ac62"
+    }
+  },
+  "corpus": {
+    "question_pool": 150,
+    "published_evidence_pages": 168,
+    "indexed_chunks": 415,
+    "database": "/home/bigi93/projects/cRAG/data/evaluation/financebench/financebench.db",
+    "scope": "deduplicated published annotated evidence pages; not full reports and not production FiQA"
+  },
+  "model_settings": {
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 420,
+    "embed_model": "bge-m3",
+    "top_chunks": 3,
+    "source_char_limit": 1150
+  },
+  "source_display_adapter": "FiQA prefix renamed to FinanceBench for the isolated evaluation; retrieval and generation code unchanged",
+  "dataset_url": "https://raw.githubusercontent.com/patronus-ai/financebench/main/data/financebench_open_source.jsonl",
+  "fiqa_before": {
+    "files": 57600,
+    "chunks": 61444,
+    "hnsw_revision": 122888
+  },
+  "tokenizer": "English lexical multiset; NFKC/casefold; strip S/A citations; preserve signed decimals/currency/percent; normalize thousands and decimal zeroes",
+  "completed_cases": 50,
+  "fiqa_after": {
+    "files": 57600,
+    "chunks": 61444,
+    "hnsw_revision": 122888
+  },
+  "scoring_source_sha256": {
+    "bench/quality_metrics.py": "54260d260753bb3741247610e12f4c89cd5e3dd360536e23e8f9de1e4d719798",
+    "bench/run_quality.py": "950aed6b93ce016a36fca33ba4b3fd4a5235f44c8e9b965aa0a7be13eee0436a"
+  }
+}

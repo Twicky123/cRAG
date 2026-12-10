@@ -1,0 +1,18 @@
+{
+  "total": 150,
+  "graded": 150,
+  "ungraded": 0,
+  "correct": 37,
+  "incorrect": 79,
+  "failed_to_answer": 34,
+  "accuracy": 0.24666666666666667,
+  "method": "Codex-assisted independent reference adjudication of every complete answer against FinanceBench section4.1; not human-expert verification",
+  "reference_visibility": [
+    "question",
+    "human answer",
+    "human justification"
+  ],
+  "blind_to_Groq_H_decisions": true,
+  "equivalence_policy": "Allow correct units, higher precision, complete exact numeric expressions and unambiguous full rankings. Tiny final rounding with correct inputs/formula may pass. Wrong metric/year/causal reasoning does not pass merely because conclusion matches.",
+  "human_review_recommended": 18
+}

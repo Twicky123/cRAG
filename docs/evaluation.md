@@ -1,6 +1,10 @@
 # cRAG 評分規則：三個面向
 
-更新：2026-12-06。依使用者提供的六張指標截圖整理。只有「生成結果的準確度」、「延遲與效能」、「抗幻覺能力」三個頂層面向。這是評分規格，尚未建立新的自動評分執行器或執行新一輪實驗。
+## 已完成的受控評測
+
+FinanceBench 固定抽樣50題已完成，詳見 [完整成績與重跑方式](benchmarks/quality-20261206-50/README.md)。詞元Precision6.13%、Recall32.41%、F1 8.98%；本機HTTP P90 4.682秒；模型輔助主張幻覺率64/82=78.05%。16題無可驗證主張記N/A。只使用公開證據頁，結果不是正式FiQA答案品質，也未經人類財務專家複核。
+
+更新：2026-12-06。依使用者提供的六張指標截圖整理。只有「生成結果的準確度」、「延遲與效能」、「抗幻覺能力」三個頂層面向。評分執行器與逐題資料已建立；FinanceBench 舊結果是預設檢索修正前基準。
 
 ## 1. 生成結果的準確度
 
@@ -82,7 +86,7 @@ Hallucination Rate = 不受支持、捏造或與證據矛盾的原子主張數 /
 
 必須保留實際送入模型的文件版本：cRAG 目前每個來源最多只傳入 1,150 字元，評分不能拿模型沒看到的完整文件替它補證據。引用 `[S1]` 的形式存在，並不代表該來源真的支持主張。金融數字、單位、年份、因果推論與否定關係需要逐一核對。
 
-一般與對話記憶問題未查 FiQA，依當輪合法可用的使用者訊息與記憶檢查；不能因為未檢索就判為幻覺，也不能把模型過往自己的錯誤當作證據。金融 RAG 主張以當輪檢索內容為主要依據；外部已知事實與當輪證據不足分開記錄。
+2026-12-06 起，只有明確問候與純翻譯跳過檢索；其他問題預設查詢 FiQA。對話記憶內容仍依當輪合法可用的使用者訊息與記憶檢查；不能因為未檢索就判為幻覺，也不能把模型過往自己的錯誤當作證據。金融 RAG 主張以當輪檢索內容為主要依據；外部已知事實與當輪證據不足分開記錄。
 
 可用 [RAGTruth](https://github.com/ParticleMedia/RAGTruth) 的人工幻覺片段標記校驗評審；它標的是既有模型回答，不會替 cRAG 新回答自動提供 gold label。[FinanceBench](https://github.com/patronus-ai/financebench) 的人工答案與證據適合金融核對；[RGB](https://github.com/chen700564/RGB) 可提供雜訊、證據不足與反事實情境。新增的模型回答仍需人工標註，或使用固定獨立評審並抽樣人工複核，標示評審版本與不確定案例。
 
@@ -93,3 +97,18 @@ Hallucination Rate = 不受支持、捏造或與證據矛盾的原子主張數 /
 移除先前的指令遵循 / IFEval、EM、BLEU、ROUGE、語意相似度、獨立引用分數及獨立拒答分數等評分項。詞元 Recall 不等於文件 Recall，舊 ANN Recall 也不列入新版評分。歷史 benchmark 檔案保留作為實驗紀錄。
 
 三個面向分開報告，不硬合成單一總分；缺乏標籤或尚未執行者顯示「未測」，不預填 0。
+
+## RAGTruth 判定器驗證（2026-12-06）
+
+詳見 [盲測報告](benchmarks/ragtruth-20261206-100/README.md)。100筆測試的全部準確度18.00%、有效輸出率41.00%；有效判定的幻覺偵測F1為61.02%。這是第三面向內的評審驗證，不是新增評分面向，也不是生成回答的幻覺率。
+
+## GPT-OSS 120B 判定器比較（2026-12-06）
+
+[同批100筆盲測報告](benchmarks/ragtruth-groq-20261206-100/README.md)：Groq整體準確度77.00%，有效判定94/100，有效F1 83.81%。這是第三面向中的判定器驗證，不替代cRAG新回答的主張標註。
+
+
+## FinanceBench150 snapshot — 2026-12-10
+
+Full public150 generated with currentQwen+cRAG;150/150 retrieved sources. Codex-assisted reference classification:37correct,79incorrect,34failed-to-answer;accuracy24.67%. TokenP/R/F1=10.50%/47.47%/14.54%;HTTPP90=5.637s. Controlled168 evidence pages/415chunks, not full-report reproduction.
+
+Hallu reviewer processed96cases;92passed format checks,4excluded,54pending. A spot check found pure input-availability refusals counted as factual claims. Formal hallucination rate is withheld (null);raw model-label ratio118/345=34.20% is unvalidated. FurtherAPI calls stopped;raw outputs and18 correctness-review flags retained. See [snapshot report](benchmarks/financebench-qwen-20261210-150/README.md).

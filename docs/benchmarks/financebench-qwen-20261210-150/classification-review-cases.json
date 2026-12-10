@@ -1,0 +1,110 @@
+[
+  {
+    "id": "financebench_id_00080",
+    "category": "correct",
+    "reason": "Correct positive-working-capital conclusion using standard current-assets minus current-liabilities; the reference uses a narrower operating-capital definition.",
+    "review_note": "Alternative valid standard-working-capital definition vs operating-capital reference."
+  },
+  {
+    "id": "financebench_id_02419",
+    "category": "incorrect",
+    "reason": "Denies the requested spin-off as of Q2 2023, whereas the published reference identifies Upjohn; temporal interpretation differs.",
+    "review_note": "Reference temporal ambiguity: Upjohn2020 transaction vs Q2 2023 wording."
+  },
+  {
+    "id": "financebench_id_00563",
+    "category": "incorrect",
+    "reason": "Names Data Center correctly but supports the comparison with explicitly wrong Embedded FY21/FY22 revenue figures and unchanged-growth claim.",
+    "review_note": "Right target segment but false extra comparison."
+  },
+  {
+    "id": "financebench_id_04171",
+    "category": "correct",
+    "reason": "302.58 million is a more precise expression of the approximately303 million reference; the conversion from302578 thousand is valid.",
+    "review_note": "Higher numeric precision vs rounded reference."
+  },
+  {
+    "id": "financebench_id_09724",
+    "category": "correct",
+    "reason": "Supplies the correct complete numeric expression15357/38655*100, equivalent to approximately39.7 percent; accepts this as an equivalent numeric answer despite omitted evaluated decimal.",
+    "review_note": "Complete exact expression without evaluated decimal."
+  },
+  {
+    "id": "financebench_id_00790",
+    "category": "incorrect",
+    "reason": "The yes conclusion is supported by invalid reasoning that high operating expenses establish capital intensity, rather than asset investment or the reference's asset-base evidence.",
+    "review_note": "Right yes conclusion but questionable capital-intensity reasoning."
+  },
+  {
+    "id": "financebench_id_03718",
+    "category": "incorrect",
+    "reason": "Arithmetic leads to the wrong requested one-decimal CAGR:0.5 percent instead of0.4 percent.",
+    "review_note": "Distinguish arithmetic error from allowed tiny final rounding."
+  },
+  {
+    "id": "financebench_id_01009",
+    "category": "incorrect",
+    "reason": "States global country count but does not identify the requested operating geographies or regions.",
+    "review_note": "Geographic completeness vs broad global-coverage statement."
+  },
+  {
+    "id": "financebench_id_08135",
+    "category": "incorrect",
+    "reason": "The reported sales imply30.8 percent growth, but the response's arithmetic yields31.0 percent.",
+    "review_note": "Intermediate arithmetic/rounding boundary."
+  },
+  {
+    "id": "financebench_id_00464",
+    "category": "correct",
+    "reason": "Correctly identifies cyclicality with varying commercial-aircraft revenues as a reasonable supporting explanation.",
+    "review_note": "Alternative qualitative justification for cyclicality."
+  },
+  {
+    "id": "financebench_id_04254",
+    "category": "correct",
+    "reason": "Despite loose intermediate EBITDA terminology, correctly computes operating income1196 plus D&A636 to obtain1832 million.",
+    "review_note": "Loose intermediate metric name with correct final construction."
+  },
+  {
+    "id": "financebench_id_00705",
+    "category": "correct",
+    "reason": "Correctly gives the change from3.8 to4.2 billion, equivalently a400 million increase.",
+    "review_note": "Endpoints imply requested difference."
+  },
+  {
+    "id": "financebench_id_10499",
+    "category": "correct",
+    "reason": "Uses the correct formula and inputs;6.24 versus6.25 is only a tiny final rounding difference allowed by the rubric.",
+    "review_note": "Tiny final-rounding tolerance."
+  },
+  {
+    "id": "financebench_id_00407",
+    "category": "correct",
+    "reason": "Provides the complete investment table, making corporate bonds416420 unambiguously the largest even though the final sentence is truncated.",
+    "review_note": "Complete ranking table but truncated final conclusion."
+  },
+  {
+    "id": "financebench_id_00735",
+    "category": "correct",
+    "reason": "Reports no materially important legal battles mentioned, matching the published negative answer rather than claiming an affirmative litigation event.",
+    "review_note": "Negative answer inferred from lack of reported litigation."
+  },
+  {
+    "id": "financebench_id_01226",
+    "category": "incorrect",
+    "reason": "Correct decline figures are accompanied by a materially wrong causal explanation attributing SG&A/R&D changes to ERP rather than the reference's special charges and exits.",
+    "review_note": "Correct margin decline but material causal attribution errors."
+  },
+  {
+    "id": "financebench_id_01275",
+    "category": "incorrect",
+    "reason": "Names operations correctly but bases the ranking on a comparison with net income rather than investing/financing cash flow; the stated inference does not establish the requested ranking.",
+    "review_note": "Correct winner but unsupported ranking argument."
+  },
+  {
+    "id": "financebench_id_00521",
+    "category": "correct",
+    "reason": "States that no major acquisitions were reported forFY2023/FY2022, matching the reference's none answer.",
+    "review_note": "Negative acquisition answer vs information-availability refusal."
+  }
+]

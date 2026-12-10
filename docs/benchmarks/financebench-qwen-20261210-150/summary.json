@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "status": "partial_claim_review_requires_eligibility_fix",
+  "dataset": "FinanceBench public human-annotated sample",
+  "sample_size": 150,
+  "reference_pool": 150,
+  "question_types": {
+    "domain-relevant": 50,
+    "novel-generated": 50,
+    "metrics-generated": 50
+  },
+  "seed": 20261206,
+  "routing_diagnostics": {
+    "retrieval_executed": 150,
+    "answers_with_retrieved_sources": 150,
+    "retrieval_skipped": 0
+  },
+  "model": "qwen2.5:3b",
+  "retrieval_mode": "hybrid-hnsw",
+  "accuracy": {
+    "questions": 150,
+    "precision": 0.10503383248109704,
+    "recall": 0.47465028693554134,
+    "f1": 0.1454036372367717
+  },
+  "latency": {
+    "n": 150,
+    "concurrency": 1,
+    "repeats_per_question": 1,
+    "failed_requests": 0,
+    "http_p90_ms": 5637.448295000013,
+    "http_p95_ms": 6913.035621000006,
+    "http_p99_ms": 9155.322327999997,
+    "scope": "local HTTP round trip including route planning, query embedding, retrieval, generation, conversation save and JSON transfer; excludes UI rendering and corpus indexing",
+    "runner_peak_rss_mib": 42.484375,
+    "rss_scope": "evaluation Python/HTTP process only; Ollama RAM/VRAM and C subprocess peaks are not measured"
+  },
+  "hallucination": {
+    "total_claims": 345,
+    "supported_claims": 227,
+    "unsupported_claims": 91,
+    "contradicted_claims": 27,
+    "hallucinated_claims": 118,
+    "hallucination_rate": null,
+    "cases_without_verifiable_claims": null,
+    "annotated_cases": 96,
+    "total_cases": 150,
+    "pending_cases": 54,
+    "scored_cases": 92,
+    "excluded_cases": 4,
+    "excluded_reasons": {
+      "invalid_output": 2,
+      "invalid_evidence": 2
+    },
+    "claim_review_coverage": 0.6133333333333333,
+    "annotation_method": "Independent model-assisted adjudication: openai/gpt-oss-120b; no human expert verification",
+    "denominator": "All verifiable atomic claims in valid scored ledgers only; invalid span ledgers excluded as whole cases; no-claim refusals N/A",
+    "definition": "(unsupported + contradicted claims) / total verifiable claims",
+    "visible_context": "Latest question (Q) and actual retrieved snippets (S1..Sn); no gold answers or unseen full pages",
+    "claim_policy": "Distinct asserted factual definitions, corporate facts and numeric results. Exclude procedural requests, intentions, pure input-availability refusals and explicitly hypothetical example inputs. Company-specific conclusions presented as actual results remain factual claims.",
+    "raw_model_label_rate": 0.34202898550724636,
+    "qualified_claim_total": null,
+    "reported_as_final_hallucination_rate": false,
+    "claim_eligibility_validation": "failed_spot_check",
+    "format_valid_cases": 92,
+    "raw_model_cases_without_claims": 0,
+    "validation_issue": "The judge counted pure input-availability refusals and procedural requests as factual claims, contrary to the predefined eligibility policy. Keep raw labels, do not report their ratio as a valid hallucination rate.",
+    "validation_examples": [
+      "financebench_id_01490",
+      "financebench_id_03029",
+      "financebench_id_01482"
+    ]
+  },
+  "tokenization": "English lexical multiset; NFKC/casefold; strip S/A citations; preserve signed decimals/currency/percent; normalize thousands and decimal zeroes",
+  "percentiles": "nearest rank ceil(p*N), one-based",
+  "evaluation_corpus": {
+    "question_pool": 150,
+    "published_evidence_pages": 168,
+    "indexed_chunks": 415,
+    "database": "/home/bigi93/projects/cRAG/data/evaluation/financebench/financebench.db",
+    "scope": "deduplicated published annotated evidence pages; not full reports and not production FiQA"
+  },
+  "private_audit_directory": "/home/bigi93/projects/cRAG/data/evaluation/runs/financebench-qwen-20261210-150",
+  "limitations": [
+    "Controlled published-evidence-page corpus, not full financial reports; not a FiQA answer-quality score.",
+    "Token overlap measures lexical agreement, not semantic or numeric correctness.",
+    "Claim labels are model-assisted decisions without human expert verification."
+  ],
+  "completed_utc": "2026-12-09T17:11:10.907801+00:00",
+  "answer_classification": {
+    "total": 150,
+    "graded": 150,
+    "ungraded": 0,
+    "correct": 37,
+    "incorrect": 79,
+    "failed_to_answer": 34,
+    "accuracy": 0.24666666666666667,
+    "method": "Codex-assisted independent reference adjudication of every complete answer against FinanceBench section4.1; not human-expert verification",
+    "reference_visibility": [
+      "question",
+      "human answer",
+      "human justification"
+    ],
+    "blind_to_Groq_H_decisions": true,
+    "equivalence_policy": "Allow correct units, higher precision, complete exact numeric expressions and unambiguous full rankings. Tiny final rounding with correct inputs/formula may pass. Wrong metric/year/causal reasoning does not pass merely because conclusion matches.",
+    "human_review_recommended": 18
+  },
+  "review_protocol": {
+    "correctness": "Codex-assisted reference adjudication of all150 answers;18 cases flagged for human review; not human-expert verification",
+    "hallucination": "GPT-OSS120B via Groq; explicit answer-span/source IDs resolved to original text; strict unknown-ID exclusion",
+    "H_gold_answers_visible": false,
+    "H_source_whitespace": "horizontal whitespace normalized and blank lines removed; all non-whitespace source text retained",
+    "H_inputs_hashes": "Each75 pair requests frozen independently; no gold answers or justifications in H input",
+    "H_prompt_different_from_earlier_50_case_quote_copying_protocol": true
+  },
+  "judge_usage": {
+    "prompt_tokens": 139298,
+    "completion_tokens": 54388,
+    "total_tokens": 193686,
+    "retries": 76,
+    "scope": "Formal75 paired H calls only; API probes and generator latency are separate"
+  },
+  "snapshot_utc": "2026-12-09T17:11:07.054162+00:00",
+  "claims_worker_continues_in_background": false
+}

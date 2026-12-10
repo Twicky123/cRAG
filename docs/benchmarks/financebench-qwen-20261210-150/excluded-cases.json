@@ -1,0 +1,22 @@
+[
+  {
+    "id": "financebench_id_02119",
+    "reason": "invalid_output",
+    "error": "A supported/contradicted claim needs visible evidence"
+  },
+  {
+    "id": "financebench_id_05915",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: unknown source ID"
+  },
+  {
+    "id": "financebench_id_04080",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: unknown source ID"
+  },
+  {
+    "id": "financebench_id_08135",
+    "reason": "invalid_output",
+    "error": "A supported/contradicted claim needs visible evidence"
+  }
+]

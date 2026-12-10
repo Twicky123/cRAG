@@ -183,3 +183,9 @@ eval: $(BIN) tests/eval_beir
         manual-recall manual-gen manual-record manual-compare eval eval-ci
 
 -include $(OBJ:.o=.d) $(TEST_BIN:=.d)
+
+# Generated-answer overlap metrics and grounded claim-ledger validation.
+test-quality:
+	python3 -m unittest discover -s bench -p 'test_quality*.py' -v
+
+.PHONY: test-quality

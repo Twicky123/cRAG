@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "status": "generation_complete_claim_review_pending",
+  "dataset": "FinanceBench public human-annotated sample",
+  "sample_size": 150,
+  "reference_pool": 150,
+  "question_types": {
+    "domain-relevant": 50,
+    "novel-generated": 50,
+    "metrics-generated": 50
+  },
+  "seed": 20261206,
+  "routing_diagnostics": {
+    "retrieval_executed": 150,
+    "answers_with_retrieved_sources": 150,
+    "retrieval_skipped": 0
+  },
+  "model": "qwen2.5:3b",
+  "retrieval_mode": "hybrid-hnsw",
+  "accuracy": {
+    "questions": 150,
+    "precision": 0.10503383248109704,
+    "recall": 0.47465028693554134,
+    "f1": 0.1454036372367717
+  },
+  "latency": {
+    "n": 150,
+    "concurrency": 1,
+    "repeats_per_question": 1,
+    "failed_requests": 0,
+    "http_p90_ms": 5637.448295000013,
+    "http_p95_ms": 6913.035621000006,
+    "http_p99_ms": 9155.322327999997,
+    "scope": "local HTTP round trip including route planning, query embedding, retrieval, generation, conversation save and JSON transfer; excludes UI rendering and corpus indexing",
+    "runner_peak_rss_mib": 42.484375,
+    "rss_scope": "evaluation Python/HTTP process only; Ollama RAM/VRAM and C subprocess peaks are not measured"
+  },
+  "hallucination": null,
+  "tokenization": "English lexical multiset; NFKC/casefold; strip S/A citations; preserve signed decimals/currency/percent; normalize thousands and decimal zeroes",
+  "percentiles": "nearest rank ceil(p*N), one-based",
+  "evaluation_corpus": {
+    "question_pool": 150,
+    "published_evidence_pages": 168,
+    "indexed_chunks": 415,
+    "database": "/home/bigi93/projects/cRAG/data/evaluation/financebench/financebench.db",
+    "scope": "deduplicated published annotated evidence pages; not full reports and not production FiQA"
+  },
+  "private_audit_directory": "/home/bigi93/projects/cRAG/data/evaluation/runs/financebench-qwen-20261210-150",
+  "limitations": [
+    "Controlled published-evidence-page corpus, not full financial reports; not a FiQA answer-quality score.",
+    "Token overlap measures lexical agreement, not semantic or numeric correctness.",
+    "Claim labels are model-assisted decisions without human expert verification."
+  ],
+  "completed_utc": "2026-12-09T16:32:35.081460+00:00"
+}

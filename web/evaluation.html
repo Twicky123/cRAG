@@ -10,9 +10,25 @@
 <body class="evaluation-page">
   <main class="evaluation-content">
     <a class="back-link" href="/">← 回到對話</a>　<a class="back-link" href="/system-flow.html">查看完整 RAG 系統流程圖 ↗</a>
-    <p class="evaluation-kicker">cRAG Studio · 評分規則 · 2026-12-06</p>
+    <p class="evaluation-kicker">cRAG Studio · 評分規則 · 2026-12-10</p>
     <h1>準確度、效能、抗幻覺。</h1>
-    <p class="evaluation-intro">依提供的指標整理成三個面向，各自報告結果。本頁是評分規格，尚未執行新評測或預填成績。</p>
+    <p class="evaluation-intro">已完成150題生成、三分類、Token P/R/F1與P90。幻覺評審的主張資格抽查未通過，正式幻覺率待校正；原始暫存標註完整保留。</p>
+
+    <!-- measured-quality-results -->
+    <section class="evaluation-section" aria-labelledby="measured-title">
+      <span class="evaluation-tag">三分類150題完成 · 幻覺96/150題 · 2026-12-10 01:11</span>
+      <h2 id="measured-title">cRAG＋Qwen：FinanceBench 官方公開150題</h2>
+      <p>qwen2.5:3b · bge-m3 · HNSW＋BM25。150/150題重新生成並取得檢索來源，HTTP失敗0。獨立168個證據頁／415chunks；正式FiQA未異動。</p>
+      <dl>
+        <dt>生成結果的準確度</dt><dd>三分類答對率 <strong>24.67%</strong>＝37/150；答對37、答錯79、未回答34。Token Precision <strong>10.50%</strong> · Recall <strong>47.47%</strong> · F1 <strong>14.54%</strong>。</dd>
+        <dt>延遲與效能</dt><dd>本機HTTP P90 <strong>5.637秒</strong> · P95 6.913秒 · P99 9.155秒。Python程序Peak RSS 42.48MiB，不含Ollama與C子程序。</dd>
+        <dt>抗幻覺能力</dt><dd><strong>正式幻覺率：待校正</strong>。原始暫存標註比率34.20%，已發現純資訊不足與程序說明被誤列為主張，不當成正式結果。已處理96/150題、格式通過92、格式排除4、54待判定；後續API已停止並保存進度。</dd>
+      </dl>
+      <p class="evaluation-note">三分類由Codex逐題對照人工標準答案核對；幻覺由GPT-OSS僅依實際來源判定，兩者都是模型輔助，未經人類專家驗證。18題保留人工複核建議。未回答仍算入答對率分母；無主張拒答不當成零幻覺。Token分數逐題平均；HTTP不含建索引、UI及獨立評審。</p>
+      <p>使用完整公開150題，但語料仍為標註證據頁，未重現原論文完整財報索引與人工評分。幻覺評審尚未完成，僅涵蓋格式通過的題目，尚未完成主張資格校驗，不能當成全150題成績。新片段ID協定與舊50題quote抄寫協定不同，不能直接比較改善幅度。</p>
+      <p><a href="/evaluation-results.json" target="_blank" rel="noopener">完整150題結果JSON ↗</a> · <a href="/evaluation-cases.csv" download>150題分類與分數CSV</a> · <a href="/evaluation-claims.csv" download>逐項主張CSV</a></p>
+    </section>
+    <!-- /measured-quality-results -->
 
     <section class="evaluation-section" aria-labelledby="accuracy-title">
       <span class="evaluation-tag">面向一</span>
@@ -43,12 +59,24 @@
         <dt>資源紀錄</dt><dd>沿用搜尋程序 Peak RSS（MiB），與 Ollama RAM / VRAM 分開；沒有量測的項目標為未測。</dd>
       </dl>
       <p>每個結果附樣本數、並行數、重複次數與失敗數，固定模型、資料版本、prompt、K 和 HNSW 參數。保留每次原始耗時供後續畫圖。</p>
-      <p class="evaluation-note">P99 是尾部百分位，並非最大延遲。現有 duration_ms 在資料庫保存前停止，不能當成瀏覽器端到端延遲。P90 新一輪測試尚未執行。</p>
+      <p class="evaluation-note">P99 是尾部百分位，並非最大延遲。現有 duration_ms 在資料庫保存前停止，不能當成瀏覽器端到端延遲。本次150題已量測目前cRAG的本機HTTP回應P90；瀏覽器畫面完成時間仍未量測。</p>
     </section>
 
     <section class="evaluation-section" aria-labelledby="hallucination-title">
       <span class="evaluation-tag">面向三</span>
       <h2 id="hallucination-title">抗幻覺能力</h2>
+      <!-- ragtruth-validation -->
+      <h3 id="judge-validation-title">RAGTruth：排除6筆定位失敗後的判定器校驗</h3>
+      <p>沿用原有100筆凍結預測，離線重新計分：有效94筆、排除6筆。沒有重新生成這100筆回答。</p>
+      <dl>
+        <dt>有效94筆準確度</dt><dd><strong>81.91%</strong>＝77/94。排除6筆不算誤判、陰性或零幻覺。</dd>
+        <dt>偵測Precision／Recall／F1</dt><dd><strong>77.19%／91.67%／83.81%</strong>。</dd>
+        <dt>有效混淆矩陣</dt><dd>TP／FP／FN／TN＝44／13／4／33；有效覆蓋率94%。</dd>
+      </dl>
+      <p class="evaluation-note">這是判定器的回答層級偵測成績，與上方目前cRAG生成答案的主張幻覺率不同。原77/100只保留在歷史資料，不再作有效樣本準確度；排除後樣本可能有選擇偏差。新主張評審使用不同prompt，仍須抽樣人工複核。</p>
+      <p><a href="/groq-ragtruth-results.json" target="_blank" rel="noopener">排除後驗證JSON ↗</a> · <a href="/groq-ragtruth-cases.csv" download>含排除狀態100筆CSV</a></p>
+      <!-- /ragtruth-validation -->
+
       <dl>
         <dt>Hallucination Rate ↓</dt><dd>不受支持、捏造或與證據矛盾的原子主張數 / 全部生成的可驗證原子主張數。</dd>
         <dt>標註方式</dt><dd>逐一保存回答片段、模型實際看見的來源與證據，標記 supported / contradicted / unsupported / 待人工裁決。</dd>

@@ -1,0 +1,7 @@
+# Groq GPT-OSS 120B hallucination detector
+
+User confirmed model adoption and rerunning the experiment on 2026-12-06. Replace the evaluation judge default with Groq openai/gpt-oss-120b; do not replace the chat generator. Use the same pinned RAGTruth source IDs, prompt bytes, complete contexts, class balance and literal span validation as the 100-case Qwen baseline. Keep the baseline immutable and save its evaluated source code.
+
+Use HTTPS Groq Chat Completions, strict JSON Schema, temperature 0, seed 20261206, low reasoning effort, max_completion_tokens 2048 (includes reasoning), include_reasoning=false, no external tools/search. The larger completion cap is a disclosed provider difference. Require GROQ_API_KEY from environment; no key in source, arguments, report or logs. Windows User environment is relayed to a WSL child via stdin and held in process memory only.
+
+Respect rate-limit headers and retry-after with bounded retries; authentication/configuration and daily-quota failures stop with resumable checkpoints instead of filling remaining examples with artificial failures. Record usage, actual returned model/system_fingerprint, retries and call timing. Do not modify prompt or sample based on test labels. Keep response-level detection scores separate from cRAG answer quality or claim hallucination rate. Preserve optional Ollama backend and offline rescoring of frozen historical predictions without keys or network calls.

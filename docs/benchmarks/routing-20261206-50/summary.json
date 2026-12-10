@@ -1,0 +1,24 @@
+{
+  "scope": "Replay the same 50 questions through actual rewrite and HNSW+BM25 retrieval; no answer regeneration or quality rescoring.",
+  "questions": 50,
+  "before_retrieved": 5,
+  "after_retrieved": 50,
+  "after_sources": 50,
+  "failed_searches": 0,
+  "evaluation_database": "/home/bigi93/projects/cRAG/data/evaluation/financebench/financebench.db",
+  "fiqa_before": {
+    "files": 57600,
+    "chunks": 61444,
+    "hnsw_revision": 122888
+  },
+  "fiqa_after": {
+    "files": 57600,
+    "chunks": 61444,
+    "hnsw_revision": 122888
+  },
+  "source_sha256": {
+    "server.py": "37362a3338f0a776d858f62c9dc3271c2bab05af12d815787bd75cfc574857ac",
+    "agents.py": "76f00c9d1c7e353cbc808de47be31087984fb6c54478d2a99310dba5c095c1df",
+    "retrieval_policy.py": "72bfffd181f33a071bc0b4a99a09f5487517451c14a03a52f3eb2a6b97325c53"
+  }
+}

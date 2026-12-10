@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "status": "partial_claim_review",
+  "dataset": "FinanceBench public human-annotated sample",
+  "sample_size": 50,
+  "reference_pool": 150,
+  "question_types": {
+    "domain-relevant": 17,
+    "metrics-generated": 17,
+    "novel-generated": 16
+  },
+  "seed": 20261206,
+  "routing_diagnostics": {
+    "retrieval_executed": 50,
+    "answers_with_retrieved_sources": 50,
+    "retrieval_skipped": 0
+  },
+  "model": "qwen2.5:3b",
+  "retrieval_mode": "hybrid-hnsw",
+  "accuracy": {
+    "questions": 50,
+    "precision": 0.09253417496530757,
+    "recall": 0.48898131289365127,
+    "f1": 0.1338815968430849
+  },
+  "latency": {
+    "n": 50,
+    "concurrency": 1,
+    "repeats_per_question": 1,
+    "failed_requests": 0,
+    "http_p90_ms": 5336.998289014446,
+    "http_p95_ms": 5926.520804001484,
+    "http_p99_ms": 14182.8898890235,
+    "scope": "local HTTP round trip including route planning, query embedding, retrieval, generation, conversation save and JSON transfer; excludes UI rendering and corpus indexing",
+    "runner_peak_rss_mib": 41.54296875,
+    "rss_scope": "evaluation Python/HTTP process only; Ollama RAM/VRAM and C subprocess peaks are not measured"
+  },
+  "hallucination": {
+    "total_claims": 62,
+    "supported_claims": 19,
+    "unsupported_claims": 36,
+    "contradicted_claims": 7,
+    "hallucinated_claims": 43,
+    "hallucination_rate": 0.6935483870967742,
+    "cases_without_verifiable_claims": 0,
+    "annotated_cases": 43,
+    "total_cases": 50,
+    "pending_cases": 7,
+    "scored_cases": 12,
+    "excluded_cases": 31,
+    "excluded_reasons": {
+      "invalid_span": 9,
+      "invalid_evidence": 22
+    },
+    "claim_review_coverage": 0.24,
+    "annotation_method": "Independent model-assisted adjudication: openai/gpt-oss-120b; no human expert verification",
+    "denominator": "All verifiable atomic claims in valid scored ledgers only; invalid span ledgers excluded as whole cases; no-claim refusals N/A",
+    "definition": "(unsupported + contradicted claims) / total verifiable claims",
+    "visible_context": "Latest question (Q) and actual retrieved snippets (S1..Sn); no gold answers or unseen full pages",
+    "claim_policy": "Distinct asserted factual definitions, corporate facts and numeric results. Exclude procedural requests, intentions, pure input-availability refusals and explicitly hypothetical example inputs. Company-specific conclusions presented as actual results remain factual claims."
+  },
+  "tokenization": "English lexical multiset; NFKC/casefold; strip S/A citations; preserve signed decimals/currency/percent; normalize thousands and decimal zeroes",
+  "percentiles": "nearest rank ceil(p*N), one-based",
+  "evaluation_corpus": {
+    "question_pool": 150,
+    "published_evidence_pages": 168,
+    "indexed_chunks": 415,
+    "database": "/home/bigi93/projects/cRAG/data/evaluation/financebench/financebench.db",
+    "scope": "deduplicated published annotated evidence pages; not full reports and not production FiQA"
+  },
+  "private_audit_directory": "/home/bigi93/projects/cRAG/data/evaluation/runs/quality-qwen-current-20261206-50",
+  "limitations": [
+    "Controlled published-evidence-page corpus, not full financial reports; not a FiQA answer-quality score.",
+    "Token overlap measures lexical agreement, not semantic or numeric correctness.",
+    "Claim labels are model-assisted decisions without human expert verification."
+  ],
+  "completed_utc": "2026-12-06T16:21:45.244387+00:00"
+}

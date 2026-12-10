@@ -1,0 +1,98 @@
+{
+  "status": "complete",
+  "dataset": "RAGTruth",
+  "split": "official test, quality=good",
+  "model": "qwen2.5:3b",
+  "sample_size": 100,
+  "sampling": {
+    "test_total": 2700,
+    "eligible": 2666,
+    "excluded": {
+      "complete_input_too_large": 9,
+      "quality": 25
+    },
+    "selected_tasks": {
+      "Summary": 34,
+      "QA": 34,
+      "Data2txt": 32
+    },
+    "selected_positive": 50,
+    "selected_negative": 50,
+    "source_unique": 100
+  },
+  "metrics": {
+    "tp": 18,
+    "fp": 23,
+    "fn": 0,
+    "tn": 0,
+    "total": 100,
+    "valid": 41,
+    "failed": 59,
+    "coverage": 0.41,
+    "precision_valid": 0.43902439024390244,
+    "recall_valid": 1.0,
+    "f1_valid": 0.6101694915254238,
+    "accuracy_valid": 0.43902439024390244,
+    "accuracy_all_cases": 0.18
+  },
+  "per_task": {
+    "QA": {
+      "tp": 6,
+      "fp": 6,
+      "fn": 0,
+      "tn": 0,
+      "total": 34,
+      "valid": 12,
+      "failed": 22,
+      "coverage": 0.35294117647058826,
+      "precision_valid": 0.5,
+      "recall_valid": 1.0,
+      "f1_valid": 0.6666666666666666,
+      "accuracy_valid": 0.5,
+      "accuracy_all_cases": 0.17647058823529413
+    },
+    "Summary": {
+      "tp": 4,
+      "fp": 6,
+      "fn": 0,
+      "tn": 0,
+      "total": 34,
+      "valid": 10,
+      "failed": 24,
+      "coverage": 0.29411764705882354,
+      "precision_valid": 0.4,
+      "recall_valid": 1.0,
+      "f1_valid": 0.5714285714285715,
+      "accuracy_valid": 0.4,
+      "accuracy_all_cases": 0.11764705882352941
+    },
+    "Data2txt": {
+      "tp": 8,
+      "fp": 11,
+      "fn": 0,
+      "tn": 0,
+      "total": 32,
+      "valid": 19,
+      "failed": 13,
+      "coverage": 0.59375,
+      "precision_valid": 0.42105263157894735,
+      "recall_valid": 1.0,
+      "f1_valid": 0.5925925925925926,
+      "accuracy_valid": 0.42105263157894735,
+      "accuracy_all_cases": 0.25
+    }
+  },
+  "latency": {
+    "p90_ms": 4855.557742004748,
+    "concurrency": 1
+  },
+  "gold_policy": "Any human annotated span => response positive, matching the official response-level evaluator; implicit_true spans included.",
+  "prediction_policy": "Any validated predicted hallucination span => positive. Invalid/failed calls are abstentions, never negative predictions.",
+  "metrics_scope": "Response-level hallucination detection, NOT generated-answer token P/R/F1 or claim-level cRAG hallucination rate.",
+  "limitations": [
+    "Balanced, size-filtered 100-case-style sample is not deployment prevalence or the complete official benchmark.",
+    "This fixed qwen2.5 detector differs from the previous independent Codex-assisted FinanceBench adjudication.",
+    "Detector validation does not create human labels for newly generated cRAG answers; no automatic trust certification."
+  ],
+  "completed_utc": "2026-12-06T10:46:05.312439+00:00"
+}

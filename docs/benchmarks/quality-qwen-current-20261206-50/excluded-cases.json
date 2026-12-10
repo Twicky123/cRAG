@@ -1,0 +1,157 @@
+[
+  {
+    "id": "financebench_id_01107",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_00521",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_00702",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_00206",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_01964",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_01091",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_00669",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_03531",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_01491",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_01009",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_04700",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_06247",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_02419",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_01936",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_00591",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_01163",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_10285",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_01244",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_01290",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_00839",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_01490",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_01077",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_00216",
+    "reason": "invalid_span",
+    "error": "invalid_span: claim fragment is not verbatim in the generated answer"
+  },
+  {
+    "id": "financebench_id_03838",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_01484",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_03031",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_01198",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_02049",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_00070",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_00684",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  },
+  {
+    "id": "financebench_id_05718",
+    "reason": "invalid_evidence",
+    "error": "invalid_evidence: quote is not verbatim in the actual visible source"
+  }
+]

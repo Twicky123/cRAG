@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-06T09:36:54.556829+00:00",
+  "arguments": {
+    "out": "docs/benchmarks/hnsw-20261206-173654",
+    "sizes": [
+      1000,
+      10000,
+      30000
+    ],
+    "dim": 1024,
+    "queries": 50,
+    "k": 10,
+    "trials": 3,
+    "seed": 20261205,
+    "distributions": [
+      "clustered",
+      "isotropic"
+    ]
+  },
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "cpuinfo": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 183\nmodel name\t: Intel(R) Core(TM) i5-14450HX\nstepping\t: 1\nmicrocode\t: 0xffffffff\ncpu MHz\t\t: 2611.199\ncache size\t: 20480 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 28\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities\nvmx flags\t: vnmi invvpid ept_x_only ept_ad ept_1gb tsc_offset vtpr ept vpid unrestricted_guest ept_mode_based_exec tsc_scaling usr_wait_pause\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs retbleed eibrs_pbrsb rfds bhi spectre_v2_user\nbogomips\t: 5222.39\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 39 bits physical, 48 bits virtual\npower management:",
+  "pinned_cpu": 0,
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "git_head": "eda42e724e6285200bc7d723d31f4b2542d64326",
+  "git_status": "M docs/editable-architecture/applied-review.json\n M docs/editable-architecture/cRAG-diagram-labels.json\n M docs/editable-architecture/cRAG-editable-README.md\n M docs/editable-architecture/cRAG-editable-diagram.py\n M docs/editable-architecture/cRAG-labels.md\n M docs/editable-architecture/cRAG-system-architecture-labeled.png\n M docs/editable-architecture/cRAG-system-architecture-labeled.svg\n M docs/editable-architecture/cRAG-system-architecture.drawio\n M docs/system-flow.md\n M web/diagram-scene.json\n M web/review-architecture.png",
+  "source_sha256": {
+    "src/hnsw.c": "ce63a7a289ccd9e06e36b8240b9420eca5bb3a4637f9f7ccfd680bfd018056ee",
+    "src/store_hnsw.c": "3c728030697da3a44829396cf83e076957ca58af1340cdb1f68dc6ff9d46e6ed",
+    "src/store.c": "9a0110e263ff61b70d530b51d0935621f126fcc5cb855860c927ce883ad881bc",
+    "src/search.c": "3a7acde1bf61f2c9b45fca5c98fad8026346b346c95d47c793e51bdf8f7145d4",
+    "include/hnsw.h": "d3d63b20d42d6a16bed9bd8cc4662a3cae9c210fda7852b4f27481f99e9cffc2",
+    "bench/bench_hnsw.c": "e075b22ae80941ec67d499635d796d6fdca46c3316341f4721321363db562019",
+    "bench/run_hnsw.py": "c74ab2bd73c0fc5d4a472802c9a167841f20a515e53c709d7f9cfd1535c83372",
+    "Makefile": "72ff67e1a686eb3e7a603cb9597c0d646c4d527816eb0844c7f6c738bb9f87ed"
+  },
+  "binary_sha256": "936991e4bf59649d939a3d2695170932c2cf29c071d60d9183d88c7fa1450698",
+  "parameters": {
+    "M": 16,
+    "efConstruction": 200,
+    "efSearch": "max(128,K)",
+    "seed": "fixed graph seed 0x9e3779b97f4a7c15"
+  },
+  "definitions": {
+    "recall": "intersection(method IDs, exact IDs) / min(K,N)",
+    "warm": "query indices 1..queries-1; same process, vector cache may keep growing",
+    "first_total_ms": "open_ms + first query; fresh process, warmed OS page cache; not disk-cold",
+    "memory": "Linux /proc/self/status VmRSS and VmHWM in KiB; separate process per method/trial; build, exact ground truth and pre-exec launcher excluded from HNSW RSS",
+    "timing": "engine only incl. result materialization, excludes embedding, LLM and process-spawn time",
+    "synthetic": "independent held-out queries; clustered=64 centers + uniform noise*0.3; isotropic=uniform[-1,1)"
+  },
+  "builds": [
+    {
+      "event": "build",
+      "insert_ms": 29.118071,
+      "graph_build_ms": 211.69049,
+      "peak_rss_kib": 17164,
+      "vector_hash": "c52309c28dffb19b",
+      "distribution": "clustered",
+      "n": 1000,
+      "dim": 1024,
+      "db_bytes": 5726208,
+      "database_sha256": "efe63abeca1a01b2c7b6847b933038623cf39dc0bf55caab610363bcaf7a952f"
+    },
+    {
+      "event": "build",
+      "insert_ms": 312.089164,
+      "graph_build_ms": 4206.1239,
+      "peak_rss_kib": 54996,
+      "vector_hash": "3e6e251a256e24b9",
+      "distribution": "clustered",
+      "n": 10000,
+      "dim": 1024,
+      "db_bytes": 56541184,
+      "database_sha256": "af997a2f468c01b8806b7f419d5c14adbd1d228760afb6746107c5e85a35b5c8"
+    },
+    {
+      "event": "build",
+      "insert_ms": 1798.085917,
+      "graph_build_ms": 14113.099811,
+      "peak_rss_kib": 139164,
+      "vector_hash": "f5dd7af36747b1a7",
+      "distribution": "clustered",
+      "n": 30000,
+      "dim": 1024,
+      "db_bytes": 169541632,
+      "database_sha256": "b327d296a9e25cd248795ae0e1551ec59599c0f6c54d854b0b921d2738ae8988"
+    },
+    {
+      "event": "build",
+      "insert_ms": 63.892942,
+      "graph_build_ms": 250.310493,
+      "peak_rss_kib": 17104,
+      "vector_hash": "8929286dc0ae6f22",
+      "distribution": "isotropic",
+      "n": 1000,
+      "dim": 1024,
+      "db_bytes": 5726208,
+      "database_sha256": "a45831a74106f7b148578636981a89e6fd8d95c651d516caacfd8c3b0d7cbf79"
+    },
+    {
+      "event": "build",
+      "insert_ms": 302.246734,
+      "graph_build_ms": 10568.604273,
+      "peak_rss_kib": 54848,
+      "vector_hash": "ff46488d3ddf7434",
+      "distribution": "isotropic",
+      "n": 10000,
+      "dim": 1024,
+      "db_bytes": 56541184,
+      "database_sha256": "6010a29b1d54c2a6d156cc2ad0639454cecccaa91f2a5f57320e68a28fc4cabd"
+    },
+    {
+      "event": "build",
+      "insert_ms": 1141.334942,
+      "graph_build_ms": 54342.557875,
+      "peak_rss_kib": 139204,
+      "vector_hash": "1229c1909b0e8c20",
+      "distribution": "isotropic",
+      "n": 30000,
+      "dim": 1024,
+      "db_bytes": 169508864,
+      "database_sha256": "6e7583616e86e4e2d62a7f7102839f5ed61e565d03b38e14f76714fdbb201a62"
+    }
+  ],
+  "completed_utc": "2026-12-06T09:38:28.480422+00:00"
+}
